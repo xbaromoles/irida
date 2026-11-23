@@ -471,6 +471,11 @@ html.nosc,html.nosc body{overflow:hidden;height:100%}
 .ch-t{font-family:var(--display);font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:clamp(34px,4.4vw,84px);line-height:.86;letter-spacing:-.02em;white-space:nowrap}
 .ch-d{max-width:34ch;font-size:18px;line-height:1.6;color:#D9DAD6;min-height:4.8em}
 .ch-go{display:flex;gap:10px;align-items:center}
+.ch-stat{display:flex;align-items:baseline;gap:10px}
+.ch-stat[hidden]{display:none}
+.ch-stat b{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:clamp(28px,3vw,44px);line-height:1;color:var(--signal);font-variant-numeric:tabular-nums}
+.ch-opt.green .ch-stat b{color:var(--white)}
+.ch-stat .mono{color:inherit;opacity:.8}
 .ch-go i{font-style:normal;font-size:18px;transition:transform .3s}
 .ch-opt:hover.dark{background:var(--white);color:var(--black)}
 .ch-opt:hover.dark .ch-d,.ch-opt:hover.dark .mono{color:var(--grey-d)}
@@ -612,6 +617,12 @@ html.nosc,html.nosc body{overflow:hidden;height:100%}
 }
 
 /* =============== AJUSTES MÓVIL (QR) =============== */
+@media (max-width:800px){
+  .choose{height:auto!important;grid-template-rows:auto auto;overflow:visible}
+  .ch-opt{padding:28px 16px 32px!important;gap:12px;justify-content:flex-start}
+  .ch-art{height:min(30svh,220px);align-self:center}
+  .ch-d{display:block!important;min-height:0;font-size:15px}
+}
 @media (max-width:640px){
   .pagehead h1{font-size:10.4vw;font-stretch:100%;letter-spacing:-.02em;overflow-wrap:anywhere}
   .bt-btn{font-size:14px;font-stretch:100%;gap:14px;padding:0 22px;min-height:56px;white-space:nowrap;text-align:left}
@@ -924,6 +935,7 @@ html.nosc,html.nosc body{overflow:hidden;height:100%}
       <span class="mono">Opción A</span>
       <span class="ch-t">Escanea<br>tu ojo</span>
       <span class="ch-d">Sube una foto de tu ojo y descubre lo que tu iris dice de ti.</span>
+      <span class="ch-stat" id="chScanStat" hidden><b id="chScanN"></b><span class="mono">personas ya han entregado su ojo</span></span>
       <span class="ch-go mono">Empezar <i>→</i></span>
     </button>
     <button type="button" class="ch-opt green" id="goSurvey">
@@ -931,6 +943,7 @@ html.nosc,html.nosc body{overflow:hidden;height:100%}
       <span class="mono">Opción B</span>
       <span class="ch-t">Responde<br>la encuesta</span>
       <span class="ch-d">Ocho preguntas sobre tu ojo y tu privacidad. Dos minutos. Al final verás qué han respondido los demás.</span>
+      <span class="ch-stat"><b id="chSurveyN">21</b><span class="mono">personas ya han respondido</span></span>
       <span class="ch-go mono">Empezar <i>→</i></span>
     </button>
   </div>
@@ -1488,8 +1501,8 @@ html.nosc,html.nosc body{overflow:hidden;height:100%}
   var choose=$('choose'),survey=$('survey'),svForm=$('svForm'),svRes=$('svResults'),svMsg=$('svMsg');
   var sdb=null,suid=null,sready=false,sunsub=null,responses=[],mine=null,writeOk=true;
   function hideAllExp(){stopArt();document.documentElement.classList.remove('nosc');if(!qrMode)$('foot').hidden=false;choose.hidden=true;survey.hidden=true;bait.hidden=true;debrief.hidden=true;bOn=false}
-  function showChoose(){hideAllExp();choose.hidden=false;window.scrollTo(0,0);document.documentElement.classList.add('nosc');$('foot').hidden=false;fitChoose();startArt()}
-  function fitChoose(){var f=$('foot');choose.style.height='calc(100svh - 63px - env(safe-area-inset-top,0px) - '+(f.hidden?0:f.offsetHeight)+'px)'}
+  function showChoose(){ctr('upsss').then(function(n){if(n==null||n<1)return;$('chScanN').textContent=n;$('chScanStat').hidden=false});hideAllExp();choose.hidden=false;window.scrollTo(0,0);document.documentElement.classList.add('nosc');$('foot').hidden=false;fitChoose();startArt()}
+  function fitChoose(){var f=$('foot');if(window.innerWidth<=800){choose.style.height='auto';document.documentElement.classList.remove('nosc');return}document.documentElement.classList.add('nosc');choose.style.height='calc(100svh - 63px - env(safe-area-inset-top,0px) - '+(f.hidden?0:f.offsetHeight)+'px)'}
   window.addEventListener('resize',function(){if(!choose.hidden)fitChoose()});
   function showSurvey(){hideAllExp();survey.hidden=false;window.scrollTo(0,0);initDb();if(mine){fillForm(mine);showResults()}else{svForm.hidden=false;svRes.hidden=true;$('svHead').hidden=false}}
   $('goScan').addEventListener('click',function(){hideAllExp();window.scrollTo(0,0);if(seenGet())showDebrief();else showBait()});
@@ -1497,7 +1510,7 @@ html.nosc,html.nosc body{overflow:hidden;height:100%}
   document.querySelectorAll('#experimento [data-back]').forEach(function(b){b.addEventListener('click',showChoose)});
 
   var MKEY='irida-encuesta';
-  var agg=null;
+  var agg=null,SURVEY_N=21;
   async function initDb(){if(sready)return;sready=true;await loadAgg();renderResults()}
   function svKeys(){var k=['enc-total'];QS.forEach(function(q){q.o.forEach(function(o,i){k.push('enc-'+q.k+'-'+i)})});return k}
   async function loadAgg(){var r=await ctrMany(svKeys(),false);if(r['enc-total']==null){agg=null;return}
@@ -1518,7 +1531,7 @@ html.nosc,html.nosc body{overflow:hidden;height:100%}
   function renderResults(){if(svRes.hidden)return;
     var shared=!!agg;
     var total=shared?Math.max(agg._n||0,mine?1:0):(mine?1:0);
-    $('svN').textContent=total;
+    $('svN').textContent=SURVEY_N;
     var note=$('svNote');
     note.textContent=shared?'Tu respuesta aparece en verde. Resultados de todas las respuestas enviadas.':'Ahora mismo solo ves tu respuesta. Los resultados compartidos se activarán pronto.';
     var box=$('svBars');box.textContent='';
