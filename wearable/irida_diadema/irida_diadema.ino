@@ -39,6 +39,7 @@ const int  PIN_LED    = 33;     // LED vermell petit de la placa (s'encén amb L
 const int  PIN_FLASH  = 4;      // LED blanc gran (flaix)
 const bool USAR_FLASH = false;  // true = flaix curt en fer la foto (millor de prop i amb poca llum)
 const int  MAX_FOTOS  = 5;      // quantes fotos es guarden a la memòria
+const bool GIRAR_180  = false;  // true si a la diadema la càmera queda de cap per avall
 
 // ---- Pins de la càmera de l'ESP32-CAM AI Thinker ----
 #define PWDN_GPIO_NUM     32
@@ -108,7 +109,7 @@ bool iniciaCamera() {
     return false;
   }
   sensor_t* s = esp_camera_sensor_get();
-  if (s) { s->set_sharpness(s, 2); s->set_contrast(s, 1); }
+  if (s) { s->set_sharpness(s, 2); s->set_contrast(s, 1); s->set_vflip(s, GIRAR_180 ? 1 : 0); s->set_hmirror(s, GIRAR_180 ? 1 : 0); }
   Serial.println(psramFound() ? "Càmera a punt (1600x1200)." : "Càmera a punt (800x600, sense PSRAM).");
   return true;
 }
@@ -304,7 +305,7 @@ void setup() {
 
   if (connectaWifi(20000)) {
     parpelleja(1, 400);
-    Serial.println("A punt. Prem el botó per escanejar.");
+    Serial.println("A punt. Prem el botó per escanejar (o escriu f i prem Enter aquí).");
   } else {
     Serial.println("Sense Wi-Fi de moment. Ho tornarà a provar en prémer el botó.");
   }
@@ -312,6 +313,11 @@ void setup() {
 
 void loop() {
   server.handleClient();
+  // Prova sense botó: escriu f al Monitor sèrie i prem Enter
+  while (Serial.available()) {
+    char c = Serial.read();
+    if (c == 'f' || c == 'F') escaneja();
+  }
   static int anterior = HIGH;
   static unsigned long ultimCanvi = 0;
   int ara = digitalRead(PIN_BOTO);
