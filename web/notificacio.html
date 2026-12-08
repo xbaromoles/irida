@@ -83,14 +83,14 @@ $('send').addEventListener('click',async()=>{
   const topic=t.value.trim();if(!/^[A-Za-z0-9_-]{1,64}$/.test(topic)){$('st').className='st ko';$('st').textContent='El tema només pot tenir lletres, números, - i _';return}
   const b=$('send');b.setAttribute('aria-busy','true');$('st').className='st';$('st').textContent='Enviant…';
   const id=String(n).padStart(4,'0');
-  try{
-    const r=await fetch('https://ntfy.sh/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-      topic,title:'IRIDA · Subjecte #'+id,message:"Lectura completada.\nToca per veure l'informe.",tags:['eye'],priority:4,
-      icon:base+'img/irida-icon.png',click:base+'ull.html'})});
-    if(!r.ok)throw new Error(r.status);
-    $('st').className='st ok';$('st').textContent='Enviada. Mira el mòbil.';
-    n++;$('mockN').textContent=String(n).padStart(4,'0');
-  }catch(e){$('st').className='st ko';$('st').textContent='No s\'ha pogut enviar. Comprova la connexió i torna-ho a provar.'}
+  const msg="Lectura completada.\nToca per veure l'informe.";
+  const url='https://ntfy.sh/'+encodeURIComponent(topic)+'?'+new URLSearchParams({title:'IRIDA · Subjecte #'+id,tags:'eye',priority:'4',click:base+'ull.html',icon:base+'img/irida-icon.png'}).toString();
+  let ok=false,detall='';
+  try{const r=await fetch(url,{method:'POST',body:msg});ok=r.ok;if(!ok)detall='resposta '+r.status}
+  catch(e){detall=String(e&&e.message||e);
+    try{await fetch(url,{method:'POST',mode:'no-cors',body:msg});ok=true;detall='sense confirmació'}catch(e2){detall=String(e2&&e2.message||e2)}}
+  if(ok){$('st').className='st ok';$('st').textContent='Enviada'+(detall?' ('+detall+')':'')+'. Mira el mòbil.';n++;$('mockN').textContent=String(n).padStart(4,'0')}
+  else{$('st').className='st ko';$('st').textContent='No s\'ha pogut enviar: '+detall}
   b.removeAttribute('aria-busy');
 });
 }
