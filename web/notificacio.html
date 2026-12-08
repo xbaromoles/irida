@@ -67,6 +67,8 @@ input:focus{outline:2px solid var(--signal);outline-offset:1px}
     <button class="btn" type="button" id="send"><span>Enviar notificació</span><span aria-hidden="true">→</span></button>
     <div class="st" id="st" aria-live="polite"></div>
     <button class="btn ghost" type="button" id="reset">Tornar a començar des del #00</button>
+    <a class="btn ghost" id="web" href="https://ntfy.sh/" style="text-decoration:none">Veure els missatges del tema a ntfy.sh</a>
+    <p class="small" style="margin-top:18px">Versió 4</p>
     <p class="small">En tocar-la s'obrirà l'informe de l'ull en mode de prova. Amb la diadema, s'obrirà amb la foto que hagi fet. A l'iPhone, la notificació porta la icona d'ntfy; a Android, la d'IRIDA.</p>
   </section>
 </main>
@@ -82,6 +84,7 @@ const ESTATS=['NERVIÓS','IL·LUSIONAT','EUFÒRIC','ENAMORAT','ALERTA','TRANQUIL
 let n=parseInt(st.get('irida-num')||'0',10)||0;let estat=ESTATS[Math.floor(Math.random()*ESTATS.length)];
 function mock(){$('mockN').textContent=String(n).padStart(2,'0');$('mockE').textContent=estat}mock();
 const base=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');
+function webLink(){$('web').href='https://ntfy.sh/'+encodeURIComponent(t.value.trim())}webLink();t.addEventListener('input',webLink);
 $('reset').addEventListener('click',()=>{n=0;st.set('irida-num','0');mock();$('st').className='st';$('st').textContent='El següent serà el subjecte #00.'});
 $('send').addEventListener('click',async()=>{
   const topic=t.value.trim();if(!/^[A-Za-z0-9_-]{1,64}$/.test(topic)){$('st').className='st ko';$('st').textContent='El tema només pot tenir lletres, números, - i _';return}
@@ -90,7 +93,7 @@ $('send').addEventListener('click',async()=>{
   const msg="Lectura completada\nEstat d'ànim: "+estat;
   const url='https://ntfy.sh/'+encodeURIComponent(topic)+'?'+new URLSearchParams({title:'IRIDA · Subjecte #'+id,priority:'4',click:base+'ull.html?n='+id+'&e='+encodeURIComponent(estat),icon:base+'img/irida-icon.png'}).toString();
   let ok=false,detall='';
-  try{const r=await fetch(url,{method:'POST',body:msg});ok=r.ok;if(!ok)detall='resposta '+r.status}
+  try{const r=await fetch(url,{method:'POST',body:msg});ok=r.ok;let j=null;try{j=await r.json()}catch(_){}detall=ok?('id '+(j&&j.id||'?')):('resposta '+r.status+(j&&j.error?' · '+j.error:''))}
   catch(e){detall=String(e&&e.message||e);
     try{await fetch(url,{method:'POST',mode:'no-cors',body:msg});ok=true;detall='sense confirmació'}catch(e2){detall=String(e2&&e2.message||e2)}}
   if(ok){$('st').className='st ok';$('st').textContent='Enviada'+(detall?' ('+detall+')':'')+'. Mira el mòbil.';n++;st.set('irida-num',String(n));estat=ESTATS[Math.floor(Math.random()*ESTATS.length)];mock()}
