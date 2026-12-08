@@ -68,7 +68,18 @@ input:focus{outline:2px solid var(--signal);outline-offset:1px}
     <div class="st" id="st" aria-live="polite"></div>
     <button class="btn ghost" type="button" id="reset">Tornar a començar des del #00</button>
     <a class="btn ghost" id="web" href="https://ntfy.sh/" style="text-decoration:none">Veure els missatges del tema a ntfy.sh</a>
-    <p class="small" style="margin-top:18px">Versió 4</p>
+    <section class="step" style="margin-top:22px">
+      <span class="mono">Diagnòstic</span>
+      <h2>Quina arriba?</h2>
+      <p class="small">Prem-los d'un en un, esperant uns segons entre cada un, i apunta quines t'arriben al mòbil.</p>
+      <button class="btn ghost" type="button" data-v="A">A · només text</button>
+      <button class="btn ghost" type="button" data-v="B">B · text + títol</button>
+      <button class="btn ghost" type="button" data-v="C">C · B + enllaç simple</button>
+      <button class="btn ghost" type="button" data-v="D">D · C + enllaç amb dades</button>
+      <button class="btn ghost" type="button" data-v="E">E · D + icona i prioritat</button>
+      <div class="st" id="st2" aria-live="polite"></div>
+    </section>
+    <p class="small" style="margin-top:18px">Versió 5</p>
     <p class="small">En tocar-la s'obrirà l'informe de l'ull en mode de prova. Amb la diadema, s'obrirà amb la foto que hagi fet. A l'iPhone, la notificació porta la icona d'ntfy; a Android, la d'IRIDA.</p>
   </section>
 </main>
@@ -84,6 +95,18 @@ const ESTATS=['NERVIÓS','IL·LUSIONAT','EUFÒRIC','ENAMORAT','ALERTA','TRANQUIL
 let n=parseInt(st.get('irida-num')||'0',10)||0;let estat=ESTATS[Math.floor(Math.random()*ESTATS.length)];
 function mock(){$('mockN').textContent=String(n).padStart(2,'0');$('mockE').textContent=estat}mock();
 const base=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');
+document.querySelectorAll('[data-v]').forEach(btn=>btn.addEventListener('click',async()=>{
+  const v=btn.dataset.v,topic=t.value.trim(),s2=$('st2');
+  const p={};
+  if(v>='B')p.title='IRIDA · Subjecte #00';
+  if(v>='C')p.click=base+'ull.html';
+  if(v>='D')p.click=base+'ull.html?n=00&e='+encodeURIComponent('NERVIÓS');
+  if(v>='E'){p.icon=base+'img/irida-icon.png';p.priority='4'}
+  const body=v==='A'?'Prova A: només text':"Prova "+v+"\nLectura completada\nEstat d'ànim: NERVIÓS";
+  const qs=new URLSearchParams(p).toString();
+  try{const r=await fetch('https://ntfy.sh/'+encodeURIComponent(topic)+(qs?'?'+qs:''),{method:'POST',body});s2.className='st '+(r.ok?'ok':'ko');s2.textContent='Prova '+v+(r.ok?' enviada':' error '+r.status)}
+  catch(e){s2.className='st ko';s2.textContent='Prova '+v+': '+e.message}
+}));
 function webLink(){$('web').href='https://ntfy.sh/'+encodeURIComponent(t.value.trim())}webLink();t.addEventListener('input',webLink);
 $('reset').addEventListener('click',()=>{n=0;st.set('irida-num','0');mock();$('st').className='st';$('st').textContent='El següent serà el subjecte #00.'});
 $('send').addEventListener('click',async()=>{
