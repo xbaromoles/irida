@@ -1,8 +1,18 @@
 # IRIDA · Tercer ull (wearable)
 
-Prototip amb **ESP32-CAM (AI Thinker)**. Quan prems el botó, la càmera fa una foto de la persona del davant i t'arriba al mòbil una notificació amb el seu "estat d'ànim".
+Prototip amb **ESP32-CAM (AI Thinker)**.
 
-**L'estat d'ànim és inventat.** La foto només serveix per triar el missatge i s'esborra al moment: no es guarda ni s'envia enlloc.
+1. **Prems el botó:** la càmera fa una foto en color (1600 × 1200) i la guarda **només a la memòria de la diadema**. Hi caben les 5 últimes, i s'esborren en apagar-la.
+2. **T'arriba una notificació** al mòbil: "Subjecte #0203 · Lectura completada".
+3. **En tocar-la**, s'obre l'informe que serveix la mateixa diadema. Dins del teu mòbil:
+   - es localitza l'ull i s'hi fa zoom;
+   - es millora la imatge i s'hi dibuixa un iris detallat;
+   - es **mesura** la mida de la pupil·la, l'obertura de l'ull i cap on mira.
+4. **L'estat d'ànim és inventat**, però quadra amb les mesures: pupil·les dilatades → nerviós o il·lusionat; ull poc obert → cansat…
+
+La foto va de la diadema al mòbil per la zona Wi-Fi i no puja a cap servidor d'internet. Al final de l'informe hi ha el botó **"Esborrar totes les fotos de la diadema"**.
+
+**Abans de fer cap foto, demana permís a la persona, i esborra les fotos en acabar la presentació.**
 
 ## 1. Material
 - ESP32-CAM amb la placa programadora USB (ESP32-CAM-MB)
@@ -56,11 +66,10 @@ Quan l'ESP32-CAM està posada a la placa programadora, els pins queden tapats. P
 ```
 
 ## 6. Com funciona
-- **Encesa:** el LED vermell petit fa una pampallugada llarga quan està connectada al Wi-Fi.
-- **Prems el botó:** el LED s'encén mentre escaneja.
-- **2 pampallugades:** notificació enviada. **Si toques la notificació**, s'obre l'informe amb l'estètica d'IRIDA: `xbaromoles.github.io/irida/web/escaneig.html`. Les lectures que obris es guarden a l'apartat "Lectures anteriors" del mateix mòbil.
-- **Consell:** des de Safari, obre l'informe i fes **Compartir → Afegir a la pantalla d'inici**. Tindràs la icona d'IRIDA i s'obrirà com si fos una app.
-- **Pampallugades ràpides:** no s'ha pogut enviar. Mira el Monitor sèrie.
+- **Encesa:** el LED vermell petit fa una pampallugada llarga quan està connectada. El Monitor sèrie mostra l'adreça de l'informe, per exemple `http://172.20.10.3`.
+- **Prems el botó:** el LED s'encén mentre fa la foto. **2 pampallugades** vol dir notificació enviada.
+- **Toques la notificació:** s'obre l'informe. La primera vegada triga uns segons, perquè el mòbil es descarrega el detector de cares.
+- **Per a una bona lectura:** fes la foto a **30–60 cm**, amb llum de cara i amb la persona mirant a la càmera. Si és lluny, l'informe ho marca com a "lluny" i la pupil·la és estimada.
 
 ## 7. Problemes habituals
 | Què passa | Solució |
@@ -69,4 +78,6 @@ Quan l'ESP32-CAM està posada a la placa programadora, els pins queden tapats. P
 | `la càmera no arrenca` | Revisa que el cable pla de la càmera estigui ben ficat i amb la pestanya tancada |
 | No es connecta al Wi-Fi | Ha de ser una xarxa de 2,4 GHz. Comprova el nom i la contrasenya (distingeixen majúscules) |
 | No arriba la notificació | El nom del tema ha de ser exactament igual al programa i a l'app ntfy |
-| `Massa fosc per llegir l'ull` | Hi ha poca llum. Pots posar `USAR_FLASH = true` perquè faci un flaix |
+| L'informe no s'obre en tocar la notificació | El mòbil ha d'estar a la mateixa xarxa que la diadema: la diadema connectada a la teva zona Wi-Fi i tu obrint-lo des d'aquest mòbil |
+| "Ull estimat" o "lluny" | Apropa't (30–60 cm) i que la persona miri a la càmera. Amb poca llum, posa `USAR_FLASH = true` |
+| Error de compilació `informe.h` | El fitxer `informe.h` ha d'estar a la mateixa carpeta que `irida_diadema.ino` |
