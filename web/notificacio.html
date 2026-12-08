@@ -88,7 +88,7 @@ $('send').addEventListener('click',async()=>{
   const b=$('send');b.setAttribute('aria-busy','true');$('st').className='st';$('st').textContent='Enviant…';
   const id=String(n).padStart(2,'0');
   const msg="Lectura completada\nEstat d'ànim: "+estat;
-  const url='https://ntfy.sh/'+encodeURIComponent(topic)+'?'+new URLSearchParams({title:'IRIDA · Subjecte #'+id,priority:'4',click:base+'ull.html?n='+id+'&e='+encodeURIComponent(estat),icon:base+'img/irida-icon.png',attach:base+'img/irida-icon.png',filename:'irida.png'}).toString();
+  const url='https://ntfy.sh/'+encodeURIComponent(topic)+'?'+new URLSearchParams({title:'IRIDA · Subjecte #'+id,priority:'4',click:base+'ull.html?n='+id+'&e='+encodeURIComponent(estat),icon:base+'img/irida-icon.png'}).toString();
   let ok=false,detall='';
   try{const r=await fetch(url,{method:'POST',body:msg});ok=r.ok;if(!ok)detall='resposta '+r.status}
   catch(e){detall=String(e&&e.message||e);
