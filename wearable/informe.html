@@ -70,6 +70,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hist a.cur{color:var(--signal)}
 .btn{display:block;width:100%;margin-top:22px;min-height:52px;border-radius:999px;border:1px solid var(--faint);background:none;color:var(--ink);font:500 14px "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .msg{padding:40px 0;color:var(--dim)}
+.pick{display:flex;align-items:center;justify-content:center;background:var(--signal);border-color:var(--signal);color:#04130c;font-weight:600}
 .msg h2{color:var(--ink);font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 112;font-weight:800;margin:0 0 10px}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-block:20px calc(28px + env(safe-area-inset-bottom,0px));color:#5c5c58;font-size:12px;line-height:1.6}
 @media (prefers-reduced-motion:reduce){.scan{animation:none;display:none}}
@@ -82,6 +83,12 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-block:20px calc(
 </div></header>
 
 <main class="col">
+  <section id="demo" class="msg" hidden>
+    <h2>Prova el Tercer ull</h2>
+    <p>Sense la diadema, pots provar l'anàlisi amb una foto feta des d'aquí. Fes-la de prop (30–60 cm), amb llum de cara i mirant a la càmera. La foto s'analitza en aquest dispositiu i no s'envia enlloc.</p>
+    <label class="btn pick" for="pick">Fer o triar una foto</label>
+    <input id="pick" type="file" accept="image/*" hidden>
+  </section>
   <section id="err" class="msg" hidden><h2 id="errT">Sense connexió amb la diadema</h2><p id="errP">Aquesta pàgina s'obre tocant la notificació, amb el mòbil connectat a la mateixa zona Wi-Fi que la diadema.</p></section>
 
   <div id="rep">
@@ -102,7 +109,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-block:20px calc(
   </section>
   <section class="note"><span class="mono">Observació</span><p id="extra">—</p></section>
   <div class="data" id="data"></div>
-  <div class="orig"><canvas id="thumb" width="192" height="192"></canvas><span>Captura original. L'ull s'ha localitzat i ampliat en aquest mòbil; la foto no ha sortit de la xarxa de la diadema.</span></div>
+  <div class="orig"><canvas id="thumb" width="192" height="192"></canvas><span id="origTxt">Captura original. L'ull s'ha localitzat i ampliat en aquest mòbil; la foto no ha sortit de la xarxa de la diadema.</span></div>
   </div>
 
   <section class="hist"><div class="mono"><span>Lectures a la diadema</span><span id="hcount">0</span></div><ol id="hist"></ol></section>
@@ -123,14 +130,25 @@ const busy=t=>{$('busyTxt').textContent=t};
 function fail(t,p){$('rep').hidden=true;$('err').hidden=false;$('errT').textContent=t;if(p)$('errP').textContent=p;$('stateTxt').textContent='Error'}
 
 /* ---------- 1. quina lectura i d'on ve la foto ---------- */
-let info={ids:[],last:0};
+let info={ids:[],last:0},demo=false;
 let id=parseInt(q.get('id'),10)||0, imgURL=q.get('img');
 if(!imgURL){
-  try{const r=await fetch('/info',{cache:'no-store'});info=await r.json();}catch(e){fail('Sense connexió amb la diadema');throw e}
-  if(!info.ids||!info.ids.length){fail('Encara no hi ha cap lectura','Prem el botó de la diadema per fer-ne una.');throw new Error('buit')}
-  if(!id||!info.ids.includes(id))id=info.last;
-  imgURL='/foto?id='+id;
+  try{const r=await fetch('/info',{cache:'no-store'});if(!r.ok)throw new Error(r.status);info=await r.json();}catch(e){demo=true}
+  if(!demo){
+    if(!info.ids||!info.ids.length){fail('Encara no hi ha cap lectura','Prem el botó de la diadema per fer-ne una.');throw new Error('buit')}
+    if(!id||!info.ids.includes(id))id=info.last;
+    imgURL='/foto?id='+id;
+  }
 }else{info={ids:[id||1],last:id||1}}
+/* mode de prova: sense diadema, fes o tria una foto des d'aquest dispositiu */
+if(demo){
+  $('rep').hidden=true;$('demo').hidden=false;$('stateTxt').textContent='Mode de prova';
+  imgURL=await new Promise(ok=>$('pick').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)ok(URL.createObjectURL(f))}));
+  $('demo').hidden=true;$('rep').hidden=false;$('stateTxt').textContent='Analitzant';
+  id=200+Math.floor(Math.random()*90);info={ids:[],last:id};
+  document.querySelector('.hist').hidden=true;$('del').hidden=true;
+  $('origTxt').textContent='Foto original. S\'ha analitzat dins d\'aquest dispositiu i no s\'ha enviat enlloc.';
+}
 if(!id)id=1;
 const sid=String(id).padStart(4,'0');
 $('sid').textContent='#'+sid;
