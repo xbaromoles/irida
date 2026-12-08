@@ -84,7 +84,7 @@ $('send').addEventListener('click',async()=>{
   const b=$('send');b.setAttribute('aria-busy','true');$('st').className='st';$('st').textContent='Enviant…';
   const id=String(n).padStart(4,'0');
   const msg="Lectura completada.\nToca per veure l'informe.";
-  const url='https://ntfy.sh/'+encodeURIComponent(topic)+'?'+new URLSearchParams({title:'IRIDA · Subjecte #'+id,tags:'eye',priority:'4',click:base+'ull.html',icon:base+'img/irida-icon.png'}).toString();
+  const url='https://ntfy.sh/'+encodeURIComponent(topic)+'?'+new URLSearchParams({title:'IRIDA · Subjecte #'+id,tags:'eye',priority:'4',click:base+'ull.html',icon:base+'img/irida-icon.png',attach:base+'img/irida-icon.png',filename:'irida.png'}).toString();
   let ok=false,detall='';
   try{const r=await fetch(url,{method:'POST',body:msg});ok=r.ok;if(!ok)detall='resposta '+r.status}
   catch(e){detall=String(e&&e.message||e);
