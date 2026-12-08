@@ -148,19 +148,20 @@ if(demo){
   $('rep').hidden=true;$('demo').hidden=false;$('stateTxt').textContent='Mode de prova';
   imgURL=await new Promise(ok=>$('pick').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)ok(URL.createObjectURL(f))}));
   $('demo').hidden=true;$('rep').hidden=false;$('stateTxt').textContent='Analitzant';
-  id=200+Math.floor(Math.random()*90);info={ids:[],last:id};
+  id=id||1;info={ids:[],last:id};
   document.querySelector('.hist').hidden=true;$('del').hidden=true;
   $('origTxt').textContent='Foto original. S\'ha analitzat dins d\'aquest dispositiu i no s\'ha enviat enlloc.';
 }
 if(!id)id=1;
-const sid=String(id).padStart(4,'0');
+const nP=q.get('n');
+const sid=(nP!==null&&/^\d{1,4}$/.test(nP))?nP.padStart(2,'0'):String(Math.max(0,id-1)).padStart(2,'0');
 $('sid').textContent='#'+sid;
 const now=new Date();$('when').textContent=two(now.getHours())+':'+two(now.getMinutes())+' · '+two(now.getDate())+'/'+two(now.getMonth()+1);
 
 /* historial i esborrar */
 const hl=$('hist');$('hcount').textContent=info.ids.length;
-[...info.ids].reverse().forEach(n=>{const li=document.createElement('li'),a=document.createElement('a');a.href='?id='+n;if(n===id)a.className='cur';
-  const s1=document.createElement('span');s1.textContent='Subjecte #'+String(n).padStart(4,'0');const s2=document.createElement('span');s2.textContent=n===id?'oberta':'veure';a.append(s1,s2);li.append(a);hl.append(li)});
+[...info.ids].reverse().forEach(n=>{const li=document.createElement('li'),a=document.createElement('a');a.href='?id='+n+'&n='+String(Math.max(0,n-1)).padStart(2,'0');if(n===id)a.className='cur';
+  const s1=document.createElement('span');s1.textContent='Subjecte #'+String(Math.max(0,n-1)).padStart(2,'0');const s2=document.createElement('span');s2.textContent=n===id?'oberta':'veure';a.append(s1,s2);li.append(a);hl.append(li)});
 $('del').addEventListener('click',async()=>{const b=$('del');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Toca un altre cop per confirmar';return}
   try{await fetch('/esborra',{method:'POST'});b.textContent='Fotos esborrades';setTimeout(()=>location.href='/',900)}catch(e){b.textContent='No s\'ha pogut esborrar'}});
 
@@ -252,10 +253,12 @@ const cans=M.open<.2?'alt':M.open<.27?'mitjà':'baix';
 const off=Math.abs(M.gaze-.5);const mir=off<.07?'directa':off<.14?'esquiva':'perduda';
 const moods={dilatades:['nerviós','il·lusionat','eufòric','enamorat','alerta'],contretes:['tranquil','avorrit','desconfiat','distant'],normals:['content','distret','curiós','pensatiu']};
 let estat=pick(moods[pup]);if(cans==='alt')estat=pick(['cansat','trist','distret','avorrit']);
+const eP=(q.get('e')||'').toLocaleLowerCase('ca');
 const interes=mir==='directa'?(pup==='dilatades'?'alt':'mitjà'):(mir==='esquiva'?'baix':pick(['baix','mitjà']));
 const perc=62+Math.floor(rnd()*31);
 const extres={'nerviós':'Està pendent de com reacciones','il·lusionat':'Li agrada aquesta conversa','eufòric':'Està a punt de riure',enamorat:'Li caus molt bé',alerta:'Està en guàrdia',tranquil:'Està còmode amb tu',avorrit:'Vol canviar de tema',desconfiat:'No es creu el que li dius',distant:'Té el cap en una altra banda',content:'Està de bon humor',distret:'Està pensant en una altra cosa','curiós':'Vol saber més de tu',pensatiu:'Està rumiant alguna cosa',cansat:'Ha dormit poc',trist:'Avui no és el seu dia'};
 
+if(eP&&extres[eP])estat=eP;
 $('estat').textContent=estat;$('conf').textContent=perc+' %';
 $('pup').textContent=pup;$('pupN').textContent='ràtio '+M.ratio.toFixed(2)+(M.far?' · lluny':'');
 $('mir').textContent=mir;$('mirN').textContent='desviació '+(off*100).toFixed(0)+' %';

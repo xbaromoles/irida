@@ -3,7 +3,10 @@
 Prototip amb **ESP32-CAM (AI Thinker)**.
 
 1. **Prems el botó:** la càmera fa una foto en color (1600 × 1200) i la guarda **només a la memòria de la diadema**. Hi caben les 5 últimes, i s'esborren en apagar-la.
-2. **T'arriba una notificació** al mòbil: "Subjecte #0203 · Lectura completada".
+2. **T'arriba una notificació** al mòbil:
+   > **IRIDA · Subjecte #00**
+   > Lectura completada
+   > Estat d'ànim: NERVIÓS
 3. **En tocar-la**, s'obre l'informe que serveix la mateixa diadema. Dins del teu mòbil:
    - es localitza l'ull i s'hi fa zoom;
    - es millora la imatge i s'hi dibuixa un iris detallat;
@@ -69,6 +72,7 @@ Quan l'ESP32-CAM està posada a la placa programadora, els pins queden tapats. P
 - **Encesa:** el LED vermell petit fa una pampallugada llarga quan està connectada. El Monitor sèrie mostra l'adreça de l'informe, per exemple `http://172.20.10.3`.
 - **Prems el botó:** el LED s'encén mentre fa la foto. **2 pampallugades** vol dir notificació enviada.
 - **Toques la notificació:** s'obre l'informe. La primera vegada triga uns segons, perquè el mòbil es descarrega el detector de cares.
+- **Tornar a començar des del subjecte #00:** mantén el botó premut mentre l'engegues, fins que el LED faci 3 pampallugades.
 - **Per a una bona lectura:** fes la foto a **30–60 cm**, amb llum de cara i amb la persona mirant a la càmera. Si és lluny, l'informe ho marca com a "lluny" i la pupil·la és estimada.
 
 ## 7. Problemes habituals

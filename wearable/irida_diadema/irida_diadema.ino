@@ -114,7 +114,7 @@ bool iniciaCamera() {
 }
 
 // Fa la foto i la guarda a la memòria. Retorna l'id o 0 si falla.
-uint32_t fesFoto() {
+uint32_t fesFoto(uint32_t id) {
   camera_fb_t* vella = esp_camera_fb_get();          // descartem una imatge vella
   if (vella) esp_camera_fb_return(vella);
 
@@ -129,16 +129,13 @@ uint32_t fesFoto() {
   size_t len = fb->len;
   esp_camera_fb_return(fb);
 
-  uint32_t id = prefs.getUInt("subjecte", 200) + 1;
-  prefs.putUInt("subjecte", id);
-
   if (nFotos == MAX_FOTOS) {                         // esborrem la més antiga
     free(fotos[0].buf);
     for (int i = 1; i < MAX_FOTOS; i++) fotos[i - 1] = fotos[i];
     nFotos--;
   }
   fotos[nFotos++] = { copia, len, id };
-  Serial.printf("Foto #%04lu guardada a la memòria (%u KB)\n", (unsigned long)id, (unsigned)(len / 1024));
+  Serial.printf("Foto guardada a la memòria (%u KB)\n", (unsigned)(len / 1024));
   return id;
 }
 
@@ -146,6 +143,23 @@ void esborraFotos() {
   for (int i = 0; i < nFotos; i++) free(fotos[i].buf);
   nFotos = 0;
   Serial.println("Totes les fotos esborrades.");
+}
+
+// ---------------- Estats d'ànim (inventats) ----------------
+// En majúscules perquè destaquin a la notificació. L'informe del mòbil fa servir el mateix.
+const char* ESTATS[] = { "NERVIÓS", "IL·LUSIONAT", "EUFÒRIC", "ENAMORAT", "ALERTA", "TRANQUIL", "AVORRIT",
+                         "DESCONFIAT", "DISTANT", "CONTENT", "DISTRET", "CURIÓS", "PENSATIU", "CANSAT", "TRIST" };
+const int N_ESTATS = sizeof(ESTATS) / sizeof(ESTATS[0]);
+
+String codificaUrl(const String& s) {
+  const char* hex = "0123456789ABCDEF";
+  String o;
+  for (size_t i = 0; i < s.length(); i++) {
+    uint8_t c = (uint8_t)s[i];
+    if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-' || c == '_' || c == '.') o += (char)c;
+    else { o += '%'; o += hex[c >> 4]; o += hex[c & 15]; }
+  }
+  return o;
 }
 
 // ---------------- Servidor de l'informe ----------------
@@ -209,7 +223,7 @@ bool connectaWifi(unsigned long espera_ms) {
   return false;
 }
 
-bool enviaNotificacio(const String& titol, const String& missatge, const char* etiqueta, const String& enllac) {
+bool enviaNotificacio(const String& titol, const String& missatge, const String& enllac) {
   if (!connectaWifi(15000)) return false;
   WiFiClientSecure client;
   client.setInsecure();               // prototip: no comprovem el certificat de ntfy.sh
@@ -219,7 +233,7 @@ bool enviaNotificacio(const String& titol, const String& missatge, const char* e
   String json = String("{\"topic\":\"") + escapaJson(NTFY_TEMA) +
                 "\",\"title\":\"" + escapaJson(titol) +
                 "\",\"message\":\"" + escapaJson(missatge) +
-                "\",\"tags\":[\"" + etiqueta + "\"],\"priority\":4" +
+                "\",\"priority\":4" +
                 ",\"icon\":\"" + URL_ICONA + "\"" +
                 (enllac.length() ? String(",\"click\":\"") + escapaJson(enllac) + "\"" : String("")) + "}";
   int codi = http.POST(json);
@@ -232,17 +246,27 @@ bool enviaNotificacio(const String& titol, const String& missatge, const char* e
 void escaneja() {
   Serial.println("\n--- BOTÓ: escanejant ---");
   led(true);
-  uint32_t id = camaraOk ? fesFoto() : 0;
+  uint32_t num = prefs.getUInt("num", 0);          // número de subjecte: comença a 00
+  uint32_t id = camaraOk ? fesFoto(num + 1) : 0;   // id intern de la foto (mai 0)
   if (!id) {
-    enviaNotificacio("IRIDA · Error", "No s'ha pogut fer la foto. Reinicia la diadema.", "warning", "");
+    enviaNotificacio("IRIDA · Error", "No s'ha pogut fer la foto. Reinicia la diadema.", "");
     led(false); parpelleja(5, 80);
     return;
   }
-  char titol[48];
-  snprintf(titol, sizeof(titol), "IRIDA · Subjecte #%04lu", (unsigned long)id);
-  String enllac = String("http://") + WiFi.localIP().toString() + "/?id=" + id;
-  Serial.println(enllac);
-  bool enviat = enviaNotificacio(titol, "Lectura completada.\nToca per veure l'informe.", "eye", enllac);
+  prefs.putUInt("num", num + 1);
+
+  randomSeed(esp_random());
+  const char* estat = ESTATS[random(N_ESTATS)];
+
+  char titol[40];
+  snprintf(titol, sizeof(titol), "IRIDA · Subjecte #%02lu", (unsigned long)num);
+  char numTxt[8];
+  snprintf(numTxt, sizeof(numTxt), "%02lu", (unsigned long)num);
+  String missatge = String("Lectura completada\nEstat d'ànim: ") + estat;
+  String enllac = String("http://") + WiFi.localIP().toString() + "/?id=" + id + "&n=" + numTxt + "&e=" + codificaUrl(estat);
+  Serial.println(titol); Serial.println(missatge); Serial.println(enllac);
+
+  bool enviat = enviaNotificacio(titol, missatge, enllac);
   led(false);
   parpelleja(enviat ? 2 : 6, enviat ? 120 : 60);
 }
@@ -256,6 +280,17 @@ void setup() {
   pinMode(PIN_FLASH, OUTPUT); digitalWrite(PIN_FLASH, LOW);
   pinMode(PIN_BOTO, INPUT_PULLUP);
   prefs.begin("irida", false);
+
+  // Per tornar a començar des del subjecte #00: mantén el botó premut mentre l'engegues (3 s)
+  if (digitalRead(PIN_BOTO) == LOW) {
+    delay(3000);
+    if (digitalRead(PIN_BOTO) == LOW) {
+      prefs.putUInt("num", 0);
+      Serial.println("Comptador reiniciat: el següent serà el subjecte #00.");
+      parpelleja(3, 200);
+      while (digitalRead(PIN_BOTO) == LOW) delay(10);   // espera que deixis anar el botó
+    }
+  }
 
   camaraOk = iniciaCamera();
   if (!camaraOk) parpelleja(10, 60);
