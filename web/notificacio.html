@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="img/irida-icon.png">
+<title>IRIDA · Prova de notificació</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#050505;--ink:#f5f5f2;--dim:#8d8d89;--faint:#2b2b29;--line:#1a1a19;--signal:#3FBF85;--rec:#ff3b30;
+  --pl:max(20px,env(safe-area-inset-left,0px));--pr:max(20px,env(safe-area-inset-right,0px));color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.5 "Geist",-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.col{max-width:520px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top,0px)) var(--pr) calc(40px + env(safe-area-inset-bottom,0px)) var(--pl)}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+h1{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 125;font-weight:800;text-transform:uppercase;letter-spacing:-.02em;font-size:40px;line-height:.92;margin:14px 0 10px}
+p{color:#d9dad6;margin:0 0 14px}
+.step{border-top:1px solid var(--faint);padding:20px 0}
+.step h2{font-size:18px;font-weight:600;margin:6px 0 8px}
+label{display:block;font-size:14px;color:var(--dim);margin-bottom:6px}
+input{width:100%;font:16px "Geist Mono",monospace;background:#0e100e;color:var(--ink);border:1px solid var(--faint);border-radius:10px;padding:14px}
+input:focus{outline:2px solid var(--signal);outline-offset:1px}
+.btn{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:60px;margin-top:14px;border:0;border-radius:999px;background:var(--signal);color:#04130c;font:800 16px "Archivo",sans-serif;font-variation-settings:"wdth" 125;text-transform:uppercase;letter-spacing:.03em;padding:0 26px;cursor:pointer}
+.btn.ghost{background:none;border:1px solid var(--faint);color:var(--ink);font:500 13px "Geist Mono",monospace;letter-spacing:.08em;min-height:48px;justify-content:center}
+.btn[aria-busy=true]{opacity:.4;pointer-events:none}
+.st{min-height:1.5em;margin-top:12px;font-family:"Geist Mono",monospace;font-size:13px}
+.st.ok{color:var(--signal)}.st.ko{color:var(--rec)}
+/* com es veurà */
+.mock{margin-top:8px;border-radius:22px;background:rgba(40,42,40,.85);padding:14px 16px;display:grid;grid-template-columns:38px minmax(0,1fr);gap:4px 12px;border:1px solid #333}
+.mock img{width:38px;height:38px;border-radius:9px;grid-row:span 3}
+.mock .t{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:15px}
+.mock .t .ago{font-weight:400;color:var(--dim);font-size:13px}
+.mock .t .tt{font-weight:600}
+.mock .m{font-size:15px;color:#e8e8e4;line-height:1.35}
+.small{font-size:13px;color:var(--dim)}
+</style>
+</head>
+<body>
+<main class="col">
+  <span class="mono">IRIDA · Tercer ull</span>
+  <h1>Prova de notificació</h1>
+  <p>Envia't la mateixa notificació que enviarà la diadema quan premis el botó.</p>
+
+  <section class="step">
+    <span class="mono">Pas 1</span>
+    <h2>Instal·la ntfy al mòbil</h2>
+    <p>Descarrega l'app gratuïta <b>ntfy</b> (App Store o Google Play), permet-li les notificacions i prem <b>+</b> per subscriure't a aquest tema:</p>
+    <label for="topic">Tema (el teu canal secret)</label>
+    <input id="topic" autocomplete="off" spellcheck="false">
+    <button class="btn ghost" type="button" id="copy">Copiar el tema</button>
+  </section>
+
+  <section class="step">
+    <span class="mono">Pas 2</span>
+    <h2>Envia-te-la</h2>
+    <p class="small">Així es veurà al mòbil:</p>
+    <div class="mock" aria-hidden="true">
+      <img src="img/irida-icon.png" alt="">
+      <div class="t"><b class="tt">IRIDA · Subjecte #<span id="mockN">0203</span></b><span class="ago">ara</span></div>
+      <div class="m">Lectura completada.<br>Toca per veure l'informe.</div>
+    </div>
+    <button class="btn" type="button" id="send"><span>Enviar notificació</span><span aria-hidden="true">→</span></button>
+    <div class="st" id="st" aria-live="polite"></div>
+    <p class="small">En tocar-la s'obrirà l'informe de l'ull en mode de prova. Amb la diadema, s'obrirà amb la foto que hagi fet. A l'iPhone, la notificació porta la icona d'ntfy; a Android, la d'IRIDA.</p>
+  </section>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const st={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function nou(){const a='abcdefghjkmnpqrstuvwxyz23456789';let s='irida-';for(let i=0;i<8;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
+const t=$('topic');t.value=st.get('irida-topic')||nou();st.set('irida-topic',t.value);
+t.addEventListener('input',()=>st.set('irida-topic',t.value.trim()));
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(t.value);$('copy').textContent='Copiat'}catch(e){t.select();$('copy').textContent='Seleccionat: copia\'l'}setTimeout(()=>$('copy').textContent='Copiar el tema',1800)});
+let n=200+Math.floor(Math.random()*90);$('mockN').textContent=String(n).padStart(4,'0');
+const base=location.href.replace(/[^/]*$/,'');
+$('send').addEventListener('click',async()=>{
+  const topic=t.value.trim();if(!/^[A-Za-z0-9_-]{1,64}$/.test(topic)){$('st').className='st ko';$('st').textContent='El tema només pot tenir lletres, números, - i _';return}
+  const b=$('send');b.setAttribute('aria-busy','true');$('st').className='st';$('st').textContent='Enviant…';
+  const id=String(n).padStart(4,'0');
+  try{
+    const r=await fetch('https://ntfy.sh/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      topic,title:'IRIDA · Subjecte #'+id,message:"Lectura completada.\nToca per veure l'informe.",tags:['eye'],priority:4,
+      icon:base+'img/irida-icon.png',click:base+'ull.html'})});
+    if(!r.ok)throw new Error(r.status);
+    $('st').className='st ok';$('st').textContent='Enviada. Mira el mòbil.';
+    n++;$('mockN').textContent=String(n).padStart(4,'0');
+  }catch(e){$('st').className='st ko';$('st').textContent='No s\'ha pogut enviar. Comprova la connexió i torna-ho a provar.'}
+  b.removeAttribute('aria-busy');
+});
+}
+</script>
+</body>
+</html>
