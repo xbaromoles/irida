@@ -27,6 +27,10 @@ const char* WIFI_CONTRASENYA = "CONTRASENYA";
 const char* NTFY_TEMA       = "irida-canvia-aixo-1234";     // el mateix nom que poses a l'app ntfy
 // ============================================================
 
+// Pàgina de l'informe (s'obre en tocar la notificació) i icona d'IRIDA
+const char* URL_INFORME = "https://xbaromoles.github.io/irida/web/escaneig.html";
+const char* URL_ICONA   = "https://xbaromoles.github.io/irida/web/img/irida-icon.png";
+
 const int  PIN_BOTO   = 13;     // botó entre IO13 i GND
 const int  PIN_LED    = 33;     // LED vermell petit de la placa (s'encén amb LOW)
 const int  PIN_FLASH  = 4;      // LED blanc gran (flaix)
@@ -152,6 +156,18 @@ String escapaJson(const String& s) {
   return o;
 }
 
+// Codifica un text per posar-lo dins d'un enllaç (accents inclosos)
+String codificaUrl(const String& s) {
+  const char* hex = "0123456789ABCDEF";
+  String o;
+  for (size_t i = 0; i < s.length(); i++) {
+    uint8_t c = (uint8_t)s[i];
+    if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-' || c == '_' || c == '.') o += (char)c;
+    else { o += '%'; o += hex[c >> 4]; o += hex[c & 15]; }
+  }
+  return o;
+}
+
 // ---------------- Wi-Fi i notificació ----------------
 bool connectaWifi(unsigned long espera_ms) {
   if (WiFi.status() == WL_CONNECTED) return true;
@@ -167,7 +183,7 @@ bool connectaWifi(unsigned long espera_ms) {
   return WiFi.status() == WL_CONNECTED;
 }
 
-bool enviaNotificacio(const String& titol, const String& missatge, const char* etiqueta) {
+bool enviaNotificacio(const String& titol, const String& missatge, const char* etiqueta, const String& enllac = "") {
   if (!connectaWifi(15000)) return false;
   WiFiClientSecure client;
   client.setInsecure();               // prototip: no comprovem el certificat de ntfy.sh
@@ -177,7 +193,9 @@ bool enviaNotificacio(const String& titol, const String& missatge, const char* e
   String json = String("{\"topic\":\"") + escapaJson(NTFY_TEMA) +
                 "\",\"title\":\"" + escapaJson(titol) +
                 "\",\"message\":\"" + escapaJson(missatge) +
-                "\",\"tags\":[\"" + etiqueta + "\"],\"priority\":4}";
+                "\",\"tags\":[\"" + etiqueta + "\"],\"priority\":4" +
+                ",\"icon\":\"" + URL_ICONA + "\"" +
+                (enllac.length() ? String(",\"click\":\"") + escapaJson(enllac) + "\"" : String("")) + "}";
   int codi = http.POST(json);
   http.end();
   Serial.printf("Notificació enviada · resposta %d\n", codi);
@@ -223,7 +241,21 @@ void escaneja() {
                extra + ".";
   Serial.println(titol); Serial.println(msg);
 
-  bool enviat = enviaNotificacio(titol, msg, "eye");
+  // enllaç a l'informe amb l'estètica d'IRIDA
+  char num[8]; snprintf(num, sizeof(num), "%04lu", (unsigned long)subjecte);
+  String enllac = String(URL_INFORME) +
+    "?s=" + num +
+    "&e=" + codificaUrl(estat) +
+    "&p=" + perc +
+    "&c=" + codificaUrl(cansament) +
+    "&i=" + codificaUrl(interes) +
+    "&pu=" + codificaUrl(pupil) +
+    "&m=" + codificaUrl(mirada) +
+    "&x=" + codificaUrl(extra) +
+    "&l=" + llum + "&k=" + contrast;
+  Serial.println(enllac);
+
+  bool enviat = enviaNotificacio(titol, msg + "\nToca per veure l'informe.", "eye", enllac);
   led(false);
   parpelleja(enviat ? 2 : 6, enviat ? 120 : 60);
 }

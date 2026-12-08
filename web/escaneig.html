@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#050505">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="IRIDA">
+<link rel="apple-touch-icon" href="img/irida-icon.png">
+<link rel="icon" href="img/irida-icon.png">
+<title>IRIDA · Informe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Informe d'escaneig de la diadema IRIDA. Pensat per al mòbil: s'obre en tocar la notificació. */
+:root{--bg:#050505;--ink:#f5f5f2;--dim:#8d8d89;--faint:#2b2b29;--line:#1a1a19;--rec:#ff3b30;--signal:#3FBF85;--mint:#8FD1B0;--green:#0E3B2C;
+  --pl:max(20px,env(safe-area-inset-left,0px));--pr:max(20px,env(safe-area-inset-right,0px));color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.5 "Geist",-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.col{max-width:560px;margin:0 auto;padding-left:var(--pl);padding-right:var(--pr)}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.xp{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 125;font-weight:800;text-transform:uppercase;letter-spacing:-.02em}
+.thin{font-weight:200;font-variation-settings:"wdth" 62;letter-spacing:0}
+
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(5,5,5,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .col{display:flex;justify-content:space-between;align-items:center;padding-block:14px}
+.logo{font-size:17px;letter-spacing:.08em}
+.state{display:flex;align-items:center;gap:8px;color:var(--dim)}
+.state i{width:7px;height:7px;border-radius:50%;background:var(--signal);box-shadow:0 0 10px var(--signal)}
+
+.hero{position:relative;padding-block:6px 0}
+.irisbox{position:relative;width:min(100%,38svh,420px);aspect-ratio:1;margin:0 auto 10px}
+#iris{width:100%;height:100%;display:block;animation:spin 140s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scanline{position:absolute;left:8%;right:8%;top:0;height:1px;background:var(--signal);box-shadow:0 0 14px 2px rgba(63,191,133,.7);animation:sweep 2.4s ease-in-out 3 alternate,fade .6s ease 7.2s forwards;opacity:.9}
+@keyframes fade{to{opacity:0}}
+@keyframes sweep{from{top:12%}to{top:84%}}
+.id{position:relative;display:flex;justify-content:space-between;gap:12px;color:var(--dim);border-bottom:1px solid var(--faint);padding-bottom:12px}
+.id b{color:var(--ink);font-weight:500}
+
+.mood{position:relative;padding-block:22px 6px}
+.mood .lbl{color:var(--dim)}
+.mood h1{margin:10px 0 0;font-size:clamp(2rem,16vw,5.2rem);line-height:.9;white-space:nowrap}
+.conf{display:flex;align-items:center;gap:14px;margin-top:18px}
+.conf .track{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.conf .track i{display:block;height:100%;width:0;background:var(--signal);transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.conf b{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 125;font-weight:800;font-size:28px;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--faint);margin-top:26px}
+.cell{padding:18px 0;border-bottom:1px solid var(--line)}
+.cell:nth-child(odd){padding-right:16px;border-right:1px solid var(--line)}
+.cell:nth-child(even){padding-left:16px}
+.cell .mono{color:var(--dim);display:block;margin-bottom:8px}
+.cell .v{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 112;font-weight:700;font-size:22px;line-height:1.1;text-transform:uppercase}
+.lvl{display:flex;gap:4px;margin-top:10px}
+.lvl span{flex:1;height:6px;border-radius:2px;background:var(--faint)}
+.lvl span.on{background:var(--signal)}
+
+.note{margin:26px 0 0;padding:18px 0 0;border-top:1px solid var(--faint)}
+.note .mono{color:var(--signal)}
+.note p{margin:10px 0 0;font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 100;font-weight:600;font-size:22px;line-height:1.2}
+
+.data{margin-top:26px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-family:"Geist Mono",monospace;font-size:12px;line-height:1.8;color:var(--dim)}
+.data b{color:var(--ink);font-weight:500}
+
+.hist{margin-top:34px}
+.hist .mono{color:var(--dim);display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--faint)}
+.hist ol{list-style:none;margin:0;padding:0}
+.hist a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.hist a .n{font-family:"Geist Mono",monospace;font-size:12px;color:var(--dim)}
+.hist a .e{text-transform:uppercase;font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 112;font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist a .t{font-family:"Geist Mono",monospace;font-size:12px;color:var(--dim);white-space:nowrap}
+.hist a.cur .e{color:var(--signal)}
+.empty{color:var(--dim);font-size:15px;padding:12px 0}
+
+footer{margin-top:40px;border-top:1px solid var(--line);padding-block:20px calc(28px + env(safe-area-inset-bottom,0px));color:#5c5c58;font-size:12px;line-height:1.6}
+footer .mono{font-size:10px}
+.demo{display:inline-block;margin-left:8px;padding:2px 7px;border:1px solid var(--faint);border-radius:4px;color:var(--dim)}
+@media (prefers-reduced-motion:reduce){#iris,.scanline{animation:none}.scanline{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="col">
+  <span class="logo xp">IRIDA</span>
+  <span class="state mono"><i></i>Lectura completada</span>
+</div></header>
+
+<main class="col">
+  <section class="hero">
+    <div class="irisbox"><canvas id="iris" aria-hidden="true"></canvas><div class="scanline"></div></div>
+    <div class="id mono"><span>Subjecte <b id="sid">#0000</b><span class="demo" id="demo" hidden>Exemple</span></span><span id="when">—</span></div>
+  </section>
+
+  <section class="mood">
+    <span class="lbl mono">Estat d'ànim detectat</span>
+    <h1 class="xp" id="estat">—</h1>
+    <div class="conf"><div class="track"><i id="confBar"></i></div><b id="conf">— %</b></div>
+  </section>
+
+  <section class="grid">
+    <div class="cell"><span class="mono">Cansament</span><div class="v" id="cans">—</div><div class="lvl" id="cansL"><span></span><span></span><span></span></div></div>
+    <div class="cell"><span class="mono">Interès en tu</span><div class="v" id="int">—</div><div class="lvl" id="intL"><span></span><span></span><span></span></div></div>
+    <div class="cell"><span class="mono">Pupil·les</span><div class="v" id="pup">—</div></div>
+    <div class="cell"><span class="mono">Mirada</span><div class="v" id="mir">—</div></div>
+  </section>
+
+  <section class="note">
+    <span class="mono">Observació</span>
+    <p id="extra">—</p>
+  </section>
+
+  <div class="data" id="data"></div>
+
+  <section class="hist">
+    <div class="mono"><span>Lectures anteriors</span><span id="hcount">0</span></div>
+    <ol id="hist"></ol>
+  </section>
+
+  <footer>
+    <span class="mono">IRIDA · Tercer ull · Elisava DATA 2026</span><br>
+    Simulació d'un projecte de disseny. Cap ull no s'ha guardat: la imatge s'esborra a la diadema i aquest informe és inventat.
+  </footer>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const q=new URLSearchParams(location.search);
+const has=q.has('e');
+const R={
+  s: q.get('s') || '0217',
+  e: q.get('e') || 'nerviós',
+  p: Math.max(0,Math.min(100,parseInt(q.get('p'),10)||74)),
+  c: q.get('c') || 'alt',
+  i: q.get('i') || 'baix',
+  pu: q.get('pu') || 'dilatades',
+  m: q.get('m') || 'esquiva',
+  x: q.get('x') || 'Està pensant en una altra cosa',
+  l: q.get('l'), k: q.get('k'),
+  t: parseInt(q.get('t'),10) || Date.now()
+};
+$('demo').hidden=has;
+
+/* text (sempre com a text, mai com a HTML) */
+const sid=String(R.s).replace(/[^0-9]/g,'').padStart(4,'0').slice(-4);
+$('sid').textContent='#'+sid;
+const d=new Date(R.t);
+const two=n=>String(n).padStart(2,'0');
+$('when').textContent=two(d.getHours())+':'+two(d.getMinutes())+' · '+two(d.getDate())+'/'+two(d.getMonth()+1);
+$('estat').textContent=R.e;
+function fitMood(){const el=$('estat'),w=el.parentElement.clientWidth,len=Math.max(6,[...String(R.e)].length);el.style.fontSize=Math.min(84,w/(len*0.8))+'px'}
+fitMood();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{const el=$('estat');if(el.scrollWidth>el.clientWidth)el.style.fontSize=(parseFloat(el.style.fontSize)*el.clientWidth/el.scrollWidth*.97)+'px'});
+$('conf').textContent=R.p+' %';
+requestAnimationFrame(()=>requestAnimationFrame(()=>{$('confBar').style.width=R.p+'%'}));
+const lv={baix:1,'mitjà':2,mitja:2,alt:3};
+function level(id,val){$(id).textContent=val;const n=lv[String(val).toLowerCase()]||0;[...$(id+'L').children].forEach((s,i)=>s.classList.toggle('on',i<n))}
+level('cans',R.c);level('int',R.i);
+$('pup').textContent=R.pu;$('mir').textContent=R.m;
+$('extra').textContent=String(R.x).replace(/\.$/,'')+'.';
+
+/* dades tècniques (inventades, excepte llum i contrast si la diadema les envia) */
+let seed=0;for(const ch of sid+R.e)seed=(seed*31+ch.charCodeAt(0))>>>0;
+function rnd(){seed=(seed*16807)%2147483647||1;return seed/2147483647}
+const hex=n=>Array.from({length:n},()=>'0123456789abcdef'[Math.floor(rnd()*16)]).join('');
+const rows=[['Empremta iris',hex(8)+'-'+hex(4)+'-'+hex(4)],['Punts analitzats',String(232+Math.floor(rnd()*30))],
+  ['Llum',R.l?R.l+' / 255':String(90+Math.floor(rnd()*80))+' / 255'],['Contrast',R.k?R.k:String(20+Math.floor(rnd()*40))],
+  ['Coincidència base de dades',(60+Math.floor(rnd()*39))+' %']];
+const dataEl=$('data');rows.forEach(([a,b])=>{const line=document.createElement('div');line.append(a+' ........ ');const bb=document.createElement('b');bb.textContent=b;line.append(bb);dataEl.append(line)});
+
+/* iris propi de cada subjecte */
+const cv=$('iris'),ctx=cv.getContext('2d');
+function drawIris(){const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2),W=Math.max(200,r.width);
+  cv.width=W*dpr;cv.height=W*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  let s=(parseInt(sid,10)||7)*7919%2147483647||7;const R2=()=>{s=(s*16807)%2147483647;return(s-1)/2147483646};
+  const c=W/2,pu=.12+R2()*.05;ctx.clearRect(0,0,W,W);
+  const g=ctx.createRadialGradient(c,c,W*pu,c,c,W*.47);g.addColorStop(0,'#0E3B2C');g.addColorStop(1,'#050505');ctx.fillStyle=g;ctx.beginPath();ctx.arc(c,c,W*.47,0,7);ctx.fill();
+  for(let i=0;i<700;i++){const a=R2()*Math.PI*2,r1=(.3+R2()*.17)*W,b=(R2()-.5)*.35,r0=(pu+.015)*W,am=a+b,green=R2()<.35;
+    ctx.strokeStyle=green?'rgba(143,209,176,'+(.1+R2()*.45)+')':'rgba(245,245,242,'+(.06+R2()*.4)+')';ctx.lineWidth=R2()+.2;ctx.beginPath();
+    ctx.moveTo(c+Math.cos(a)*r0,c+Math.sin(a)*r0);ctx.quadraticCurveTo(c+Math.cos(am)*(r0+r1)/2,c+Math.sin(am)*(r0+r1)/2,c+Math.cos(a)*r1,c+Math.sin(a)*r1);ctx.stroke()}
+  ctx.lineWidth=1;ctx.strokeStyle='rgba(245,245,242,.5)';ctx.beginPath();ctx.arc(c,c,.475*W,0,7);ctx.stroke();
+  ctx.fillStyle='#050505';ctx.beginPath();ctx.arc(c,c,pu*W,0,7);ctx.fill();ctx.strokeStyle='rgba(245,245,242,.8)';ctx.beginPath();ctx.arc(c,c,pu*W,0,7);ctx.stroke();
+  ctx.fillStyle='rgba(245,245,242,.85)';ctx.beginPath();ctx.arc(c-pu*W*.4,c-pu*W*.45,W*.012,0,7);ctx.fill();
+  ctx.strokeStyle='rgba(245,245,242,.3)';for(let k=0;k<72;k++){const an=k/72*Math.PI*2,l=k%6?.008:.022;ctx.beginPath();ctx.moveTo(c+Math.cos(an)*.497*W,c+Math.sin(an)*.497*W);ctx.lineTo(c+Math.cos(an)*(.497-l)*W,c+Math.sin(an)*(.497-l)*W);ctx.stroke()}
+  ctx.strokeStyle='rgba(63,191,133,.55)';ctx.setLineDash([3,7]);ctx.beginPath();ctx.arc(c,c,.43*W,0,7);ctx.stroke();ctx.setLineDash([])}
+drawIris();let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;drawIris();fitMood()}});
+
+/* historial en aquest mòbil */
+const KEY='irida-informes';let H=[];
+try{H=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(H))H=[]}catch(e){H=[]}
+if(has){H=H.filter(h=>h.s!==sid);H.unshift({s:sid,e:R.e,t:R.t,url:location.search});H=H.slice(0,30);try{localStorage.setItem(KEY,JSON.stringify(H))}catch(e){}}
+const list=$('hist');$('hcount').textContent=H.length;
+if(!H.length){const li=document.createElement('li');li.className='empty';li.textContent='Encara no hi ha cap lectura en aquest mòbil.';list.append(li)}
+H.forEach(h=>{const li=document.createElement('li'),a=document.createElement('a');a.href=String(h.url||'').startsWith('?')?h.url:'?';if(h.s===sid&&has)a.className='cur';
+  const n=document.createElement('span');n.className='n';n.textContent='#'+h.s;const e=document.createElement('span');e.className='e';e.textContent=h.e;
+  const t=document.createElement('span');t.className='t';const dd=new Date(h.t);t.textContent=two(dd.getHours())+':'+two(dd.getMinutes());
+  a.append(n,e,t);li.append(a);list.append(li)});
+}
+</script>
+</body>
+</html>

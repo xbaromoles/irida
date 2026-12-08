@@ -58,7 +58,8 @@ Quan l'ESP32-CAM està posada a la placa programadora, els pins queden tapats. P
 ## 6. Com funciona
 - **Encesa:** el LED vermell petit fa una pampallugada llarga quan està connectada al Wi-Fi.
 - **Prems el botó:** el LED s'encén mentre escaneja.
-- **2 pampallugades:** notificació enviada.
+- **2 pampallugades:** notificació enviada. **Si toques la notificació**, s'obre l'informe amb l'estètica d'IRIDA: `xbaromoles.github.io/irida/web/escaneig.html`. Les lectures que obris es guarden a l'apartat "Lectures anteriors" del mateix mòbil.
+- **Consell:** des de Safari, obre l'informe i fes **Compartir → Afegir a la pantalla d'inici**. Tindràs la icona d'IRIDA i s'obrirà com si fos una app.
 - **Pampallugades ràpides:** no s'ha pogut enviar. Mira el Monitor sèrie.
 
 ## 7. Problemes habituals
