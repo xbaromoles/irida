@@ -5,7 +5,7 @@
     1. La càmera fa una foto en color i alta resolució.
     2. La foto es guarda NOMÉS a la memòria de la diadema (les 5 últimes).
        S'esborra en apagar-la o amb el botó "Esborrar" de l'informe.
-    3. T'arriba una notificació al mòbil (app gratuïta ntfy).
+    3. T'arriba una notificació al mòbil (app gratuïta Bark, per a iPhone).
     4. En tocar-la, s'obre l'informe que serveix la mateixa diadema:
        el mòbil troba l'ull, hi fa zoom, mesura la pupil·la i hi inventa l'estat d'ànim.
        La foto va de la diadema al teu mòbil per la zona Wi-Fi: no puja a internet.
@@ -29,7 +29,7 @@
 // ======================= CONFIGURACIÓ =======================
 const char* WIFI_NOM        = "NOM_DE_LA_TEVA_ZONA_WIFI";   // zona Wi-Fi del teu mòbil
 const char* WIFI_CONTRASENYA = "CONTRASENYA";
-const char* NTFY_TEMA       = "irida-canvia-aixo-1234";     // el mateix nom que poses a l'app ntfy
+const char* BARK_CLAU       = "LA_TEVA_CLAU_DE_BARK";       // la clau que surt a l'app Bark (https://api.day.app/CLAU/...)
 // ============================================================
 
 const char* URL_ICONA = "https://xbaromoles.github.io/irida/web/img/irida-icon.png";
@@ -223,19 +223,20 @@ bool connectaWifi(unsigned long espera_ms) {
   return false;
 }
 
-bool enviaNotificacio(const String& titol, const String& missatge, const String& enllac) {
+bool enviaNotificacio(const String& titol, const String& subtitol, const String& cos, const String& enllac) {
   if (!connectaWifi(15000)) return false;
   WiFiClientSecure client;
-  client.setInsecure();               // prototip: no comprovem el certificat de ntfy.sh
+  client.setInsecure();               // prototip: no comprovem el certificat del servidor
   HTTPClient http;
-  if (!http.begin(client, "https://ntfy.sh/")) { Serial.println("ERROR: no es pot obrir ntfy.sh"); return false; }
-  http.addHeader("Content-Type", "application/json");
-  String json = String("{\"topic\":\"") + escapaJson(NTFY_TEMA) +
+  if (!http.begin(client, "https://api.day.app/push")) { Serial.println("ERROR: no es pot obrir api.day.app"); return false; }
+  http.addHeader("Content-Type", "application/json; charset=utf-8");
+  String json = String("{\"device_key\":\"") + escapaJson(BARK_CLAU) +
                 "\",\"title\":\"" + escapaJson(titol) +
-                "\",\"message\":\"" + escapaJson(missatge) +
-                "\",\"priority\":4" +
-                ",\"icon\":\"" + URL_ICONA + "\"" +
-                (enllac.length() ? String(",\"click\":\"") + escapaJson(enllac) + "\"" : String("")) + "}";
+                "\",\"subtitle\":\"" + escapaJson(subtitol) +
+                "\",\"body\":\"" + escapaJson(cos) +
+                "\",\"icon\":\"" + URL_ICONA +
+                "\",\"group\":\"IRIDA\",\"level\":\"timeSensitive\"" +
+                (enllac.length() ? String(",\"url\":\"") + escapaJson(enllac) + "\"" : String("")) + "}";
   int codi = http.POST(json);
   http.end();
   Serial.printf("Notificació enviada · resposta %d\n", codi);
@@ -249,7 +250,7 @@ void escaneja() {
   uint32_t num = prefs.getUInt("num", 0);          // número de subjecte: comença a 00
   uint32_t id = camaraOk ? fesFoto(num + 1) : 0;   // id intern de la foto (mai 0)
   if (!id) {
-    enviaNotificacio("IRIDA · Error", "No s'ha pogut fer la foto. Reinicia la diadema.", "");
+    enviaNotificacio("IRIDA · Error", "", "No s'ha pogut fer la foto. Reinicia la diadema.", "");
     led(false); parpelleja(5, 80);
     return;
   }
@@ -262,11 +263,11 @@ void escaneja() {
   snprintf(titol, sizeof(titol), "IRIDA · Subjecte #%02lu", (unsigned long)num);
   char numTxt[8];
   snprintf(numTxt, sizeof(numTxt), "%02lu", (unsigned long)num);
-  String missatge = String("Lectura completada\nEstat d'ànim: ") + estat;
+  String subtitol = String("Estat d'ànim: ") + estat;
   String enllac = String("http://") + WiFi.localIP().toString() + "/?id=" + id + "&n=" + numTxt + "&e=" + codificaUrl(estat);
-  Serial.println(titol); Serial.println(missatge); Serial.println(enllac);
+  Serial.println(titol); Serial.println(subtitol); Serial.println(enllac);
 
-  bool enviat = enviaNotificacio(titol, missatge, enllac);
+  bool enviat = enviaNotificacio(titol, subtitol, "Lectura completada", enllac);
   led(false);
   parpelleja(enviat ? 2 : 6, enviat ? 120 : 60);
 }

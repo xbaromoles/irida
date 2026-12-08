@@ -5,8 +5,8 @@ Prototip amb **ESP32-CAM (AI Thinker)**.
 1. **Prems el botó:** la càmera fa una foto en color (1600 × 1200) i la guarda **només a la memòria de la diadema**. Hi caben les 5 últimes, i s'esborren en apagar-la.
 2. **T'arriba una notificació** al mòbil:
    > **IRIDA · Subjecte #00**
+   > **Estat d'ànim: NERVIÓS**
    > Lectura completada
-   > Estat d'ànim: NERVIÓS
 3. **En tocar-la**, s'obre l'informe que serveix la mateixa diadema. Dins del teu mòbil:
    - es localitza l'ull i s'hi fa zoom;
    - es millora la imatge i s'hi dibuixa un iris detallat;
@@ -24,9 +24,10 @@ La foto va de la diadema al mòbil per la zona Wi-Fi i no puja a cap servidor d'
 - Power bank i cable USB de dades
 
 ## 2. Preparar el mòbil (un sol cop)
-1. Instal·la l'app gratuïta **ntfy** (App Store o Google Play).
-2. Prem **+ (Subscribe to topic)** i escriu un nom difícil d'endevinar, per exemple `irida-xavi-7k2p`.
-   Qualsevol persona que sàpiga aquest nom pot llegir les notificacions.
+1. Instal·la l'app gratuïta **Bark – Custom Notifications** (App Store) i permet-li les notificacions.
+2. A la pantalla principal de Bark hi ha uns exemples amb una adreça `https://api.day.app/XXXXXXXX/...`.
+   El tros `XXXXXXXX` és la teva **clau**: apunta-la i no la comparteixis.
+   Pots provar si funciona amb https://xbaromoles.github.io/irida/web/notificacio.html
 3. Activa la **zona Wi-Fi** del mòbil i apunta'n el nom i la contrasenya.
    Ha de ser de **2,4 GHz**. A l'iPhone, activa "Maximitzar la compatibilitat".
 
@@ -42,7 +43,7 @@ La foto va de la diadema al mòbil per la zona Wi-Fi i no puja a cap servidor d'
 2. Canvia les tres línies de **CONFIGURACIÓ**:
    - `WIFI_NOM`: el nom de la zona Wi-Fi del mòbil.
    - `WIFI_CONTRASENYA`: la seva contrasenya.
-   - `NTFY_TEMA`: el mateix nom que has posat a l'app ntfy.
+   - `BARK_CLAU`: la clau de l'app Bark.
 3. Posa l'ESP32-CAM a la placa programadora i connecta-la a l'ordinador amb el cable USB.
 4. **Eines → Port**: tria el port nou que apareix (COM… o /dev/cu.usbserial…).
 5. Prem **Puja** (la fletxa).
@@ -81,7 +82,7 @@ Quan l'ESP32-CAM està posada a la placa programadora, els pins queden tapats. P
 | `Brownout detector was triggered` | Falta corrent: fes servir un cable més curt o un altre port o power bank |
 | `la càmera no arrenca` | Revisa que el cable pla de la càmera estigui ben ficat i amb la pestanya tancada |
 | No es connecta al Wi-Fi | Ha de ser una xarxa de 2,4 GHz. Comprova el nom i la contrasenya (distingeixen majúscules) |
-| No arriba la notificació | El nom del tema ha de ser exactament igual al programa i a l'app ntfy |
+| No arriba la notificació | Revisa que `BARK_CLAU` sigui exactament la de l'app Bark i que Bark tingui les notificacions permeses |
 | L'informe no s'obre en tocar la notificació | El mòbil ha d'estar a la mateixa xarxa que la diadema: la diadema connectada a la teva zona Wi-Fi i tu obrint-lo des d'aquest mòbil |
 | "Ull estimat" o "lluny" | Apropa't (30–60 cm) i que la persona miri a la càmera. Amb poca llum, posa `USAR_FLASH = true` |
 | Error de compilació `informe.h` | El fitxer `informe.h` ha d'estar a la mateixa carpeta que `irida_diadema.ino` |
