@@ -113,6 +113,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-block:20px calc(
   </div>
 
   <section class="hist"><div class="mono"><span>Lectures a la diadema</span><span id="hcount">0</span></div><ol id="hist"></ol></section>
+  <a class="btn pick" id="nova" href="/boto" style="text-decoration:none">Nova lectura</a>
   <button class="btn" id="del" type="button">Esborrar totes les fotos de la diadema</button>
   </div>
 
@@ -146,19 +147,20 @@ if(demo){
   imgURL=await new Promise(ok=>$('pick').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)ok(URL.createObjectURL(f))}));
   $('demo').hidden=true;$('rep').hidden=false;$('stateTxt').textContent='Analitzant';
   id=id||1;info={ids:[],last:id};
-  document.querySelector('.hist').hidden=true;$('del').hidden=true;
+  document.querySelector('.hist').hidden=true;$('del').hidden=true;$('nova').hidden=true;
   $('origTxt').textContent='Foto original. S\'ha analitzat dins d\'aquest dispositiu i no s\'ha enviat enlloc.';
 }
 if(!id)id=1;
-const nP=q.get('n');
+const meta=(info.fotos||[]).find(f=>f.id===id)||{};
+const nP=q.get('n')||meta.n||null;
 const sid=(nP!==null&&/^\d{1,4}$/.test(nP))?nP.padStart(2,'0'):String(Math.max(0,id-1)).padStart(2,'0');
 $('sid').textContent='#'+sid;
 const now=new Date();$('when').textContent=two(now.getHours())+':'+two(now.getMinutes())+' · '+two(now.getDate())+'/'+two(now.getMonth()+1);
 
 /* historial i esborrar */
 const hl=$('hist');$('hcount').textContent=info.ids.length;
-[...info.ids].reverse().forEach(n=>{const li=document.createElement('li'),a=document.createElement('a');a.href='?id='+n+'&n='+String(Math.max(0,n-1)).padStart(2,'0');if(n===id)a.className='cur';
-  const s1=document.createElement('span');s1.textContent='Subjecte #'+String(Math.max(0,n-1)).padStart(2,'0');const s2=document.createElement('span');s2.textContent=n===id?'oberta':'veure';a.append(s1,s2);li.append(a);hl.append(li)});
+[...info.ids].reverse().forEach(n=>{const li=document.createElement('li'),a=document.createElement('a');const fm=(info.fotos||[]).find(f=>f.id===n)||{};a.href='?id='+n+'&n='+encodeURIComponent(fm.n||String(Math.max(0,n-1)).padStart(2,'0'))+(fm.e?'&e='+encodeURIComponent(fm.e):'');if(n===id)a.className='cur';
+  const s1=document.createElement('span');s1.textContent='Subjecte #'+(fm.n||String(Math.max(0,n-1)).padStart(2,'0'));const s2=document.createElement('span');s2.textContent=n===id?'oberta':'veure';a.append(s1,s2);li.append(a);hl.append(li)});
 $('del').addEventListener('click',async()=>{const b=$('del');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Toca un altre cop per confirmar';return}
   try{await fetch('/esborra',{method:'POST'});b.textContent='Fotos esborrades';setTimeout(()=>location.href='/',900)}catch(e){b.textContent='No s\'ha pogut esborrar'}});
 
@@ -263,7 +265,7 @@ const mPup=M.ratio>.46?'dilatades':M.ratio<.3?'contretes':'normals';
 const mCans=M.open<.2?'alt':M.open<.27?'mitjà':'baix';
 const off=Math.abs(M.gaze-.5);const mMir=off<.07?'directa':off<.14?'esquiva':'perduda';
 /* l'estat ve de la diadema (notificació); si no, el que més s'assembla a les mesures */
-const eP=(q.get('e')||'').toLocaleLowerCase('ca').trim();
+const eP=(q.get('e')||meta.e||'').toLocaleLowerCase('ca').trim();
 let estat;
 if(ESTATS[eP])estat=eP;
 else{let best=-1,cand=[];for(const [k,v] of Object.entries(ESTATS)){const s=(v[0]===mPup)+(v[1]===mMir)+(v[2]===mCans);if(s>best){best=s;cand=[k]}else if(s===best)cand.push(k)}estat=pick(cand)}

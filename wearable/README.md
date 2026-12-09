@@ -71,6 +71,7 @@ Quan l'ESP32-CAM està posada a la placa programadora, els pins queden tapats. P
 
 ## 6. Com funciona
 - **Encesa:** el LED vermell petit fa una pampallugada llarga quan està connectada. El Monitor sèrie mostra l'adreça de l'informe, per exemple `http://172.20.10.3`.
+- **Botó al mòbil (sense botó físic):** en engegar-se, la diadema t'envia la notificació *"IRIDA · Diadema a punt"*. Toca-la i tindràs un botó **ESCANEJAR** a la pantalla. També és a `http://172.20.10.x/boto`.
 - **Prems el botó:** el LED s'encén mentre fa la foto. **2 pampallugades** vol dir notificació enviada.
 - **Toques la notificació:** s'obre l'informe. La primera vegada triga uns segons, perquè el mòbil es descarrega el detector de cares.
 - **Tornar a començar des del subjecte #00:** mantén el botó premut mentre l'engegues, fins que el LED faci 3 pampallugades.

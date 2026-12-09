@@ -63,7 +63,8 @@ Preferences prefs;
 WebServer server(80);
 bool camaraOk = false;
 
-struct Captura { uint8_t* buf; size_t len; uint32_t id; };
+struct Captura { uint8_t* buf; size_t len; uint32_t id; uint32_t num; int estat; };
+volatile bool escaneigPendent = false;   // el botó del mòbil demana un escaneig
 Captura fotos[MAX_FOTOS];
 int nFotos = 0;
 
@@ -135,7 +136,7 @@ uint32_t fesFoto(uint32_t id) {
     for (int i = 1; i < MAX_FOTOS; i++) fotos[i - 1] = fotos[i];
     nFotos--;
   }
-  fotos[nFotos++] = { copia, len, id };
+  fotos[nFotos++] = { copia, len, id, 0, 0 };
   Serial.printf("Foto guardada a la memòria (%u KB)\n", (unsigned)(len / 1024));
   return id;
 }
@@ -171,7 +172,14 @@ void webInforme() {
 void webInfo() {
   String j = "{\"ids\":[";
   for (int i = 0; i < nFotos; i++) { if (i) j += ","; j += fotos[i].id; }
-  j += "],\"last\":"; j += (nFotos ? fotos[nFotos - 1].id : 0); j += "}";
+  j += "],\"last\":"; j += (nFotos ? fotos[nFotos - 1].id : 0);
+  j += ",\"fotos\":[";
+  for (int i = 0; i < nFotos; i++) {
+    char n[8]; snprintf(n, sizeof(n), "%02lu", (unsigned long)fotos[i].num);
+    if (i) j += ",";
+    j += "{\"id\":"; j += fotos[i].id; j += ",\"n\":\""; j += n; j += "\",\"e\":\""; j += ESTATS[fotos[i].estat]; j += "\"}";
+  }
+  j += "]}";
   server.sendHeader("Cache-Control", "no-store");
   server.send(200, "application/json", j);
 }
@@ -195,6 +203,49 @@ void webFoto() {
   }
   server.send(404, "text/plain", "Aquesta foto ja no existeix");
 }
+// Pàgina amb el botó gran per escanejar des del mòbil
+const char BOTO_HTML[] = R"IRIDA(<!doctype html><html lang="ca"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050505">
+<title>IRIDA · Escanejar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#050505;color:#f5f5f2}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;font-family:"Geist Mono",monospace;padding:24px;box-sizing:border-box;text-align:center}
+.k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8d8d89}
+h1{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 125;font-weight:800;letter-spacing:.06em;font-size:22px;margin:0}
+button{width:min(62vw,260px);aspect-ratio:1;border-radius:50%;border:2px solid #3FBF85;background:radial-gradient(circle,#0E3B2C 0 34%,#050505 35%);color:#f5f5f2;
+ font:800 18px "Archivo",sans-serif;font-variation-settings:"wdth" 125;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 0 40px rgba(63,191,133,.25);cursor:pointer}
+button:active{transform:scale(.97)}button[disabled]{opacity:.4}
+#st{min-height:1.4em;font-size:13px;color:#8FD1B0}
+a{color:#8d8d89;font-size:12px}
+</style></head><body>
+<span class="k">IRIDA · Tercer ull</span><h1>Diadema a punt</h1>
+<button id="b" type="button">Escanejar</button>
+<div id="st">Apunta a la persona i prem el botó.</div>
+<a href="/">Veure l'última lectura</a>
+<script>
+const b=document.getElementById('b'),st=document.getElementById('st');
+async function last(){try{const r=await fetch('/info',{cache:'no-store'});return await r.json()}catch(e){return null}}
+b.addEventListener('click',async()=>{
+  b.disabled=true;st.textContent='Escanejant…';
+  const abans=await last();const ultim=abans?abans.last:0;
+  try{await fetch('/escaneja',{method:'POST'})}catch(e){}
+  for(let i=0;i<40;i++){await new Promise(r=>setTimeout(r,500));const j=await last();
+    if(j&&j.last&&j.last!==ultim){const f=(j.fotos||[]).find(x=>x.id===j.last)||{};
+      location.href='/?id='+j.last+'&n='+encodeURIComponent(f.n||'')+'&e='+encodeURIComponent(f.e||'');return}}
+  st.textContent='No ha respost. Torna-ho a provar.';b.disabled=false;
+});
+</script></body></html>)IRIDA";
+
+void webBoto() {
+  server.sendHeader("Cache-Control", "no-store");
+  server.send(200, "text/html; charset=utf-8", BOTO_HTML);
+}
+void webEscaneja() {
+  escaneigPendent = true;               // l'escaneig es fa al loop, no dins de la petició
+  server.send(200, "application/json", "{\"ok\":true}");
+}
+
 void webEsborra() {
   esborraFotos();
   server.send(200, "text/plain", "ok");
@@ -274,7 +325,9 @@ void escaneja() {
   if (!connectaWifi(20000)) { led(false); parpelleja(6, 60); return; }   // sense Wi-Fi no hi ha enllaç ni notificació
 
   randomSeed(esp_random());
-  const char* estat = ESTATS[random(N_ESTATS)];
+  int idxEstat = random(N_ESTATS);
+  const char* estat = ESTATS[idxEstat];
+  if (nFotos) { fotos[nFotos - 1].num = num; fotos[nFotos - 1].estat = idxEstat; }
 
   char titol[40];
   snprintf(titol, sizeof(titol), "IRIDA · Subjecte #%02lu", (unsigned long)num);
@@ -318,11 +371,16 @@ void setup() {
   server.on("/info", webInfo);
   server.on("/foto", webFoto);
   server.on("/esborra", webEsborra);
+  server.on("/boto", webBoto);
+  server.on("/escaneja", webEscaneja);
   server.begin();
 
   if (connectaWifi(20000)) {
     parpelleja(1, 400);
     Serial.println("A punt. Prem el botó per escanejar (o escriu f i prem Enter aquí).");
+    String boto = String("http://") + WiFi.localIP().toString() + "/boto";
+    Serial.print("Botó al mòbil: "); Serial.println(boto);
+    enviaNotificacio("IRIDA · Diadema a punt", "", "Toca per obrir el botó d'escaneig.", boto);
   } else {
     Serial.println("Sense Wi-Fi de moment. Ho tornarà a provar en prémer el botó.");
   }
@@ -330,6 +388,7 @@ void setup() {
 
 void loop() {
   server.handleClient();
+  if (escaneigPendent) { escaneigPendent = false; escaneja(); }
   // Prova sense botó: escriu f al Monitor sèrie i prem Enter
   while (Serial.available()) {
     char c = Serial.read();
