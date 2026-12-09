@@ -297,6 +297,7 @@ void setup() {
   camaraOk = iniciaCamera();
   if (!camaraOk) parpelleja(10, 60);
 
+  WiFi.mode(WIFI_STA);              // la xarxa ha d'existir abans d'engegar el servidor
   server.on("/", webInforme);
   server.on("/info", webInfo);
   server.on("/foto", webFoto);
