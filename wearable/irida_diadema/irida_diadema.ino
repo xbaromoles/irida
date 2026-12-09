@@ -182,7 +182,14 @@ void webFoto() {
       server.sendHeader("Cache-Control", "no-store");
       server.setContentLength(fotos[i].len);
       server.send(200, "image/jpeg", "");
-      server.client().write(fotos[i].buf, fotos[i].len);
+      WiFiClient cl = server.client();
+      size_t enviat = 0; unsigned long t0 = millis();
+      while (enviat < fotos[i].len && cl.connected() && millis() - t0 < 10000) {
+        size_t tros = fotos[i].len - enviat; if (tros > 2048) tros = 2048;
+        size_t n = cl.write(fotos[i].buf + enviat, tros);
+        if (n > 0) { enviat += n; t0 = millis(); } else delay(2);
+      }
+      Serial.printf("Foto enviada al mòbil: %u de %u bytes\n", (unsigned)enviat, (unsigned)fotos[i].len);
       return;
     }
   }
@@ -239,6 +246,7 @@ bool enviaNotificacio(const String& titol, const String& subtitol, const String&
                 "\",\"group\":\"IRIDA\",\"level\":\"timeSensitive\"" +
                 (enllac.length() ? String(",\"url\":\"") + escapaJson(enllac) + "\"" : String("")) + "}";
   int codi = http.POST(json);
+  Serial.println(http.getString());
   http.end();
   Serial.printf("Notificació enviada · resposta %d\n", codi);
   return codi == 200;
