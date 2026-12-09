@@ -146,10 +146,10 @@ void esborraFotos() {
   Serial.println("Totes les fotos esborrades.");
 }
 
-// ---------------- Estats d'ànim (inventats) ----------------
+// ---------------- Estats de l'anàlisi especulativa (ficció) ----------------
 // En majúscules perquè destaquin a la notificació. L'informe del mòbil fa servir el mateix.
-const char* ESTATS[] = { "NERVIÓS", "IL·LUSIONAT", "EUFÒRIC", "ENAMORAT", "ALERTA", "TRANQUIL", "AVORRIT",
-                         "DESCONFIAT", "DISTANT", "CONTENT", "DISTRET", "CURIÓS", "PENSATIU", "CANSAT", "TRIST" };
+const char* ESTATS[] = { "COOPERATIU", "DISTRET", "ESGOTAT", "DESCONFIAT", "NERVIÓS",
+                         "EVASIU", "DESORIENTAT", "HIPERVIGILANT", "IRRITAT", "AMENAÇA POTENCIAL" };
 const int N_ESTATS = sizeof(ESTATS) / sizeof(ESTATS[0]);
 
 String codificaUrl(const String& s) {
@@ -280,7 +280,7 @@ void escaneja() {
   snprintf(titol, sizeof(titol), "IRIDA · Subjecte #%02lu", (unsigned long)num);
   char numTxt[8];
   snprintf(numTxt, sizeof(numTxt), "%02lu", (unsigned long)num);
-  String subtitol = String("Estat d'ànim: ") + estat;
+  String subtitol = String("Estat detectat: ") + estat;
   String enllac = String("http://") + WiFi.localIP().toString() + "/?id=" + id + "&n=" + numTxt + "&e=" + codificaUrl(estat);
   Serial.println(titol); Serial.println(subtitol); Serial.println(enllac);
 

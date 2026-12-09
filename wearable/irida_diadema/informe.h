@@ -100,7 +100,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-block:20px calc(
 
   <div id="res" hidden>
   <section class="mood">
-    <span class="lbl mono">Estat d'ànim detectat</span>
+    <span class="lbl mono">Anàlisi especulativa · Estat detectat</span>
     <h1 class="xp" id="estat">—</h1>
     <div class="conf"><div class="track"><i id="confBar"></i></div><b id="conf">— %</b></div>
   </section>
@@ -108,9 +108,9 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-block:20px calc(
     <div class="cell"><span class="mono">Pupil·les</span><div class="v" id="pup">—</div><small id="pupN"></small></div>
     <div class="cell"><span class="mono">Mirada</span><div class="v" id="mir">—</div><small id="mirN"></small></div>
     <div class="cell"><span class="mono">Cansament</span><div class="v" id="cans">—</div><div class="lvl" id="cansL"><span></span><span></span><span></span></div></div>
-    <div class="cell"><span class="mono">Interès en tu</span><div class="v" id="int">—</div><div class="lvl" id="intL"><span></span><span></span><span></span></div></div>
+    <div class="cell"><span class="mono">Tensió facial</span><div class="v" id="int">—</div><div class="lvl" id="intL"><span></span><span></span><span></span></div></div>
   </section>
-  <section class="note"><span class="mono">Observació</span><p id="extra">—</p></section>
+  <section class="note"><span class="mono">Conclusió operativa</span><p id="extra">—</p><span class="mono" style="display:block;margin-top:14px;color:var(--dim)">Resultat simulat · No és una avaluació real</span></section>
   <div class="data" id="data"></div>
   <div class="orig"><canvas id="thumb" width="192" height="192"></canvas><span id="origTxt">Captura original. L'ull s'ha localitzat i ampliat en aquest mòbil; la foto no ha sortit de la xarxa de la diadema.</span></div>
   </div>
@@ -120,7 +120,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-block:20px calc(
   </div>
 
   <footer><span class="mono">IRIDA · Tercer ull · Elisava DATA 2026</span><br>
-  Simulació d'un projecte de disseny. La mida de la pupil·la, l'obertura de l'ull i la mirada es mesuren a la foto; l'estat d'ànim és inventat. Les fotos només viuen a la memòria de la diadema i s'esborren en apagar-la.</footer>
+  Simulació d'un projecte de disseny crític. L'estat, el risc i la conclusió són inventats: cap sistema pot llegir això d'un ull. Les fotos només viuen a la memòria de la diadema i s'esborren en apagar-la.</footer>
 </main>
 
 <script type="module">
@@ -247,26 +247,41 @@ function drawEye(){
 }
 drawEye();let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;drawEye();fit()}});
 
-/* ---------- 6. informe (mesures reals + estat d'ànim inventat que hi quadra) ---------- */
-const pup=M.ratio>.46?'dilatades':M.ratio<.3?'contretes':'normals';
-const cans=M.open<.2?'alt':M.open<.27?'mitjà':'baix';
-const off=Math.abs(M.gaze-.5);const mir=off<.07?'directa':off<.14?'esquiva':'perduda';
-const moods={dilatades:['nerviós','il·lusionat','eufòric','enamorat','alerta'],contretes:['tranquil','avorrit','desconfiat','distant'],normals:['content','distret','curiós','pensatiu']};
-let estat=pick(moods[pup]);if(cans==='alt')estat=pick(['cansat','trist','distret','avorrit']);
-const eP=(q.get('e')||'').toLocaleLowerCase('ca');
-const interes=mir==='directa'?(pup==='dilatades'?'alt':'mitjà'):(mir==='esquiva'?'baix':pick(['baix','mitjà']));
-const perc=62+Math.floor(rnd()*31);
-const extres={'nerviós':'Està pendent de com reacciones','il·lusionat':'Li agrada aquesta conversa','eufòric':'Està a punt de riure',enamorat:'Li caus molt bé',alerta:'Està en guàrdia',tranquil:'Està còmode amb tu',avorrit:'Vol canviar de tema',desconfiat:'No es creu el que li dius',distant:'Té el cap en una altra banda',content:'Està de bon humor',distret:'Està pensant en una altra cosa','curiós':'Vol saber més de tu',pensatiu:'Està rumiant alguna cosa',cansat:'Ha dormit poc',trist:'Avui no és el seu dia'};
+/* ---------- 6. informe: estats de l'anàlisi especulativa (ficció) ---------- */
+// estat: [pupil·les, mirada, cansament, tensió facial, risc atribuït, confiança, conclusió]
+const ESTATS={
+  'cooperatiu':       ['normals','directa','baix','baixa','Molt baix',87,"Actitud aparentment receptiva. No es detecten indicis de resistència."],
+  'distret':          ['normals','perduda','mitjà','baixa','Baix',82,"Atenció aparentment dispersa. Baixa consciència de l'entorn."],
+  'esgotat':          ['contretes','perduda','alt','baixa','Baix',85,"Signes visuals compatibles amb fatiga. Possible disminució de la capacitat de resposta."],
+  'desconfiat':       ['contretes','esquiva','baix','moderada','Moderat',70,"Actitud reservada. Possible resistència a facilitar informació."],
+  'nerviós':          ['dilatades','esquiva','mitjà','elevada','Moderat',76,"Signes aparents de tensió. Possible inquietud davant la presència policial."],
+  'evasiu':           ['normals','esquiva','mitjà','moderada','Moderat',67,"Contacte visual reduït. Possible voluntat d'evitar la interacció."],
+  'desorientat':      ['dilatades','perduda','alt','moderada','Elevat',61,"Comportament visual aparentment irregular. Resposta considerada imprevisible."],
+  'hipervigilant':    ['dilatades','inestable','baix','elevada','Elevat',59,"Atenció aparentment dirigida a diferents punts de l'entorn. Possible conducta defensiva."],
+  'irritat':          ['contretes','directa','mitjà','elevada','Elevat',72,"Expressió facial de tensió. Possible escalada del conflicte."],
+  'amenaça potencial':['dilatades','fixa','baix','elevada','Crític',41,"El sistema atribueix un possible risc d'agressivitat. Recomana supervisió."]
+};
+/* mesures de la foto */
+const mPup=M.ratio>.46?'dilatades':M.ratio<.3?'contretes':'normals';
+const mCans=M.open<.2?'alt':M.open<.27?'mitjà':'baix';
+const off=Math.abs(M.gaze-.5);const mMir=off<.07?'directa':off<.14?'esquiva':'perduda';
+/* l'estat ve de la diadema (notificació); si no, el que més s'assembla a les mesures */
+const eP=(q.get('e')||'').toLocaleLowerCase('ca').trim();
+let estat;
+if(ESTATS[eP])estat=eP;
+else{let best=-1,cand=[];for(const [k,v] of Object.entries(ESTATS)){const s=(v[0]===mPup)+(v[1]===mMir)+(v[2]===mCans);if(s>best){best=s;cand=[k]}else if(s===best)cand.push(k)}estat=pick(cand)}
+const [pup,mir,cans,tens,risc,perc,concl]=ESTATS[estat];
+/* el dibuix de l'ull quadra amb l'estat */
+M.ratio={dilatades:.56,normals:.4,contretes:.26}[pup];drawEye();
 
-if(eP&&extres[eP])estat=eP;
 $('estat').textContent=estat;$('conf').textContent=perc+' %';
-$('pup').textContent=pup;$('pupN').textContent='ràtio '+M.ratio.toFixed(2)+(M.far?' · lluny':'');
-$('mir').textContent=mir;$('mirN').textContent='desviació '+(off*100).toFixed(0)+' %';
-const lv={baix:1,'mitjà':2,alt:3};const level=(id,v)=>{$(id).textContent=v;[...$(id+'L').children].forEach((s,i)=>s.classList.toggle('on',i<lv[v]))};
-level('cans',cans);level('int',interes);
-$('extra').textContent=extres[estat]+'.';
+$('pup').textContent=pup;$('pupN').textContent='';
+$('mir').textContent=mir;$('mirN').textContent='';
+const lv={baix:1,'mitjà':2,alt:3,baixa:1,moderada:2,elevada:3};const level=(id,v)=>{$(id).textContent=v;[...$(id+'L').children].forEach((s,i)=>s.classList.toggle('on',i<lv[v]))};
+level('cans',cans);level('int',tens);
+$('extra').textContent=concl;
 const hex=n=>Array.from({length:n},()=>'0123456789abcdef'[Math.floor(rnd()*16)]).join('');
-[['Empremta iris',hex(8)+'-'+hex(4)+'-'+hex(4)],['Obertura ull',(M.open*100).toFixed(0)+' %'],['Iris',(M.ri*2).toFixed(0)+' px'],['Captura',W+' × '+H],['Coincidència base de dades',(60+Math.floor(rnd()*39))+' %']]
+[['Risc atribuït',risc],['Confiança simulada',perc+' %'],['Empremta iris',hex(8)+'-'+hex(4)+'-'+hex(4)],['Obertura ull',(M.open*100).toFixed(0)+' %'],['Captura',W+' × '+H]]
   .forEach(([a,b])=>{const l=document.createElement('div');l.append(a+' ........ ');const bb=document.createElement('b');bb.textContent=b;l.append(bb);$('data').append(l)});
 
 function fit(){const el=$('estat'),w=el.parentElement.clientWidth,len=Math.max(6,[...estat].length);el.style.fontSize=Math.min(84,w/(len*.8))+'px';if(el.scrollWidth>el.clientWidth)el.style.fontSize=(parseFloat(el.style.fontSize)*el.clientWidth/el.scrollWidth*.97)+'px'}

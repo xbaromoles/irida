@@ -63,7 +63,7 @@ code{font-family:"Geist Mono",monospace;font-size:14px;overflow-wrap:anywhere}
     <div class="mock" aria-hidden="true">
       <img src="img/irida-icon.png" alt="">
       <div class="t"><b class="tt">IRIDA · Subjecte #<span id="mockN">00</span></b><span class="ago">ara</span></div>
-      <div class="m"><b>Estat d'ànim: <span id="mockE">NERVIÓS</span></b><br>Lectura completada</div>
+      <div class="m"><b>Estat detectat: <span id="mockE">NERVIÓS</span></b><br>Lectura completada</div>
     </div>
     <button class="btn" type="button" id="send"><span>Enviar notificació</span><span aria-hidden="true">→</span></button>
     <div class="st" id="st" aria-live="polite"></div>
@@ -78,7 +78,7 @@ const st={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 const k=$('key');k.value=st.get('irida-bark')||'';
 function clau(){const v=k.value.trim();const m=v.match(/api\.day\.app\/([A-Za-z0-9]+)/);return m?m[1]:v.replace(/[^A-Za-z0-9]/g,'')}
 k.addEventListener('input',()=>st.set('irida-bark',clau()));
-const ESTATS=['NERVIÓS','IL·LUSIONAT','EUFÒRIC','ENAMORAT','ALERTA','TRANQUIL','AVORRIT','DESCONFIAT','DISTANT','CONTENT','DISTRET','CURIÓS','PENSATIU','CANSAT','TRIST'];
+const ESTATS=['COOPERATIU','DISTRET','ESGOTAT','DESCONFIAT','NERVIÓS','EVASIU','DESORIENTAT','HIPERVIGILANT','IRRITAT','AMENAÇA POTENCIAL'];
 let n=parseInt(st.get('irida-num')||'0',10)||0;let estat=ESTATS[Math.floor(Math.random()*ESTATS.length)];
 function mock(){$('mockN').textContent=String(n).padStart(2,'0');$('mockE').textContent=estat}mock();
 const base=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');
@@ -88,7 +88,7 @@ $('send').addEventListener('click',async()=>{
   st.set('irida-bark',key);
   const b=$('send');b.setAttribute('aria-busy','true');$('st').className='st';$('st').textContent='Enviant…';
   const id=String(n).padStart(2,'0');
-  const url='https://api.day.app/'+key+'?'+new URLSearchParams({title:'IRIDA · Subjecte #'+id,subtitle:"Estat d'ànim: "+estat,body:'Lectura completada',
+  const url='https://api.day.app/'+key+'?'+new URLSearchParams({title:'IRIDA · Subjecte #'+id,subtitle:'Estat detectat: '+estat,body:'Lectura completada',
     icon:base+'img/irida-icon.png',url:base+'ull.html?n='+id+'&e='+encodeURIComponent(estat),group:'IRIDA',level:'timeSensitive'}).toString();
   let ok=false,detall='';
   try{const r=await fetch(url);let j=null;try{j=await r.json()}catch(_){}ok=r.ok&&(!j||j.code===200||j.code===undefined);detall=ok?'':('resposta '+r.status+(j&&j.message?' · '+j.message:''))}
