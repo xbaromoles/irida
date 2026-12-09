@@ -93,7 +93,7 @@ bool iniciaCamera() {
   if (psramFound()) {
     c.frame_size   = FRAMESIZE_UXGA;   // 1600 x 1200: com més píxels, més detall de l'ull
     c.jpeg_quality = 10;
-    c.fb_count     = 2;
+    c.fb_count     = 1;
     c.fb_location  = CAMERA_FB_IN_PSRAM;
   } else {
     c.frame_size   = FRAMESIZE_SVGA;   // 800 x 600 si la placa no té memòria extra
@@ -101,7 +101,7 @@ bool iniciaCamera() {
     c.fb_count     = 1;
     c.fb_location  = CAMERA_FB_IN_DRAM;
   }
-  c.grab_mode = CAMERA_GRAB_LATEST;
+  c.grab_mode = CAMERA_GRAB_WHEN_EMPTY;   // només fa foto quan se li demana (evita FB-OVF)
 
   esp_err_t err = esp_camera_init(&c);
   if (err != ESP_OK) {
@@ -213,11 +213,18 @@ String escapaJson(const String& s) {
 }
 
 bool connectaWifi(unsigned long espera_ms) {
+  static bool iniciat = false;
   if (WiFi.status() == WL_CONNECTED) return true;
-  Serial.printf("Connectant al Wi-Fi \"%s\"", WIFI_NOM);
-  WiFi.mode(WIFI_STA);
-  WiFi.setSleep(false);
-  WiFi.begin(WIFI_NOM, WIFI_CONTRASENYA);
+  if (!iniciat) {
+    Serial.printf("Connectant al Wi-Fi \"%s\"", WIFI_NOM);
+    WiFi.mode(WIFI_STA);
+    WiFi.setSleep(false);
+    WiFi.setAutoReconnect(true);
+    WiFi.begin(WIFI_NOM, WIFI_CONTRASENYA);
+    iniciat = true;
+  } else {
+    Serial.print("Esperant que torni la Wi-Fi");
+  }
   unsigned long t0 = millis();
   while (WiFi.status() != WL_CONNECTED && millis() - t0 < espera_ms) {
     delay(300); Serial.print("."); digitalWrite(PIN_LED, !digitalRead(PIN_LED));
@@ -227,7 +234,7 @@ bool connectaWifi(unsigned long espera_ms) {
     Serial.print(" connectat! Informe a: http://"); Serial.println(WiFi.localIP());
     return true;
   }
-  Serial.println(" no hi ha connexió.");
+  Serial.println(" no hi ha connexió. Revisa que la zona Wi-Fi del mòbil estigui activa.");
   return false;
 }
 
@@ -264,6 +271,7 @@ void escaneja() {
     return;
   }
   prefs.putUInt("num", num + 1);
+  if (!connectaWifi(20000)) { led(false); parpelleja(6, 60); return; }   // sense Wi-Fi no hi ha enllaç ni notificació
 
   randomSeed(esp_random());
   const char* estat = ESTATS[random(N_ESTATS)];
