@@ -6,7 +6,7 @@ const char BOTO_HTML[] = R"IRIDA(<!doctype html><html lang="ca"><head><meta char
 <title>IRIDA · Escanejar</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist+Mono:wght@400;500&display=swap">
 <style>
-html,body{margin:0;height:100%;background:#050505;color:#f5f5f2}
+html,body{margin:0;height:100%;background:#050505;color:#f5f5f2;overscroll-behavior:none;overflow:hidden}
 body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;font-family:"Geist Mono",monospace;padding:24px;box-sizing:border-box;text-align:center}
 .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8d8d89}
 h1{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 125;font-weight:800;letter-spacing:.06em;font-size:22px;margin:0}
