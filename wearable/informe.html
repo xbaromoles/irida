@@ -174,7 +174,7 @@ const src=document.createElement('canvas');src.width=W;src.height=H;const sx=src
 {const t=$('thumb').getContext('2d');const s=Math.min(W,H);t.drawImage(img,(W-s)/2,(H-s)/2,s,s,0,0,192,192)}
 /* mentre analitza, ensenyem la foto */
 const ec=$('eye'),ex=ec.getContext('2d');function sizeEye(){const r=ec.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);ec.width=Math.round(r.width*d);ec.height=Math.round(r.height*d)}
-sizeEye();{const s=Math.min(W,H);ex.globalAlpha=.55;ex.drawImage(img,(W-s)/2,(H-s)/2,s,s,0,0,ec.width,ec.height);ex.globalAlpha=1}
+sizeEye();{const S=ec.width,k=S/Math.max(W,H);ex.fillStyle='#000';ex.fillRect(0,0,S,S);ex.globalAlpha=.55;ex.drawImage(img,(S-W*k)/2,(S-H*k)/2,W*k,H*k);ex.globalAlpha=1}
 
 /* ---------- 3. trobar la cara i els ulls (dins del mòbil) ---------- */
 busy('Localitzant els ulls');
@@ -213,10 +213,13 @@ if(L){
 
 /* ---------- 5. dibuixar l'ull ampliat i "inventat" ---------- */
 busy('Reconstruint l\'iris');
-function drawEye(){
-  sizeEye();const S=ec.width,ctx=ex;ctx.clearRect(0,0,S,S);
-  const box=Math.max(M.eyeW*1.35,M.ri*5.2),bx=M.ic.x-box/2,by=M.ic.y-box/2,k=S/box;
-  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(src,bx,by,box,box,0,0,S,S);
+/* foto amb marge negre al voltant: així es pot retallar i fer zoom sense sortir de la imatge */
+const BOX=Math.max(M.eyeW*1.35,M.ri*5.2),PM=Math.round(BOX),PS=Math.max(W,H)+2*PM,OX=(PS-W)/2,OY=(PS-H)/2;
+const pad=document.createElement('canvas');pad.width=PS;pad.height=PS;{const c=pad.getContext('2d');c.fillStyle='#000';c.fillRect(0,0,PS,PS);c.drawImage(src,OX,OY)}
+function drawEye(ctx=ex,S=ec.width){
+  ctx.clearRect(0,0,S,S);
+  const box=BOX,bx=M.ic.x-box/2,by=M.ic.y-box/2,k=S/box;
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(pad,bx+OX,by+OY,box,box,0,0,S,S);
   /* contrast i nitidesa */
   const id=ctx.getImageData(0,0,S,S),p=id.data,n=S*S;const hist=new Uint32Array(256);
   for(let i=0;i<n;i++){const l=(p[i*4]*.3+p[i*4+1]*.59+p[i*4+2]*.11)|0;hist[l]++}
@@ -244,7 +247,30 @@ function drawEye(){
   ctx.fillText('IRIS Ø '+(M.ri*2).toFixed(0)+' px',28*u,28*u);ctx.fillText('PUPIL·LA / IRIS '+M.ratio.toFixed(2),28*u,48*u);
   ctx.textAlign='right';ctx.fillText(M.found?'ULL LOCALITZAT':'ULL ESTIMAT',S-28*u,28*u);ctx.fillText('ZOOM ×'+(W/box).toFixed(1),S-28*u,48*u);ctx.textAlign='left';
 }
-drawEye();let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;drawEye();fit()}});
+/* animació: foto sencera → marca l'ull → zoom → fos a l'ull reconstruït */
+let animat=false;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const anim=(ms,f)=>new Promise(ok=>{const t0=performance.now();const step=now=>{const t=Math.min(1,(now-t0)/ms);f(t);t<1?requestAnimationFrame(step):ok()};requestAnimationFrame(step)});
+async function animaZoom(){
+  sizeEye();const S=ec.width;
+  const fin=document.createElement('canvas');fin.width=S;fin.height=S;drawEye(fin.getContext('2d',{willReadFrequently:true}),S);
+  const full=Math.max(W,H),c0x=W/2,c0y=H/2,c1x=M.ic.x,c1y=M.ic.y;
+  const frame=(cx,cy,s,mark)=>{ex.fillStyle='#000';ex.fillRect(0,0,S,S);ex.imageSmoothingEnabled=true;ex.imageSmoothingQuality='high';
+    ex.drawImage(pad,cx-s/2+OX,cy-s/2+OY,s,s,0,0,S,S);
+    if(mark>0){const k=S/s,x=(c1x-BOX/2-(cx-s/2))*k,y=(c1y-BOX/2-(cy-s/2))*k,w=BOX*k,u=S/600,l=Math.max(10*u,w*.22);
+      ex.globalAlpha=mark;ex.strokeStyle='#3FBF85';ex.lineWidth=2.5*u;ex.beginPath();
+      [[x,y,1,1],[x+w,y,-1,1],[x,y+w,1,-1],[x+w,y+w,-1,-1]].forEach(([a,b,dx,dy])=>{ex.moveTo(a+dx*l,b);ex.lineTo(a,b);ex.lineTo(a,b+dy*l)});ex.stroke();
+      ex.font=`${12*u}px "Geist Mono",monospace`;ex.fillStyle='#8FD1B0';ex.textBaseline='bottom';ex.fillText(M.found?'ULL LOCALITZAT':'ULL ESTIMAT',x,y-6*u);ex.globalAlpha=1}};
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    $('busy').hidden=true;$('scan').hidden=true;
+    await anim(1100,t=>frame(c0x,c0y,full,Math.min(1,t*3)*(.6+.4*Math.abs(Math.sin(t*Math.PI*3)))));
+    $('busy').hidden=true;
+    await anim(1700,t=>{const e=ease(t);frame(c0x+(c1x-c0x)*e,c0y+(c1y-c0y)*e,full*Math.pow(BOX/full,e),1-e)});
+    await anim(600,t=>{frame(c1x,c1y,BOX,0);ex.globalAlpha=t;ex.drawImage(fin,0,0);ex.globalAlpha=1});
+  }
+  ex.clearRect(0,0,S,S);ex.drawImage(fin,0,0);animat=true;
+}
+let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;if(animat){sizeEye();drawEye()}fit()}});
 
 /* ---------- 6. informe: estats de l'anàlisi especulativa (ficció) ---------- */
 // estat: [pupil·les, mirada, cansament, tensió facial, risc atribuït, confiança, conclusió]
@@ -271,7 +297,8 @@ if(ESTATS[eP])estat=eP;
 else{let best=-1,cand=[];for(const [k,v] of Object.entries(ESTATS)){const s=(v[0]===mPup)+(v[1]===mMir)+(v[2]===mCans);if(s>best){best=s;cand=[k]}else if(s===best)cand.push(k)}estat=pick(cand)}
 const [pup,mir,cans,tens,risc,perc,concl]=ESTATS[estat];
 /* el dibuix de l'ull quadra amb l'estat */
-M.ratio={dilatades:.56,normals:.4,contretes:.26}[pup];drawEye();
+M.ratio={dilatades:.56,normals:.4,contretes:.26}[pup];
+await animaZoom();
 
 $('estat').textContent=estat;$('conf').textContent=perc+' %';
 $('pup').textContent=pup;$('pupN').textContent='';
