@@ -160,7 +160,7 @@ const now=new Date();$('when').textContent=two(now.getHours())+':'+two(now.getMi
 
 /* historial i esborrar */
 const hl=$('hist');$('hcount').textContent=info.ids.length;
-[...info.ids].reverse().forEach(n=>{const li=document.createElement('li'),a=document.createElement('a');const fm=(info.fotos||[]).find(f=>f.id===n)||{};a.href='?id='+n+'&n='+encodeURIComponent(fm.n||String(Math.max(0,n-1)).padStart(2,'0'))+(fm.e?'&e='+encodeURIComponent(fm.e):'');if(n===id)a.className='cur';
+[...info.ids].reverse().forEach(n=>{const li=document.createElement('li'),a=document.createElement('a');const fm=(info.fotos||[]).find(f=>f.id===n)||{};a.href='?id='+n+'&n='+encodeURIComponent(fm.n||String(Math.max(0,n-1)).padStart(2,'0'));if(n===id)a.className='cur';
   const s1=document.createElement('span');s1.textContent='Subjecte #'+(fm.n||String(Math.max(0,n-1)).padStart(2,'0'));const s2=document.createElement('span');s2.textContent=n===id?'oberta':'veure';a.append(s1,s2);li.append(a);hl.append(li)});
 $('del').addEventListener('click',async()=>{const b=$('del');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Toca un altre cop per confirmar';return}
   try{await fetch('/esborra',{method:'POST'});b.textContent='Fotos esborrades';setTimeout(()=>location.href='/',900)}catch(e){b.textContent='No s\'ha pogut esborrar'}});
@@ -293,7 +293,7 @@ const mPup=M.ratio>.46?'dilatades':M.ratio<.3?'contretes':'normals';
 const mCans=M.open<.2?'alt':M.open<.27?'mitjà':'baix';
 const off=Math.abs(M.gaze-.5);const mMir=off<.07?'directa':off<.14?'esquiva':'perduda';
 /* l'estat ve de la diadema (notificació); si no, el que més s'assembla a les mesures */
-const eP=(q.get('e')||meta.e||'').toLocaleLowerCase('ca').trim();
+const eP=(q.get('e')||'').toLocaleLowerCase('ca').trim();
 /* expressió de la cara (si el detector l'ha llegit) */
 const b=k=>BS&&BS[k]||0,av=(a,c)=>(b(a)+b(c))/2;
 const X={somriure:av('mouthSmileLeft','mouthSmileRight'),enuig:Math.max(av('browDownLeft','browDownRight'),av('noseSneerLeft','noseSneerRight'),av('mouthPressLeft','mouthPressRight')*.8),

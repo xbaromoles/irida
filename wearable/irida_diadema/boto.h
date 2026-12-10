@@ -29,7 +29,7 @@ b.addEventListener('click',async()=>{
   try{await fetch('/escaneja',{method:'POST'})}catch(e){}
   for(let i=0;i<40;i++){await new Promise(r=>setTimeout(r,500));const j=await last();
     if(j&&j.last&&j.last!==ultim){const f=(j.fotos||[]).find(x=>x.id===j.last)||{};
-      location.href='/?id='+j.last+'&n='+encodeURIComponent(f.n||'')+'&e='+encodeURIComponent(f.e||'');return}}
+      location.href='/?id='+j.last+'&n='+encodeURIComponent(f.n||'');return}}
   st.textContent='No ha respost. Torna-ho a provar.';b.disabled=false;
 });
 </script></body></html>)IRIDA";
