@@ -179,12 +179,13 @@ sizeEye();{const S=ec.width,k=S/Math.max(W,H);ex.fillStyle='#000';ex.fillRect(0,
 
 /* ---------- 3. trobar la cara i els ulls (dins del mòbil) ---------- */
 busy('Localitzant els ulls');
-let L=null;
+let L=null,BS=null;
 try{
   const {FaceLandmarker,FilesetResolver}=await import(MP+'/vision_bundle.mjs');
   const fs=await FilesetResolver.forVisionTasks(MP+'/wasm');
-  const fl=await FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:MODEL,delegate:'CPU'},runningMode:'IMAGE',numFaces:1});
+  const fl=await FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:MODEL,delegate:'CPU'},runningMode:'IMAGE',numFaces:1,outputFaceBlendshapes:true});
   const r=fl.detect(img);L=r.faceLandmarks&&r.faceLandmarks[0]||null;
+  const cats=r.faceBlendshapes&&r.faceBlendshapes[0]&&r.faceBlendshapes[0].categories;if(cats){BS={};cats.forEach(c=>BS[c.categoryName]=c.score)}
 }catch(e){console.warn('detector',e)}
 
 /* ---------- 4. mesures ---------- */
@@ -293,9 +294,22 @@ const mCans=M.open<.2?'alt':M.open<.27?'mitjà':'baix';
 const off=Math.abs(M.gaze-.5);const mMir=off<.07?'directa':off<.14?'esquiva':'perduda';
 /* l'estat ve de la diadema (notificació); si no, el que més s'assembla a les mesures */
 const eP=(q.get('e')||meta.e||'').toLocaleLowerCase('ca').trim();
+/* expressió de la cara (si el detector l'ha llegit) */
+const b=k=>BS&&BS[k]||0,av=(a,c)=>(b(a)+b(c))/2;
+const X={somriure:av('mouthSmileLeft','mouthSmileRight'),enuig:Math.max(av('browDownLeft','browDownRight'),av('noseSneerLeft','noseSneerRight'),av('mouthPressLeft','mouthPressRight')*.8),
+  sorpresa:Math.max(av('eyeWideLeft','eyeWideRight'),b('jawOpen')*.9,b('browInnerUp')*.8),cansament:Math.max(av('eyeBlinkLeft','eyeBlinkRight'),av('eyeSquintLeft','eyeSquintRight')*.8),
+  preocupacio:Math.max(av('mouthFrownLeft','mouthFrownRight'),b('browInnerUp')*.7)};
+let expr='neutra',fort=0;
+if(BS){const llindar={somriure:.35,enuig:.3,sorpresa:.35,cansament:.45,preocupacio:.3};
+  for(const k of Object.keys(llindar)){const v=X[k]/llindar[k];if(v>=1&&v>fort){fort=v;expr=k}}}
+const COMPAT={somriure:['cooperatiu','distret'],enuig:['irritat','desconfiat','hipervigilant','amenaça potencial'],sorpresa:['nerviós','hipervigilant','desorientat'],
+  cansament:['esgotat','distret'],preocupacio:['nerviós','evasiu','desconfiat'],neutra:['cooperatiu','evasiu','distret','desconfiat']};
+const permesos=COMPAT[expr];
+/* l'estat de la diadema es respecta si quadra amb la cara; si no, el que hi quadra més */
 let estat;
-if(ESTATS[eP])estat=eP;
-else{let best=-1,cand=[];for(const [k,v] of Object.entries(ESTATS)){const s=(v[0]===mPup)+(v[1]===mMir)+(v[2]===mCans);if(s>best){best=s;cand=[k]}else if(s===best)cand.push(k)}estat=pick(cand)}
+if(ESTATS[eP]&&permesos.includes(eP))estat=eP;
+else{let best=-1,cand=[];for(const k of permesos){const v=ESTATS[k];const s=(v[0]===mPup)+(v[1]===mMir)+(v[2]===mCans);if(s>best){best=s;cand=[k]}else if(s===best)cand.push(k)}estat=pick(cand)}
+const EXPR_TXT={somriure:'somriure',enuig:'celles tenses',sorpresa:'ulls molt oberts',cansament:'parpelles caigudes',preocupacio:'gest preocupat',neutra:'neutra'};
 const [pup,mir,cans,tens,risc,perc,concl]=ESTATS[estat];
 /* el dibuix de l'ull quadra amb l'estat */
 M.ratio={dilatades:.56,normals:.4,contretes:.26}[pup];
@@ -308,14 +322,14 @@ const lv={baix:1,'mitjà':2,alt:3,baixa:1,moderada:2,elevada:3};const level=(id,
 level('cans',cans);level('int',tens);
 $('extra').textContent=concl;
 const hex=n=>Array.from({length:n},()=>'0123456789abcdef'[Math.floor(rnd()*16)]).join('');
-[['Risc atribuït',risc],['Confiança simulada',perc+' %'],['Empremta iris',hex(8)+'-'+hex(4)+'-'+hex(4)],['Obertura ull',(M.open*100).toFixed(0)+' %'],['Captura',W+' × '+H]]
+[['Expressió',EXPR_TXT[expr]+(BS?' ('+Math.round(Math.min(1,fort/2)*100)+' %)':'')],['Risc atribuït',risc],['Confiança simulada',perc+' %'],['Empremta iris',hex(8)+'-'+hex(4)+'-'+hex(4)],['Obertura ull',(M.open*100).toFixed(0)+' %'],['Captura',W+' × '+H]]
   .forEach(([a,b])=>{const l=document.createElement('div');l.append(a+' ........ ');const bb=document.createElement('b');bb.textContent=b;l.append(bb);$('data').append(l)});
 
 function fit(){const el=$('estat'),w=el.parentElement.clientWidth,len=Math.max(6,[...estat].length);el.style.fontSize=Math.min(84,w/(len*.8))+'px';if(el.scrollWidth>el.clientWidth)el.style.fontSize=(parseFloat(el.style.fontSize)*el.clientWidth/el.scrollWidth*.97)+'px'}
 $('busy').hidden=true;$('scan').hidden=true;$('res').hidden=false;fit();if(document.fonts)document.fonts.ready.then(fit);
 requestAnimationFrame(()=>requestAnimationFrame(()=>{$('confBar').style.width=perc+'%'}));
 $('state').classList.add('ok');$('stateTxt').textContent='Lectura completada';
-window.__done=true;window.__M=M;
+window.__done=true;window.__M=M;window.__X={expr,X,estat};
 </script>
 </body>
 </html>
