@@ -44,7 +44,7 @@ const int  MAX_FOTOS  = 5;      // quantes fotos es guarden a la memòria
 const bool GIRAR_180  = false;  // true si a la diadema la càmera queda de cap per avall
 // La càmera va de costat dins la diadema: el mòbil gira la foto abans d'analitzar-la.
 // 270 = gira a l'esquerra · 90 = gira a la dreta · 0 = no girar · 180 = cap per avall
-const int  GIRAR_FOTO = 270;
+const int  GIRAR_FOTO = 90;
 
 // ---- Pins de la càmera de l'ESP32-CAM AI Thinker ----
 #define PWDN_GPIO_NUM     32
