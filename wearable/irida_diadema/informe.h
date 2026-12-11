@@ -77,6 +77,22 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pick{display:flex;align-items:center;justify-content:center;background:var(--signal);border-color:var(--signal);color:#04130c;font-weight:600}
 .msg h2{color:var(--ink);font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 112;font-weight:800;margin:0 0 10px}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-block:20px calc(28px + env(safe-area-inset-bottom,0px));color:#5c5c58;font-size:12px;line-height:1.6}
+/* ordinador / iPad horitzontal: ull a l'esquerra, informe a la dreta */
+@media (min-width:900px) and (orientation:landscape){
+  .col{max-width:1320px;--pl:max(40px,env(safe-area-inset-left,0px));--pr:max(40px,env(safe-area-inset-right,0px))}
+  #rep{display:grid;grid-template-columns:min(50%,calc(100svh - 150px)) minmax(0,1fr);gap:56px;align-items:start}
+  .izq{position:sticky;top:calc(64px + env(safe-area-inset-top,0px))}
+  .der{padding-top:14px}
+  .mood{padding-top:4px}
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .cell:nth-child(n){padding:18px 16px;border-right:1px solid var(--line)}
+  .cell:first-child{padding-left:0}
+  .cell:last-child{border-right:0;padding-right:0}
+  .cell .v{font-size:clamp(16px,1.45vw,22px)}
+  .note p{font-size:26px}
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .btns .btn{margin-top:22px}
+}
 @media (prefers-reduced-motion:reduce){.scan{animation:none;display:none}}
 </style>
 </head>
@@ -96,8 +112,11 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-block:20px calc(
   <section id="err" class="msg" hidden><h2 id="errT">Sense connexió amb la diadema</h2><p id="errP">Aquesta pàgina s'obre tocant la notificació, amb el mòbil connectat a la mateixa zona Wi-Fi que la diadema.</p></section>
 
   <div id="rep">
+  <div class="izq">
   <div class="eye"><canvas id="eye"></canvas><div class="scan" id="scan"></div><div class="busy mono" id="busy"><span id="busyTxt">Carregant la captura</span><span>…</span></div></div>
   <div class="id mono"><span>Subjecte <b id="sid">#----</b></span><span id="when">—</span></div>
+  </div>
+  <div class="der">
 
   <div id="res" hidden>
   <section class="mood">
@@ -117,8 +136,11 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-block:20px calc(
   </div>
 
   <section class="hist"><div class="mono"><span>Lectures a la diadema</span><span id="hcount">0</span></div><ol id="hist"></ol></section>
+  <div class="btns">
   <a class="btn pick" id="nova" href="/boto" style="text-decoration:none">Nova lectura</a>
   <button class="btn" id="del" type="button">Esborrar totes les fotos de la diadema</button>
+  </div>
+  </div>
   </div>
 
   <footer><span class="mono">IRIDA · Tercer ull · Elisava DATA 2026</span><br>
