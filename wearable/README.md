@@ -91,3 +91,6 @@ Quan l'ESP32-CAM està posada a la placa programadora, els pins queden tapats. P
 ## La foto surt girada
 La càmera va de costat dins la diadema. A `irida_diadema.ino`, canvia `GIRAR_FOTO`:
 `270` gira a l'esquerra, `90` a la dreta, `180` cap per avall, `0` no gira. El mòbil gira la foto abans d'analitzar-la.
+
+## Pantalla en directe (iPad)
+Connecta l'iPad a la mateixa zona Wi-Fi i obre `http://IP_DE_LA_DIADEMA/?viu=1` (p. ex. `http://172.20.10.2/?viu=1`). Cada lectura nova s'hi obre sola.

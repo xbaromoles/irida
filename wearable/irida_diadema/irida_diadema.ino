@@ -33,7 +33,7 @@ const char* WIFI_CONTRASENYA = "CONTRASENYA";
 const char* BARK_CLAU       = "LA_TEVA_CLAU_DE_BARK";       // la clau que surt a l'app Bark (https://api.day.app/CLAU/...)
 // ============================================================
 
-const char* VERSIO = "v3 · foto girada";
+const char* VERSIO = "v4 · pantalla iPad";
 const char* URL_ICONA = "https://xbaromoles.github.io/irida/web/img/irida-icon.png";
 
 const int  PIN_BOTO   = 13;     // botó entre IO13 i GND
