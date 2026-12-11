@@ -33,7 +33,7 @@ const char* WIFI_CONTRASENYA = "CONTRASENYA";
 const char* BARK_CLAU       = "LA_TEVA_CLAU_DE_BARK";       // la clau que surt a l'app Bark (https://api.day.app/CLAU/...)
 // ============================================================
 
-const char* VERSIO = "v2 · expressió de la cara";
+const char* VERSIO = "v3 · foto girada";
 const char* URL_ICONA = "https://xbaromoles.github.io/irida/web/img/irida-icon.png";
 
 const int  PIN_BOTO   = 13;     // botó entre IO13 i GND
@@ -42,6 +42,9 @@ const int  PIN_FLASH  = 4;      // LED blanc gran (flaix)
 const bool USAR_FLASH = false;  // true = flaix curt en fer la foto (millor de prop i amb poca llum)
 const int  MAX_FOTOS  = 5;      // quantes fotos es guarden a la memòria
 const bool GIRAR_180  = false;  // true si a la diadema la càmera queda de cap per avall
+// La càmera va de costat dins la diadema: el mòbil gira la foto abans d'analitzar-la.
+// 270 = gira a l'esquerra · 90 = gira a la dreta · 0 = no girar · 180 = cap per avall
+const int  GIRAR_FOTO = 270;
 
 // ---- Pins de la càmera de l'ESP32-CAM AI Thinker ----
 #define PWDN_GPIO_NUM     32
@@ -181,7 +184,7 @@ void webInfo() {
     if (i) j += ",";
     j += "{\"id\":"; j += fotos[i].id; j += ",\"n\":\""; j += n; j += "\",\"e\":\""; j += ESTATS[fotos[i].estat]; j += "\"}";
   }
-  j += "]}";
+  j += "],\"rot\":"; j += GIRAR_FOTO; j += "}";
   server.sendHeader("Cache-Control", "no-store");
   server.send(200, "application/json", j);
 }

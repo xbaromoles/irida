@@ -87,3 +87,7 @@ Quan l'ESP32-CAM està posada a la placa programadora, els pins queden tapats. P
 | L'informe no s'obre en tocar la notificació | El mòbil ha d'estar a la mateixa xarxa que la diadema: la diadema connectada a la teva zona Wi-Fi i tu obrint-lo des d'aquest mòbil |
 | "Ull estimat" o "lluny" | Apropa't (30–60 cm) i que la persona miri a la càmera. Amb poca llum, posa `USAR_FLASH = true` |
 | Error de compilació `informe.h` | El fitxer `informe.h` ha d'estar a la mateixa carpeta que `irida_diadema.ino` |
+
+## La foto surt girada
+La càmera va de costat dins la diadema. A `irida_diadema.ino`, canvia `GIRAR_FOTO`:
+`270` gira a l'esquerra, `90` a la dreta, `180` cap per avall, `0` no gira. El mòbil gira la foto abans d'analitzar-la.
