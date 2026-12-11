@@ -33,6 +33,7 @@ const char* WIFI_CONTRASENYA = "CONTRASENYA";
 const char* BARK_CLAU       = "LA_TEVA_CLAU_DE_BARK";       // la clau que surt a l'app Bark (https://api.day.app/CLAU/...)
 // ============================================================
 
+const char* VERSIO = "v2 · expressió de la cara";
 const char* URL_ICONA = "https://xbaromoles.github.io/irida/web/img/irida-icon.png";
 
 const int  PIN_BOTO   = 13;     // botó entre IO13 i GND
@@ -315,7 +316,7 @@ void escaneja() {
 void setup() {
   Serial.begin(115200);
   delay(300);
-  Serial.println("\n\nIRIDA · Tercer ull");
+  Serial.print("\n\nIRIDA · Tercer ull · "); Serial.println(VERSIO);
   pinMode(PIN_LED, OUTPUT);   led(false);
   pinMode(PIN_FLASH, OUTPUT); digitalWrite(PIN_FLASH, LOW);
   pinMode(PIN_BOTO, INPUT_PULLUP);
@@ -349,7 +350,7 @@ void setup() {
     Serial.println("A punt. Prem el botó per escanejar (o escriu f i prem Enter aquí).");
     String boto = String("http://") + WiFi.localIP().toString() + "/boto";
     Serial.print("Botó al mòbil: "); Serial.println(boto);
-    enviaNotificacio("IRIDA · Diadema a punt", "", "Toca per obrir el botó d'escaneig.", boto);
+    enviaNotificacio("IRIDA · Diadema a punt", VERSIO, "Toca per obrir el botó d'escaneig.", boto);
   } else {
     Serial.println("Sense Wi-Fi de moment. Ho tornarà a provar en prémer el botó.");
   }
