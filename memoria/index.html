@@ -144,6 +144,14 @@ body.away .tab{transform:none}
   .data div{grid-template-columns:110px minmax(0,1fr)}
   .ch h2{font-size:13.5vw}
 }
+
+/* 0b · la diadema entra flotant per sobre d'una tela de punts */
+.vol{position:relative;height:330vh;background:var(--black)}
+.vol .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.vol canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vol .lbl{position:absolute;left:var(--gut);right:var(--gutR);bottom:calc(28px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:20px;color:var(--bone);opacity:0;transform:translateY(12px);transition:opacity .7s var(--ease),transform .7s var(--ease);pointer-events:none}
+.vol .lbl.on{opacity:1;transform:none}
+.vol .lbl b{color:var(--acc);font-weight:700}
 </style>
 </head>
 <body>
@@ -158,6 +166,14 @@ body.away .tab{transform:none}
   </video>
   <div class="band"><h1 id="t">IRIDA</h1></div>
 </header>
+
+<!-- 0b · LA DIADEMA ENTRA (3D, mogut per l'scroll) -->
+<section class="vol" id="vol" aria-label="La diadema Tercer ull entra flotant">
+  <div class="stick">
+    <canvas id="vc"></canvas>
+    <div class="lbl cap" id="vlbl"><span>Diadema amb càmera <b>·</b> ESP32-CAM</span><span>180 × 90 × 176 mm</span></div>
+  </div>
+</section>
 
 <main>
 <!-- 1 · FITXA -->
@@ -311,6 +327,95 @@ new IntersectionObserver(([e])=>document.body.classList.toggle('away',!e.isInter
 /* aparicions */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
 document.querySelectorAll('[data-rv],.fade').forEach(el=>io.observe(el));
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const sec=document.getElementById('vol'),cv=document.getElementById('vc'),lbl=document.getElementById('vlbl');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.1;
+const sc=new THREE.Scene();
+sc.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const key=new THREE.DirectionalLight(0xfff4e6,1.4);key.position.set(-200,300,260);sc.add(key);
+const rim=new THREE.DirectionalLight(0x9fe8c6,.8);rim.position.set(260,80,-200);sc.add(rim);
+const cam=new THREE.PerspectiveCamera(30,1,1,6000);
+
+/* ---- la tela: una franja de punts que ondula (mateixa fórmula a la GPU i aquí) ---- */
+const W=1300,COLS=300,ROWS=26,DEPTH=200;
+function wave(x,z,t){
+  return 34*Math.sin(x*.0055+t*.9)+15*Math.sin(x*.016-t*1.3+z*.02)+6*Math.sin(z*.045+t*1.7+x*.011)-x*.045;
+}
+const pos=new Float32Array(COLS*ROWS*3);let k=0;
+for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){
+  pos[k++]=-W+2*W*i/(COLS-1);pos[k++]=0;pos[k++]=-DEPTH/2+DEPTH*j/(ROWS-1);
+}
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const U={uT:{value:0},uP:{value:new THREE.Vector3(-9999,0,0)},uS:{value:1},uC:{value:new THREE.Color(0xe8e3da)},uA:{value:new THREE.Color(0x3FBF85)}};
+const mat=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,
+vertexShader:`
+uniform float uT,uS;uniform vec3 uP;varying float vA,vG;
+float wave(float x,float z,float t){
+  return 34.*sin(x*.0055+t*.9)+15.*sin(x*.016-t*1.3+z*.02)+6.*sin(z*.045+t*1.7+x*.011)-x*.045;}
+void main(){
+  vec3 p=position;p.y=wave(p.x,p.z,uT);
+  // la diadema empeny la tela: un clot suau i una ona que se n'allunya
+  float d=distance(p.xz,uP.xz);
+  p.y-=30.*exp(-d*d/9000.)+5.*sin(d*.05-uT*4.)*exp(-d/260.);
+  vG=exp(-d*d/6000.);
+  vec4 mv=modelViewMatrix*vec4(p,1.);
+  gl_PointSize=uS*2.6*(900./-mv.z);
+  float e=abs(position.z)/${(DEPTH/2).toFixed(1)};
+  vA=(1.-e*e)*.75*smoothstep(${W.toFixed(1)},${(W*.55).toFixed(1)},abs(position.x));
+  gl_Position=projectionMatrix*mv;}`,
+fragmentShader:`
+uniform vec3 uC,uA;varying float vA,vG;
+void main(){float r=length(gl_PointCoord-.5);if(r>.5)discard;
+  gl_FragColor=vec4(mix(uC,uA,vG),vA*smoothstep(.5,.3,r));}`});
+sc.add(new THREE.Points(g,mat));
+
+/* ---- la diadema ---- */
+const holder=new THREE.Group();sc.add(holder);let model=null;
+function use(gl){model=gl.scene;model.traverse(o=>{if(o.isMesh)o.material.side=THREE.DoubleSide});holder.add(model);holder.visible=false}
+const L=new GLTFLoader();
+if(window.DIADEMA_B64){const b=atob(window.DIADEMA_B64),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);L.parse(u.buffer,'',use)}
+else L.load('../diadema3d/diadema.glb',use);
+
+/* ---- mides i càmera ---- */
+let halfW=300;
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;
+  const vis=cam.aspect<.8?300:520;            // amplada visible (en mm) al centre
+  const d=vis/(2*Math.tan(THREE.MathUtils.degToRad(15))*cam.aspect);
+  cam.position.set(0,d*.2,d);cam.lookAt(0,38,0);cam.updateProjectionMatrix();
+  halfW=vis/2;U.uS.value=Math.min(devicePixelRatio,2)*(cam.aspect<.8?.8:1)}
+addEventListener('resize',size);size();
+
+/* ---- scroll → recorregut ---- */
+const clamp=v=>Math.min(1,Math.max(0,v)),ease=t=>1-Math.pow(1-t,3);
+let pS=0,on=false;
+new IntersectionObserver(([e])=>{on=e.isIntersecting},{rootMargin:'100px'}).observe(sec);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clk=new THREE.Clock();let t=0;
+R.setAnimationLoop(()=>{
+  if(!on)return;
+  const dt=Math.min(clk.getDelta(),.05);t+=reduce?dt*.25:dt;U.uT.value=t;
+  const r=sec.getBoundingClientRect(),p=clamp(-r.top/(r.height-innerHeight));
+  pS+=(p-pS)*.09;
+  // 0 → .7 : entra des de l'esquerra, girant, cavalcant la tela ; .7 → 1 : es queda al centre
+  const e=ease(clamp(pS/.7));
+  const x=THREE.MathUtils.lerp(-halfW*1.9-160,0,e);
+  const y=wave(x,0,t)+58+Math.sin(t*1.6)*5;
+  const slope=(wave(x+4,0,t)-wave(x-4,0,t))/8;
+  holder.position.set(x,y,0);
+  holder.rotation.set(.18+Math.sin(t*1.1)*.04,(1-e)*-Math.PI*3-.55+clamp((pS-.7)/.3)*.9,Math.atan(slope)*.8+(1-e)*.35);
+  holder.visible=!!model;U.uP.value.set(x,y,0);
+  lbl.classList.toggle('on',pS>.62);
+  R.render(sc,cam);
+});
 </script>
 </body>
 </html>
