@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0e0e0d">
-<meta name="description" content="IRIDA · Tercer ull. Memòria del projecte de Xavi Baró i Nil Solà per a l'assignatura DATA d'ELISAVA.">
+<meta name="description" content="IRIDA, un wearable especulatiu. Memòria del projecte de Xavi Baró i Nil Solà per a l'assignatura DATA d'ELISAVA.">
 <title>IRIDA · Memòria</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -146,7 +146,7 @@ body.away .tab{transform:none}
 }
 
 /* 0b · la diadema entra flotant per sobre d'una tela de punts */
-.vol{position:relative;height:760vh;background:var(--black)}
+.vol{position:relative;height:900vh;background:var(--black)}
 .vol .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .vol canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .vol .lbl{position:absolute;left:var(--gut);right:var(--gutR);bottom:calc(28px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:20px;color:var(--bone);opacity:0;transform:translateY(12px);transition:opacity .7s var(--ease),transform .7s var(--ease);pointer-events:none}
@@ -180,8 +180,8 @@ body.away .tab{transform:none}
   .beat h3{font-size:clamp(46px,13vw,72px)}
   .beat p{font-size:15px;margin-top:14px}
   .beat .n{margin-bottom:10px}
-  .pin s{left:0;width:70px;transform:rotate(-90deg)}
-  .pin span{left:-95px;top:-96px}
+  .pin s{left:0;width:70px;transform:rotate(90deg)}
+  .pin span{left:-95px;top:80px}
   .prog{top:calc(78px + env(safe-area-inset-top,0px));bottom:auto}
 }
 @media (prefers-reduced-motion:reduce){.pin i{animation:none}}
@@ -201,17 +201,18 @@ body.away .tab{transform:none}
 </header>
 
 <!-- 0b · LA DIADEMA ENTRA (3D, mogut per l'scroll) -->
-<section class="vol" id="vol" aria-label="La diadema Tercer ull entra flotant">
+<section class="vol" id="vol" aria-label="La diadema IRIDA entra flotant">
   <div class="stick">
     <canvas id="vc"></canvas>
-    <div class="beat l" data-side="1"><span class="n cap">01 · Què és IRIDA</span><h3>L'ull com a dada.</h3><p>IRIDA és un projecte de disseny crític sobre una de les dades més íntimes que tenim, i la que menys protegim: el nostre ull.</p></div>
-    <div class="beat r" data-side="-1"><span class="n cap">02 · Què diu</span><h3>Diu més del que creus.</h3><p>L'iris és irrepetible i no canvia en tota la vida. La pupil·la es dilata amb l'emoció sense que la puguem controlar. I una foto de la retina permet estimar l'edat.</p></div>
-    <div class="beat l" data-side="1"><span class="n cap">03 · Qui el vol</span><h3>Ja ens el demanen.</h3><p>Desbloquegem el mòbil amb la cara, passem aeroports amb escàners i provem ulleres que segueixen la mirada. I el 91 % acceptem les condicions sense llegir-les.</p></div>
-    <div class="beat r" data-side="-1"><span class="n cap">04 · L'objecte</span><h3>El Tercer ull.</h3><p>Una diadema amb una càmera al front, a l'alçada exacta de la mirada. Prems el botó, fotografia l'ull de qui tens davant i al mòbil t'arriba un informe del seu estat.</p></div>
-    <div class="beat l" data-side="1"><span class="n cap">05 · Per què</span><h3>Fet per incomodar.</h3><p>L'informe és inventat. La pregunta, no: sabem què entreguem quan algú ens mira als ulls?</p></div>
-    <div class="prog" id="prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="pin" id="pin" aria-hidden="true"><i></i><s></s><span class="cap">Càmera ESP32-CAM · 3 MP</span></div>
-    <div class="lbl cap" id="vlbl"><span>Diadema amb càmera <b>·</b> ESP32-CAM</span><span>180 × 90 × 176 mm</span></div>
+    <div class="beat l" data-side="1"><span class="n cap">01 · La pregunta</span><h3>I si decidís ella?</h3><p>I si la tecnologia deixés de ser una ajuda per convertir-se en qui decideix?</p></div>
+    <div class="beat r" data-side="-1"><span class="n cap">02 · El futur</span><h3>Un futur policial.</h3><p>IRIDA és un wearable especulatiu per a un futur en què les forces de seguretat fan servir la intel·ligència artificial per donar suport a les seves intervencions.</p></div>
+    <div class="beat l" data-side="1" data-pin="cam"><span class="n cap">03 · L'objecte</span><h3>Una càmera al front.</h3><p>Es col·loca al front i, amb una càmera, captura imatges dels ulls i del rostre de les persones.</p></div>
+    <div class="beat r" data-side="-1"><span class="n cap">04 · La lectura</span><h3>Llegeix els teus ulls.</h3><p>Estat emocional, cansament, salut o possibles conductes de risc, relacionant les imatges amb dades biomètriques recollides prèviament.</p></div>
+    <div class="beat l" data-side="1"><span class="n cap">05 · El veredicte</span><h3>Un veredicte al mòbil.</h3><p>L'agent rep paràmetres oculars, un estat detectat, un percentatge de confiança i una conclusió sobre la possible actitud de la persona.</p></div>
+    <div class="beat r" data-side="-1" data-pin="horn"><span class="n cap">06 · La forma</span><h3>Dues banyes.</h3><p>Les dues prolongacions punxegudes recorden unes banyes: una ironia intencionada. Presentem com una innovació beneficiosa allò que podria convertir-se en una amenaça.</p></div>
+    <div class="prog" id="prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="pin" id="pin" aria-hidden="true"><i></i><s></s><span class="cap" id="pint">Càmera ESP32-CAM · 3 MP</span></div>
+    <div class="lbl cap" id="vlbl"><span>La càmera funciona <b>·</b> l'anàlisi és simulada</span><span>180 × 90 × 176 mm</span></div>
   </div>
 </section>
 
@@ -219,29 +220,30 @@ body.away .tab{transform:none}
 <!-- 1 · FITXA -->
 <section class="sheet">
   <div class="wrap intro">
-    <div class="ph fade" role="img" aria-label="Persona amb la diadema Tercer ull posada"></div>
+    <div class="ph fade" role="img" aria-label="Persona amb la diadema IRIDA posada"></div>
     <div>
-      <h2 class="disp" data-rv><span class="rv"><span>Tercer</span></span><span class="rv"><span>ull</span></span></h2>
-      <p class="lead fade">Una diadema amb una càmera al front que llegeix l'estat d'una persona a través dels seus ulls. Un objecte fet per incomodar: el que llegeix és inventat, però la pregunta no.</p>
+      <h2 class="disp" data-rv><span class="rv"><span>Irida</span></span></h2>
+      <p class="lead fade">Un wearable especulatiu per a un futur en què la policia fa servir la intel·ligència artificial. Es porta al front, captura els ulls de les persones i en treu una conclusió sobre la seva actitud.</p>
       <dl class="spec fade">
         <div><dt>Any</dt><dd>2026</dd></div>
-        <div><dt>Tipologia</dt><dd>Wearable crític</dd></div>
+        <div><dt>Tipologia</dt><dd>Wearable especulatiu</dd></div>
         <div><dt>Material</dt><dd>PLA imprès en 3D · ESP32-CAM</dd></div>
-        <div><dt>Programa</dt><dd>Càmera, botó i informe al mòbil</dd></div>
+        <div><dt>Programa</dt><dd>Càmera, anàlisi simulada i informe al mòbil</dd></div>
+        <div><dt>Prototip</dt><dd>Performatiu</dd></div>
         <div><dt>Assignatura</dt><dd>DATA</dd></div>
         <div><dt>Context</dt><dd>ELISAVA</dd></div>
       </dl>
     </div>
   </div>
   <div class="wrap wide">
-    <figure class="fade"><img src="img/tres.jpg" alt="Render de la diadema Tercer ull en vista de tres quarts" loading="lazy"></figure>
+    <figure class="fade"><img src="img/tres.jpg" alt="Render de la diadema IRIDA en vista de tres quarts" loading="lazy"></figure>
     <p class="cap" style="margin-top:10px">La càmera queda a l'alçada exacta de la mirada.</p>
   </div>
   <div class="wrap team">
     <p class="cap">Equip</p>
     <div>
       <h3 class="disp" data-rv><span class="rv"><span>Xavi Baró <b>×</b></span></span><span class="rv"><span>Nil Solà</span></span></h3>
-      <p class="fade">Projecte de l'assignatura DATA del Grau en Disseny a ELISAVA. L'encàrrec era dissenyar un wearable a partir de dades. En lloc de partir d'una dada que l'objecte reculli, vam partir d'una que ja ens estan recollint: el nostre ull.</p>
+      <p class="fade">Projecte de l'assignatura DATA del Grau en Disseny a ELISAVA. El projecte parteix de l'experiència d'un de nosaltres, que va deixar escanejar el seu iris a canvi de criptomonedes. Això ens va fer preguntar-nos què estàvem entregant realment, i com es podria fer servir aquesta informació en el futur.</p>
     </div>
   </div>
 </section>
@@ -301,16 +303,16 @@ body.away .tab{transform:none}
   </div>
 </section>
 
-<!-- 03 · TERCER ULL -->
+<!-- 03 · EL WEARABLE -->
 <section>
   <div class="ch"><div class="bg" style="background-image:url(img/posada.jpg)"></div>
-    <h2 class="tt wrap" data-rv><span class="rv"><span><sup>03</sup>Tercer ull</span></span></h2></div>
+    <h2 class="tt wrap" data-rv><span class="rv"><span><sup>03</sup>El wearable</span></span></h2></div>
   <div class="sheet" style="padding-top:clamp(70px,8vw,120px);padding-bottom:clamp(80px,9vw,140px)">
     <div class="wrap cols">
-      <p class="cap">El wearable</p>
+      <p class="cap">Com funciona</p>
       <div class="txt fade">
-        <p>Una càmera al front, un botó i el mòbil. Mires una persona, prems, i en menys de deu segons arriba una notificació amb un informe: l'ull ampliat, el seu estat i el risc que se li atribueix.</p>
-        <p class="dim">L'estat, el risc i la conclusió són inventats: cap sistema pot llegir això d'un ull. Les fotos no surten mai de la diadema.</p>
+        <p>L'agent mira una persona i prem el botó. A través d'una aplicació mòbil rep una anàlisi amb diferents paràmetres oculars, un estat detectat, un percentatge de confiança i una conclusió sobre la possible actitud de la persona. La seva finalitat aparent: facilitar les decisions policials i prevenir situacions perilloses.</p>
+        <p class="dim">El nostre prototip reprodueix aquesta experiència de manera performativa: la càmera funciona, però les anàlisis i les conclusions són simulades. Les fotos no surten mai de la diadema.</p>
         <dl class="data">
           <div><dt>Mides</dt><dd>180 × 90 × 176 mm</dd></div>
           <div><dt>Compartiment</dt><dd>75 × 45 × 30 mm</dd></div>
@@ -335,17 +337,42 @@ body.away .tab{transform:none}
   </div>
 </section>
 
-<!-- 04 · TANCAMENT -->
+<!-- 04 · REFLEXIÓ -->
+<section>
+  <div class="ch"><div class="bg" style="background-image:url(img/tres.jpg)"></div>
+    <h2 class="tt wrap" data-rv><span class="rv"><span><sup>04</sup>Reflexió</span></span></h2></div>
+  <div class="dark">
+    <div class="wrap cols">
+      <p class="cap">Dues preocupacions</p>
+      <div class="txt fade">
+        <p>IRIDA neix de dues preocupacions que creiem cada cop més relacionades: la facilitat amb què entreguem les nostres dades personals i biomètriques, i la confiança cega que dipositem en la intel·ligència artificial.</p>
+        <p>Ens preocupa imaginar una societat on una persona innocent pugui ser considerada perillosa simplement perquè una màquina interpreta els seus ulls d'una manera determinada. Fins i tot si la tecnologia arribés a obtenir informació molt precisa, això no voldria dir que pogués comprendre les nostres intencions o decidir si som culpables.</p>
+        <p class="dim">No estem en contra de la intel·ligència artificial ni del progrés tecnològic. Qüestionem la facilitat amb què cedim la nostra informació i l'autoritat que atorguem a sistemes les interpretacions dels quals poden tenir conseqüències reals sobre les persones.</p>
+      </div>
+      <span class="sp"></span>
+    </div>
+    <div class="wrap">
+      <p class="quote disp" data-rv><span class="rv"><span>Allò que semblava</span></span><span class="rv"><span>protegir-nos podria ser</span></span><span class="rv"><span><em>el nostre propi diable.</em></span></span></p>
+    </div>
+    <div class="wrap cols" style="margin-top:clamp(40px,5vw,70px)">
+      <p class="cap">El disseny com a discurs</p>
+      <div class="txt fade"><p>Les dues prolongacions punxegudes, que recorden unes banyes, introdueixen una ironia intencionada. La tecnologia sol associar-se al progrés, però quan entreguem la informació sense qüestionar-ne els usos i confiem en les màquines sense reconèixer-ne els límits, allò que semblava protegir-nos podria convertir-se en el nostre propi diable.</p></div>
+      <span class="sp"></span>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · TANCAMENT -->
 <section class="end">
   <div class="wrap">
-    <h2 class="tt" data-rv><span class="rv"><span>Res d'això</span></span><span class="rv"><span>és <em>real.</em></span></span></h2>
+    <h2 class="tt" data-rv><span class="rv"><span>Un futur</span></span><span class="rv"><span>que no <em>volem.</em></span></span></h2>
     <div class="cols">
       <p class="cap">Conclusió</p>
-      <div class="txt fade"><p>La diadema existeix, però el que diu no. Cap sistema pot llegir l'estat d'una persona en un ull. La pregunta és qui ho intentarà igualment, i quantes persones li regalaran l'ull sense llegir la lletra petita.</p></div>
+      <div class="txt fade"><p>IRIDA és un producte que hem dissenyat per qüestionar la seva pròpia existència. Representa un futur que no volem assolir, però que ens convida a reflexionar sobre decisions que ja estem prenent avui.</p><p>Potser hauríem de començar a qüestionar-nos què estem entregant a la tecnologia, abans de permetre que sigui ella qui decideixi qui som.</p></div>
       <span class="sp"></span>
     </div>
     <footer class="foot cap">
-      <span>IRIDA<br>Tercer ull</span>
+      <span>IRIDA<br>Wearable especulatiu</span>
       <span>Xavi Baró<br>Nil Solà</span>
       <span><a href="../web/">Web d'IRIDA</a><br><a href="../diadema3d/">Model 3D</a></span>
       <span><a href="#top">Tornar a dalt ↑</a><br>ELISAVA · DATA 2026</span>
@@ -438,7 +465,8 @@ addEventListener('resize',size);size();
 const clamp=v=>Math.min(1,Math.max(0,v)),ease=t=>1-Math.pow(1-t,3);
 let pS=0,on=false,xo=0,yaw=-.55;
 const beats=[...sec.querySelectorAll('.beat')],prog=document.getElementById('prog'),dots=[...prog.children],pin=document.getElementById('pin');
-const YAW=[-.7,.6,-.6,-.12,.5],LENS=new THREE.Vector3(0,25.5,88);
+const NB=beats.length,YAW=[-.7,.6,-.15,-.5,.55,.75],pint=document.getElementById('pint');
+const PINS={cam:[new THREE.Vector3(0,25.5,88),'Càmera ESP32-CAM · 3 MP'],horn:[new THREE.Vector3(40.3,-45,52.9),'Prolongació punxeguda']};
 new IntersectionObserver(([e])=>{on=e.isIntersecting},{rootMargin:'100px'}).observe(sec);
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clk=new THREE.Clock();let t=0;
@@ -448,8 +476,8 @@ R.setAnimationLoop(()=>{
   const r=sec.getBoundingClientRect(),p=clamp(-r.top/(r.height-innerHeight));
   pS+=(p-pS)*.09;
   // 0 → .16 entra des de l'esquerra girant ; .16 → .86 cinc textos ; .86 → 1 fitxa
-  const e=ease(clamp(pS/.16));
-  const bi=pS<.16||pS>=.86?-1:Math.floor((pS-.16)/.14);
+  const e=ease(clamp(pS/.14));
+  const bi=pS<.14||pS>=.88?-1:Math.min(NB-1,Math.floor((pS-.14)/(.74/NB)));
   beats.forEach((b,i)=>b.classList.toggle('on',i===bi));
   dots.forEach((d,i)=>d.classList.toggle('on',i===bi));prog.classList.toggle('on',bi>=0);
   const side=bi>=0&&!port?+beats[bi].dataset.side:0;
@@ -461,9 +489,10 @@ R.setAnimationLoop(()=>{
   holder.position.set(x,y,0);
   holder.rotation.set(.18+Math.sin(t*1.1)*.04,(1-e)*-Math.PI*3+yaw+Math.sin(t*.7)*.12,Math.atan(slope)*.8+(1-e)*.35);
   holder.visible=!!model;U.uP.value.set(x,y,0);
-  lbl.classList.toggle('on',pS>.88);
+  lbl.classList.toggle('on',pS>.9);
   // l'etiqueta de la càmera segueix la lent
-  if(bi===3&&model){holder.updateMatrixWorld();const v=LENS.clone().applyMatrix4(holder.matrixWorld).project(cam);
+  const pk=bi>=0?beats[bi].dataset.pin:null;
+  if(pk&&model){holder.updateMatrixWorld();pint.textContent=PINS[pk][1];const v=PINS[pk][0].clone().applyMatrix4(holder.matrixWorld).project(cam);
     pin.style.transform=`translate(${(v.x*.5+.5)*cv.clientWidth}px,${(-v.y*.5+.5)*cv.clientHeight}px)`;pin.classList.add('on')}
   else pin.classList.remove('on');
   R.render(sc,cam);
