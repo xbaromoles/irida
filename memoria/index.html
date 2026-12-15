@@ -313,10 +313,12 @@ let C=0,mx=0,my=0,tx=0,ty=0;
 window.M3D=(g,c)=>{G=g;C=c};
 addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
 const Y=new THREE.Vector3(0,1,0),X=new THREE.Vector3();
-new GLTFLoader().load(MODEL,m=>{
+const onModel=m=>{
   m.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.material.side=THREE.DoubleSide}});
   sc.add(m.scene);ok=true;prod.classList.add('has3d');
-},undefined,()=>{});
+};
+if(window.DIADEMA_B64){const u=Uint8Array.from(atob(window.DIADEMA_B64),c=>c.charCodeAt(0));new GLTFLoader().parse(u.buffer,'',onModel,e=>console.error(e))}
+else new GLTFLoader().load(MODEL,onModel,undefined,e=>console.error(e));
 R.setAnimationLoop(t=>{
   if(!ok)return;
   // el moviment segueix el scroll directament (C), sense esperar: cada píxel de scroll fa girar la diadema
