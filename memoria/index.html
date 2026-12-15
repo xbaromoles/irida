@@ -3,359 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0A0B0A">
-<title>IRIDA · Tercer ull</title>
+<meta name="theme-color" content="#ffffff">
+<title>IRIDA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,600..900&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&display=swap">
 <style>
 :root{
-  --ink:#F5F5F2;--ink2:rgba(245,245,242,.56);--hair:rgba(245,245,242,.14);--dot:#3FBF85;--green:#3FBF85;
-  --bg:#0A0B0A;
-  --serif:"Archivo","Arial Black",sans-serif;
-  --sans:"Inter",system-ui,sans-serif;
-  --pad:clamp(16px,1.45vw,24px);
-  --tTop:0px;
-  --tH:clamp(96px,11.2vw,190px);        /* alçada de la franja del títol */
-  --col:73%;                           /* on comença la columna dreta */
-  --ease:cubic-bezier(.16,.84,.24,1);
+  --white:#ffffff;--black:#000000;
+  --cut:59;            /* % d'alçada de la part blanca (vídeo) */
+  --tilt:.7;           /* quants punts baixa el tall a la dreta */
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
 }
-*{box-sizing:border-box;margin:0}
-html{background:var(--bg)}
-body{background:var(--bg);color:var(--ink);font:400 15px/1.45 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
-::selection{background:var(--ink);color:var(--bg)}
-a{color:inherit;text-decoration:none}
-body::after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-@media (prefers-reduced-motion:no-preference){body::after{animation:grain 1s steps(4) infinite}}
-@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
-a:focus-visible,button:focus-visible{outline:1.5px solid var(--ink);outline-offset:4px;border-radius:4px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--black);color:var(--white)}
+body{-webkit-font-smoothing:antialiased}
 
-/* capçalera */
-.nav{position:fixed;top:0;right:0;z-index:30;display:flex;gap:28px;align-items:center;padding:20px var(--pad);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
-.nav .lang{color:var(--ink2)}.nav .lang b{color:var(--ink);font-weight:400}
-.nav a{position:relative}
-.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
-.nav a:hover::after{transform:scaleX(1);transform-origin:left}
-
-/* escenari fix */
-.scrolly{position:relative}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
-
-/* llum de finestra */
-.light{position:absolute;inset:-20%;pointer-events:none;z-index:0}
-.light i{position:absolute;display:block;filter:blur(60px)}
-.light .sun{width:60%;height:70%;left:20%;top:30%;background:radial-gradient(closest-side,rgba(63,191,133,.16),transparent);filter:blur(40px)}
-.light .sun2{width:40%;height:50%;left:30%;top:20%;background:radial-gradient(closest-side,rgba(245,245,242,.06),transparent)}
-.light .bar{display:none}
-.light .bar.a{left:72%}.light .bar.b{left:88%;width:6%}
-.light .floor{inset:0;background:radial-gradient(90% 80% at 50% 55%,transparent 40%,rgba(0,0,0,.55))}
-@media (prefers-reduced-motion:no-preference){.light{animation:drift 22s ease-in-out infinite alternate}}
-@keyframes drift{to{transform:translate3d(-2.5%,1.2%,0)}}
-
-/* títols que passen com una cinta */
-.titles{position:absolute;left:0;right:0;top:var(--tTop);height:var(--tH);overflow:hidden;z-index:1}
-.titles h2{position:absolute;left:var(--pad);bottom:-.09em;font:800 calc(var(--tH)*.66)/1 var(--serif);font-stretch:125%;text-transform:uppercase;letter-spacing:-.025em;white-space:nowrap;will-change:transform}
-.titles h2 sup{font-size:.3em;vertical-align:top;margin-right:.5em;color:var(--green);font-weight:600;letter-spacing:.02em;position:relative;top:.35em}
-.rule{position:absolute;left:0;right:0;top:calc(var(--tTop) + var(--tH));height:1px;background:var(--hair);z-index:1}
-
-/* producte */
-.prod{position:absolute;inset:0;pointer-events:none}
-.prod figure{position:absolute;left:50%;top:57%;width:min(47vw,900px);transform:translate(-50%,-50%)}
-.prod:not(.no3d) figure:not(.photo){visibility:hidden!important}
-.prod figure:not(.photo) img{border-radius:6px}
-.prod img{display:block;width:100%;height:auto}
-.prod figure.photo{width:min(27vw,420px);mix-blend-mode:normal}
-.prod figure.photo img{border-radius:2px;box-shadow:0 40px 80px -20px rgba(0,0,0,.8)}
-.prod figure.photo figcaption{margin-top:12px;font-size:12px;color:var(--ink2)}
-/* model 3D fix al centre, com l'ampolla */
-#m3d{position:absolute;left:50%;top:57%;width:min(64vw,1100px);height:min(64vh,660px);transform:translate(-50%,-50%);opacity:0;transition:opacity .9s}
-.prod.has3d #m3d{opacity:var(--o3,1)}
-/* visor de càmera al voltant del 3D */
-.vf{position:absolute;left:50%;top:57%;width:min(52vw,880px);height:min(58vh,600px);transform:translate(-50%,-50%);pointer-events:none;opacity:var(--o3,1)}
-.vf i{position:absolute;width:26px;height:26px;border:0 solid var(--green)}
-.vf i:nth-child(1){left:0;top:0;border-width:1.5px 0 0 1.5px}.vf i:nth-child(2){right:0;top:0;border-width:1.5px 1.5px 0 0}
-.vf i:nth-child(3){left:0;bottom:0;border-width:0 0 1.5px 1.5px}.vf i:nth-child(4){right:0;bottom:0;border-width:0 1.5px 1.5px 0}
-.vf b{position:absolute;left:0;top:-26px;font:500 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
-.vf b::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:8px;vertical-align:1px}
-@media (prefers-reduced-motion:no-preference){.vf b::before{animation:rec 1.6s steps(2) infinite}}
-@keyframes rec{50%{opacity:.15}}
-.vf em{position:absolute;right:0;top:-26px;font:500 11px/1 var(--sans);font-style:normal;letter-spacing:.12em;color:var(--ink2);font-variant-numeric:tabular-nums}
-@media (max-width:860px){#m3d{width:100vw;height:48vh;top:53%}.vf{width:86vw;height:40vh;top:53%}}
-
-/* textos de cada estat */
-.copy{position:absolute;inset:0;z-index:3;pointer-events:none}
-.st{position:absolute;inset:0;visibility:hidden}
-.st.on{visibility:visible}
-.lbl{position:absolute;top:calc(var(--tTop) + var(--tH) + 18px);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
-.lbl.l{left:var(--pad);padding-left:22px}
-.lbl.l::before{content:"";position:absolute;left:3px;top:.42em;width:7px;height:7px;border-radius:50%;background:var(--dot)}
-.lbl.r{left:var(--col)}
-.tag{position:absolute;left:var(--pad);top:41.5%;width:min(22vw,330px);font:800 clamp(18px,1.7vw,26px)/1.12 var(--serif);font-stretch:125%;text-transform:uppercase;letter-spacing:-.01em}
-.side{position:absolute;left:var(--col);top:41.5%;width:min(24vw,340px)}
-.side h3{font:700 clamp(18px,1.6vw,24px)/1.15 var(--serif);font-stretch:118%;text-transform:uppercase;letter-spacing:-.005em}
-.side p{margin-top:22px;font-size:14.5px;line-height:1.55;color:var(--ink2)}
-.side ul{list-style:none;padding:0;margin-top:34px;display:grid;gap:4px}
-.side li a,.side li span{font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;pointer-events:auto}
-.side li a::before{content:"→ ";color:var(--green)}
-.side li a{position:relative}
-.side li a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
-.side li a:hover::after{transform:scaleX(1);transform-origin:left}
-.side dl{margin-top:30px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:13.5px}
-.side dt{color:var(--ink2);text-transform:uppercase;font-size:11px;letter-spacing:.1em;padding-top:2px}.side dd{margin:0;font-variant-numeric:tabular-nums}
-
-/* línies que pugen des d'una màscara */
-.ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
-.ln>span{display:block;transform:translateY(105%);transition:transform 1s var(--ease)}
-.st.on .ln>span{transform:none}
-.st .fade{opacity:0;transition:opacity .8s var(--ease)}
-.st.on .fade{opacity:1;transition-delay:.35s}
-
-/* píndola inferior */
-.pill{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:5}
-.pill>button{display:flex;align-items:center;gap:12px;height:48px;padding:0 8px 0 4px;border:0;border-radius:999px;background:rgba(22,24,23,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--hair);color:var(--ink);font:500 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;cursor:pointer;box-shadow:0 12px 30px -12px rgba(0,0,0,.6)}
-.pill .th{width:40px;height:40px;border-radius:50%;background:#efede6;overflow:hidden;display:grid;place-items:center}
-.pill .th img{width:150%;height:auto;mix-blend-mode:multiply}
-.pill .ch{width:30px;height:30px;border-radius:50%;background:rgba(245,245,242,.1);display:grid;place-items:center;margin-left:8px;transition:transform .4s var(--ease)}
-.pill.open .ch{transform:rotate(180deg)}
-.pill ul{position:absolute;left:50%;bottom:calc(100% + 10px);width:260px;list-style:none;padding:6px;border-radius:20px;background:#161817;border:1px solid var(--hair);box-shadow:0 18px 40px -16px rgba(0,0,0,.7);transform:translate(-50%,8px);opacity:0;visibility:hidden;transition:opacity .3s,transform .4s var(--ease),visibility .3s}
-.pill.open ul{opacity:1;visibility:visible;transform:translate(-50%,0)}
-.pill li button{width:100%;display:flex;align-items:center;gap:12px;padding:6px 10px 6px 6px;border:0;border-radius:14px;background:none;font:500 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);cursor:pointer;text-align:left}
-.pill li button:hover{background:rgba(245,245,242,.06)}
-.pill li button[aria-current=true]{background:rgba(63,191,133,.14)}
-.pill li .th{width:34px;height:34px}
-.pill li small{margin-left:auto;color:var(--ink2);font-size:12px;font-variant-numeric:tabular-nums}
-
-.steps{position:relative;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
-.steps>div{height:115vh}
-
-/* tancament */
-.end{position:relative;z-index:2;background:#050505;color:#F5F5F2;padding:0 var(--pad)}
-.end .big{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;padding:22px 0}
-.end .big .rule2{height:1px;background:rgba(239,236,228,.2);margin-top:14px}
-.end h2{font:800 clamp(44px,8.4vw,150px)/.92 var(--serif);font-stretch:125%;text-transform:uppercase;letter-spacing:-.03em;align-self:center}
-.end h2 em{font-style:normal;color:var(--green)}
-.end .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;align-items:end;padding-bottom:28px}
-.end .row p{max-width:34ch;color:rgba(239,236,228,.75)}
-.end .btn{justify-self:center;display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 22px;border-radius:999px;background:#F5F5F2;color:#0A0B0A;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;transition:background .3s}
-.end .btn:hover{background:var(--green)}
-.end .btn+.btn{justify-self:end;background:var(--green)}
-.end .btn+.btn:hover{background:#F5F5F2}
-.end footer{display:flex;justify-content:space-between;gap:16px;padding:22px 0;border-top:1px solid rgba(239,236,228,.2);font-size:13px;color:rgba(239,236,228,.6)}
-
-@media (max-width:860px){
-  :root{--tTop:40px;--tH:clamp(64px,14vw,120px);--col:var(--pad)}
-  .nav{gap:16px;font-size:13px;padding:14px var(--pad)}
-  .nav .lang{display:none}
-  .titles h2{font-size:calc(var(--tH)*.5)}
-  .tag{display:none}
-  .lbl.r{left:auto;right:var(--pad)}
-  .tag{display:none}
-  .prod figure{width:88vw;top:44%}
-  .prod figure.photo{width:52vw}
-  .side{top:auto;bottom:88px;left:var(--pad);right:var(--pad);width:auto}
-  .side h3{font-size:24px}
-  .side p{margin-top:10px;font-size:14px}
-  .side ul,.side dl{display:none}
-  .end .row{grid-template-columns:1fr}
-  .end .btn,.end .btn+.btn{justify-self:start}
+/* ENTRADA */
+.hero{position:relative;height:100vh;height:100svh;min-height:480px;overflow:hidden;background:var(--white)}
+/* vídeo en blanc i negre a la part de dalt */
+.hero video{position:absolute;left:0;top:0;width:100%;height:calc(var(--cut)*1% + 2%);object-fit:cover;filter:grayscale(1) contrast(1.05);background:var(--white)}
+/* franja negra amb el tall lleugerament inclinat */
+.band{position:absolute;left:0;right:0;bottom:0;top:calc(var(--cut)*1%);background:var(--black);
+  clip-path:polygon(0 0,100% calc(var(--tilt)*1vw),100% 100%,0 100%);display:grid;place-items:center}
+.band h1{font:900 10vw/.78 var(--display);letter-spacing:.005em;color:var(--white);text-transform:uppercase;white-space:nowrap;
+  transform:translateY(-.02em);user-select:none}
+@media (prefers-reduced-motion:no-preference){
+  .band h1{animation:up 1.2s cubic-bezier(.16,.84,.24,1) both .15s}
+  @keyframes up{from{transform:translateY(40%);opacity:0}}
 }
-@media (prefers-reduced-motion:reduce){
-  .ln>span,.st .fade{transition:none}
-}
+
+/* A SOTA: de moment buit */
+.next{min-height:60vh;background:var(--black)}
 </style>
 </head>
 <body>
-<nav class="nav" aria-label="Principal">
-  <span class="lang"><b>Ca</b> / Es</span>
-  <a href="#final">Memòria</a>
-  <a href="../diadema3d/">Veure en 3D</a>
-  <a href="../web/ull.html?img=img/mostra.jpg&n=03">Veure un informe</a>
-</nav>
+<header class="hero">
+  <!-- Posa el vídeo a memoria/video/entrada.mp4 (es veurà en blanc i negre encara que sigui en color) -->
+  <video autoplay muted loop playsinline preload="auto" aria-hidden="true">
+    <source src="video/entrada.mp4" type="video/mp4">
+  </video>
+  <div class="band"><h1 id="t">IRIDA</h1></div>
+</header>
 
-<main>
-<div class="scrolly" id="top">
-  <div class="stage" id="stage">
-    <div class="light" aria-hidden="true"><i class="sun"></i><i class="sun2"></i><i class="bar a"></i><i class="bar b"></i><i class="floor"></i></div>
-    <div class="titles" id="titles" aria-hidden="true"></div>
-    <div class="rule"></div>
-    <div class="prod" id="prod"><canvas id="m3d" aria-label="Model 3D de la diadema"></canvas><div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><b>IRIDA · Cam 01</b><em id="tc">00:00:00</em></div></div>
-    <div class="copy" id="copy"></div>
-    <div class="pill" id="pill">
-      <button type="button" id="pillB" aria-expanded="false" aria-controls="pillL"><span class="th"><img id="pillI" alt=""></span><span id="pillT"></span><span class="ch" aria-hidden="true"><svg width="11" height="7" viewBox="0 0 11 7"><path d="M1 1l4.5 4.5L10 1" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span></button>
-      <ul id="pillL"></ul>
-    </div>
-  </div>
-  <div class="steps" id="steps"></div>
-</div>
-
-<section class="end" id="final">
-  <div class="big">
-    <div><div class="rule2"></div></div>
-    <h2>Res d'això<br>és <em>real</em>.</h2>
-    <div class="row">
-      <p>La diadema existeix, però l'estat, el risc i la conclusió són inventats: cap sistema pot llegir això d'un ull. La pregunta és qui ho intentarà igualment.</p>
-      <a class="btn" href="../web/ull.html?img=img/mostra.jpg&n=03">Veure un informe <svg width="14" height="10" viewBox="0 0 14 10"><path d="M1 5h11M8 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
-      <a class="btn" href="../diadema3d/">Veure en 3D <svg width="14" height="10" viewBox="0 0 14 10"><path d="M1 5h11M8 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
-    </div>
-  </div>
-  <footer><span>IRIDA · Xavi Baró · Nil Solà</span><span>Elisava · DATA 2026</span></footer>
-</section>
-</main>
+<main class="next" id="memoria"></main>
 
 <script>
-/* Cada estat: títol, imatge, colors i textos. Els colors segueixen el verd d'IRIDA. */
-const S=[
- {t:'Tercer ull',n:'',img:'img/tres.jpg',v:[-.62,.3,.73],bg:'#0A0B0A',l:'IRIDA · Model 01',r:'Diadema de lectura',
-  tag:'Una diadema que llegeix l\'estat d\'una persona a través dels seus ulls.',
-  h:'Tercer ull',p:'Una càmera al front, un botó i el mòbil. Mira una persona, prem, i en menys de deu segons tens un informe sobre com està.',
-  links:[['Veure en 3D','../diadema3d/'],['Com funciona','#s1'],['Veure un informe','../web/ull.html?img=img/mostra.jpg&n=03']]},
- {t:'Visió',n:'01',img:'img/front.jpg',v:[0,.1,1],bg:'#0B0D0C',l:'Càmera frontal',r:'OV3660 · 3 MP',
-  tag:'Veu el que tu veus. Però ho llegeix.',
-  h:'Un ull al centre del front',p:'La càmera queda a l\'alçada exacta de la mirada. Captura la cara sencera, localitza l\'ull i el fa gran.',
-  dl:[['Sensor','OV3660 · 3 MP'],['Captura','1600 × 1200 px'],['Lectura','menys de 10 s']]},
- {t:'Perfil',n:'02',img:'img/lateral.jpg',v:[-1,.08,.02],bg:'#0A0E0C',l:'Arc continu',r:'175 mm',
-  tag:'Un arc que desapareix al cap.',
-  h:'Perfil de 175 mm',p:'Segueix el crani sense pressionar-lo. El cable viatja per un rail intern dels braços: des de fora no es veu res.',
-  dl:[['Llargada','175 mm'],['Alçada frontal','90 mm'],['Cablejat','rail intern']]},
- {t:'Ajust',n:'03',img:'img/top.jpg',v:[.02,1,-.12],bg:'#0C0E0D',l:'Banda oberta',r:'65 mm',
-  tag:'Per a qualsevol cap, amb una sola mà.',
-  h:'Obertura de 65 mm',p:'La banda oberta per darrere s\'adapta sola a cada cap. Es posa en un segon i, al cap de poc, ja no la notes.',
-  dl:[['Amplada','180 mm'],['Obertura','65 mm'],['Compartiment','75 × 45 × 30 mm']]},
- {t:'Lectura',n:'04',img:'img/posada.jpg',v:[.5,.2,.85],photo:1,bg:'#090B0A',l:'Mira · prem · conclou',r:'< 10 s',
-  tag:'Prems el botó. El mòbil vibra. Ja està.',
-  h:'De l\'ull a l\'informe',p:'Arriba una notificació al mòbil i s\'obre l\'informe: l\'ull ampliat, l\'estat de la persona i el risc atribuït. Les fotos no surten mai de la diadema.',
-  links:[['Veure un informe','../web/ull.html?img=img/mostra.jpg&n=03'],['Res d\'això és real','#final']],cap:'Render del prototip'},
-];
-const N=S.length,$=id=>document.getElementById(id);
-const RM=matchMedia('(prefers-reduced-motion: reduce)');
-const titles=$('titles'),prod=$('prod'),copy=$('copy'),steps=$('steps');
-const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-
-/* construir el DOM */
-S.forEach((s,i)=>{
-  const h=document.createElement('h2');h.innerHTML=(s.n?`<sup>${s.n}</sup>`:'')+esc(s.t);titles.append(h);s.hEl=h;
-  const f=document.createElement('figure');if(s.photo)f.className='photo';
-  f.innerHTML=`<img src="${s.img}" alt="Diadema Tercer ull, vista ${esc(s.t.toLowerCase())}" ${i?'loading="lazy"':''} decoding="async">`+(s.cap?`<figcaption>${esc(s.cap)}</figcaption>`:'');prod.append(f);s.fEl=f;
-  const d=document.createElement('div');d.className='st';d.id='s'+i;
-  const links=s.links?`<ul class="fade">${s.links.map(([t,u])=>`<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul>`:'';
-  const dl=s.dl?`<dl class="fade">${s.dl.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`:'';
-  d.innerHTML=`<span class="lbl l"><span class="ln"><span>${esc(s.l)}</span></span></span><span class="lbl r"><span class="ln"><span>${esc(s.r)}</span></span></span>
-    <p class="tag" data-split>${esc(s.tag)}</p>
-    <div class="side"><h3 data-split>${esc(s.h)}</h3><p data-split>${esc(s.p)}</p>${dl}${links}</div>`;
-  copy.append(d);s.cEl=d;
-  const st=document.createElement('div');steps.append(st);
-});
-/* l'últim tram només ha de fer d'espera */
-steps.lastElementChild.style.height='100vh';
-
-/* partir textos en línies reals perquè cada línia pugi sola */
-function split(){
-  document.querySelectorAll('[data-split]').forEach(el=>{
-    const txt=el.dataset.txt||(el.dataset.txt=el.textContent.trim());
-    el.innerHTML=txt.split(' ').map(w=>`<span class="w">${esc(w)}</span>`).join(' ');
-    const ws=[...el.querySelectorAll('.w')],lines=[];let top=null;
-    ws.forEach(w=>{const t=w.offsetTop;if(t!==top){lines.push([]);top=t}lines[lines.length-1].push(w.textContent)});
-    el.innerHTML=lines.map((l,k)=>`<span class="ln"><span style="transition-delay:${(el.tagName==='P'&&el.closest('.side')?.18:el.classList.contains('tag')?.06:0)+k*.07}s">${esc(l.join(' '))}</span></span>`).join('');
-  })}
-/* la mesura necessita els estats visibles un moment */
-copy.querySelectorAll('.st').forEach(e=>e.style.visibility='visible');split();copy.querySelectorAll('.st').forEach(e=>e.style.visibility='');
-let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth===rw)return;rw=innerWidth;copy.querySelectorAll('.st').forEach(e=>e.style.visibility='visible');split();copy.querySelectorAll('.st').forEach(e=>e.style.visibility='');last=-1});
-
-/* píndola */
-const pill=$('pill'),pillB=$('pillB'),pillL=$('pillL'),pillT=$('pillT'),pillI=$('pillI');
-const yOf=i=>{let y=steps.getBoundingClientRect().top+scrollY;for(let k=0;k<i;k++)y+=steps.children[k].offsetHeight;return y};
-S.forEach((s,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';
-  b.innerHTML=`<span class="th"><img src="${s.img}" alt=""></span><span>${esc(s.t)}</span><small>${s.n||'—'}</small>`;
-  b.onclick=()=>{close();scrollTo({top:yOf(i)+2,behavior:RM.matches?'auto':'smooth'})};s.pEl=b;li.append(b);pillL.append(li)});
-const close=()=>{pill.classList.remove('open');pillB.setAttribute('aria-expanded','false')};
-pillB.onclick=e=>{e.stopPropagation();const o=pill.classList.toggle('open');pillB.setAttribute('aria-expanded',o)};
-addEventListener('click',e=>{if(!pill.contains(e.target))close()});
-addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-document.querySelectorAll('a[href^="#s"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();scrollTo({top:yOf(+a.getAttribute('href').slice(2))+2,behavior:RM.matches?'auto':'smooth'})}));
-
-/* scroll → estat continu f (0..N-1) */
-const hex=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));
-const mix=(a,b,t)=>{const A=hex(a),B=hex(b);return`rgb(${A.map((v,k)=>Math.round(v+(B[k]-v)*t)).join(',')})`};
-let target=0,cur=0,last=-1,lt=0;
-function measure(){const r=steps.getBoundingClientRect();let acc=-r.top,f=0;
-  for(let k=0;k<N-1;k++){const h=steps.children[k].offsetHeight;if(acc>=h){acc-=h;f=k+1}else{f=k+Math.max(0,acc)/h;break}}
-  target=Math.min(N-1,Math.max(0,f))}
-addEventListener('scroll',measure,{passive:true});measure();cur=target;
-const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
-function frame(t){
-  const dt=Math.min(64,t-(lt||t));lt=t;
-  cur+=(target-cur)*(RM.matches?1:1-Math.exp(-dt/90));if(Math.abs(target-cur)<1e-4)cur=target;
-  const i=Math.floor(cur),fr=cur-i,e=ease(Math.min(1,Math.max(0,(fr-.2)/.6)));const g=i+e;   // es queda quiet a cada estat
-  const bg=mix(S[i].bg,S[Math.min(N-1,i+1)].bg,e);document.documentElement.style.setProperty('--bg',bg);
-  S.forEach((s,k)=>{const d=k-g,ad=Math.abs(d);
-    s.hEl.style.transform=`translate3d(0,calc(${(RM.matches?0:d*1.3).toFixed(4)} * var(--tH)),0)`;s.hEl.style.opacity=ad>1?0:1;
-    const o=Math.max(0,1-ad*1.6);s.fEl.style.opacity=o;s.fEl.style.visibility=o?'visible':'hidden';
-    s.fEl.style.transform=`translate(-50%,calc(-50% + ${(RM.matches?0:d*14).toFixed(2)}vh)) scale(${(1-Math.min(ad,1)*.05).toFixed(3)})`});
-  document.getElementById('prod').style.setProperty('--o3',Math.max(0,Math.min(1,1-(g-(N-2))*1.6)).toFixed(3));
-  window.M3D&&window.M3D(g,cur);
-  const near=Math.round(g);
-  if(near!==last){last=near;S.forEach((s,k)=>{s.cEl.classList.toggle('on',k===near);s.pEl.setAttribute('aria-current',k===near)});
-    pillT.textContent=S[near].t;pillI.src=S[near].img;document.querySelector('meta[name=theme-color]').content=S[near].bg}
-  requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
-window.S3D=S.map(s=>s.v);
-</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module">
-/* La diadema real (STL del frontal i les patilles) en 3D: gira segons l'estat del scroll */
-import * as THREE from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-const MODEL=document.documentElement.dataset.model||'../diadema3d/diadema.glb';
-const cv=document.getElementById('m3d'),prod=document.getElementById('prod'),tc=document.getElementById('tc');
-const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
-R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
-R.shadowMap.enabled=true;R.shadowMap.type=THREE.VSMShadowMap;
-const sc=new THREE.Scene();sc.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
-const sun=new THREE.DirectionalLight(0xfff4e6,1.5);sun.position.set(-160,320,200);sun.castShadow=true;
-Object.assign(sun.shadow.camera,{left:-170,right:170,top:170,bottom:-170,near:10,far:900});
-sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=16;sun.shadow.blurSamples=20;sun.shadow.bias=-.0005;sc.add(sun);
-const rim=new THREE.DirectionalLight(0x3FBF85,1.4);rim.position.set(220,120,-260);sc.add(rim);
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(1400,1400),new THREE.ShadowMaterial({opacity:.55}));
-floor.rotation.x=-Math.PI/2;floor.position.y=-45.5;floor.receiveShadow=true;sc.add(floor);
-const cam=new THREE.PerspectiveCamera(22,1,1,4000);
-const views=window.S3D;           // vectors de càmera per estat
-function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
-addEventListener('resize',size);size();
-// distància perquè la diadema (≈190 mm de diàmetre) hi càpiga
-const dist=()=>{const t=Math.tan(THREE.MathUtils.degToRad(cam.fov/2));return Math.max(105/t,105/(t*cam.aspect))*1.12};
-const a=new THREE.Vector3(),b=new THREE.Vector3(),q=new THREE.Quaternion(),qi=new THREE.Quaternion();
-let G=0,ok=false;const RM=matchMedia('(prefers-reduced-motion: reduce)');
-let C=0,mx=0,my=0,tx=0,ty=0;
-window.M3D=(g,c)=>{G=g;C=c};
-addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
-const Y=new THREE.Vector3(0,1,0),X=new THREE.Vector3();
-const onModel=m=>{
-  m.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.material.side=THREE.DoubleSide}});
-  sc.add(m.scene);ok=true;prod.classList.add('has3d');
-};
-if(window.DIADEMA_B64){const u=Uint8Array.from(atob(window.DIADEMA_B64),c=>c.charCodeAt(0));new GLTFLoader().parse(u.buffer,'',onModel,e=>{console.error(e);prod.classList.add('no3d')})}
-else new GLTFLoader().load(MODEL,onModel,undefined,e=>{console.error(e);prod.classList.add('no3d')});
-R.setAnimationLoop(t=>{
-  if(!ok)return;
-  // el moviment segueix el scroll directament (C), sense esperar: cada píxel de scroll fa girar la diadema
-  const n=views.length-1,c=Math.min(n,Math.max(0,C)),i=Math.min(n-1,Math.floor(c)),f=c-i;
-  const sm=f*f*(3-2*f);
-  a.set(...views[i]).normalize();b.set(...views[i+1]).normalize();
-  q.setFromUnitVectors(a,b);qi.identity().slerp(q,sm);a.applyQuaternion(qi);
-  const still=RM.matches;
-  // gir extra durant la transició (com l'ampolla que dona la volta) + gir lent continu lligat al scroll
-  const turn=still?0:Math.sin(Math.PI*f)*1.1+c*.18-Math.round(c)*.18;
-  a.applyAxisAngle(Y,turn);
-  // segueix el ratolí i respira
-  mx+=(tx-mx)*.06;my+=(ty-my)*.06;
-  if(!still){a.applyAxisAngle(Y,mx*.5+Math.sin(t/2600)*.05);X.crossVectors(Y,a).normalize();a.applyAxisAngle(X,my*.25)}
-  // s'allunya i puja una mica entre estats
-  const k=still?0:Math.sin(Math.PI*f);
-  cam.position.copy(a.normalize().multiplyScalar(dist()*(1+k*.22)));cam.lookAt(0,-4+k*14,0);
-  R.render(sc,cam);
-  if(tc){const z=Math.floor(t/1000),f2=Math.floor(t/40)%25;tc.textContent=[Math.floor(z/60)%60,z%60,f2].map(v=>String(v).padStart(2,'0')).join(':')}
-});
+/* «IRIDA» ocupa el 60 % de l'amplada, sense passar-se de l'alçada de la franja negra */
+const t=document.getElementById('t'),band=t.parentElement;
+function fit(){
+  t.style.fontSize='100px';
+  const w=t.getBoundingClientRect().width,h=t.getBoundingClientRect().height;
+  const byW=100*(innerWidth*(innerWidth<700?.84:.6))/w, byH=100*(band.clientHeight*.72)/h;
+  t.style.fontSize=Math.min(byW,byH).toFixed(1)+'px';
+}
+fit();addEventListener('resize',fit);
+document.fonts&&document.fonts.ready.then(fit);
 </script>
 </body>
 </html>
