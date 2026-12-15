@@ -3,64 +3,314 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
-<title>IRIDA</title>
+<meta name="theme-color" content="#0e0e0d">
+<meta name="description" content="IRIDA · Tercer ull. Memòria del projecte de Xavi Baró i Nil Solà per a l'assignatura DATA d'ELISAVA.">
+<title>IRIDA · Memòria</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&display=swap">
 <style>
+@font-face{font-family:"Elisava Sans";src:url(fonts/ElisavaSans-Regular.ttf) format("truetype");font-weight:100 500;font-display:swap}
+@font-face{font-family:"Elisava Sans";src:url(fonts/ElisavaSans-Bold.ttf) format("truetype");font-weight:600 900;font-display:swap}
+/* Presentació com les pàgines de projecte del portfoli: os + negre, Elisava Sans,
+   títols Big Shoulders, i un sol color de senyal (el verd d'IRIDA). */
 :root{
-  --white:#ffffff;--black:#000000;
-  --cut:64;            /* % d'alçada de la part blanca (vídeo) */
-  --tilt:.7;           /* quants punts baixa el tall a la dreta */
-  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --bone:#e8e3da;--ink:#101010;--black:#0e0e0d;--acc:#3FBF85;--white:#fff;
+  --sans:"Elisava Sans","Helvetica Neue",Arial,sans-serif;
+  --title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --gut:max(28px,env(safe-area-inset-left,0px));
+  --gutR:max(28px,env(safe-area-inset-right,0px));
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --cut:64;--tilt:.7;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--black);color:var(--white)}
-body{-webkit-font-smoothing:antialiased}
+html{background:var(--black)}
+body{background:var(--black);color:var(--bone);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{padding-left:var(--gut);padding-right:var(--gutR)}
+.cap{font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;line-height:1.35}
+.disp{font-weight:700;letter-spacing:-.045em;line-height:.84}
+.tt{font-family:var(--title);font-weight:900;text-transform:uppercase;letter-spacing:-.005em;line-height:.8}
 
-/* ENTRADA */
+/* pestanyes fixes (apareixen quan deixes l'entrada) */
+.tab{position:fixed;z-index:40;top:calc(env(safe-area-inset-top,0px) + 22px);background:var(--acc);color:var(--black);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:10px 12px 10px 14px;transition:transform .45s var(--ease)}
+.tab.l{left:0;transform:translateX(-110%)}
+.tab.r{right:0;transform:translateX(110%)}
+body.away .tab{transform:none}
+.tab:hover{background:var(--bone)}
+
+/* ---------- 0 · ENTRADA ---------- */
 .hero{position:relative;height:100vh;height:100svh;min-height:480px;overflow:hidden;background:var(--white)}
-/* vídeo en blanc i negre: omple tota l'entrada (es veu a dalt i a través de les lletres) */
-.hero video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);background:var(--white)}
-/* franja negra amb el tall lleugerament inclinat; les lletres blanques fan de finestra (multiply: blanc = transparent) */
-.band{position:absolute;left:0;right:0;bottom:0;top:calc(var(--cut)*1%);background:var(--black);mix-blend-mode:multiply;
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);background:var(--white)}
+.band{position:absolute;left:0;right:0;bottom:0;top:calc(var(--cut)*1%);background:#000;mix-blend-mode:multiply;
   clip-path:polygon(0 0,100% calc(var(--tilt)*1vw),100% 100%,0 100%);display:grid;place-items:center}
-.band h1{font:900 10vw/.78 var(--display);letter-spacing:.005em;color:var(--white);text-transform:uppercase;white-space:nowrap;
-  transform:translateY(-.02em);user-select:none}
-@media (prefers-reduced-motion:no-preference){
-  .band h1{animation:up 1.2s cubic-bezier(.16,.84,.24,1) both .15s}
-  @keyframes up{from{transform:translateY(40%);opacity:0}}
-}
-
+.band h1{font:900 10vw/.78 var(--title);letter-spacing:.005em;color:var(--white);text-transform:uppercase;white-space:nowrap;user-select:none}
 @media (max-aspect-ratio:3/4){:root{--cut:72}}
+@media (prefers-reduced-motion:no-preference){.band h1{animation:up 1.2s var(--ease) both .15s}@keyframes up{from{transform:translateY(40%);opacity:0}}}
 
-/* A SOTA: de moment buit */
-.next{min-height:60vh;background:var(--black)}
+/* ---------- 1 · FITXA (full os) ---------- */
+.sheet{background:var(--bone);color:var(--ink)}
+.intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,3vw,48px);padding-top:clamp(70px,9vw,130px);padding-bottom:clamp(60px,7vw,100px);align-items:start}
+.intro .ph{aspect-ratio:3/4;background:#111 url(img/posada.jpg) center 30%/cover no-repeat;filter:grayscale(1) contrast(1.05)}
+.intro h2{font-size:clamp(90px,14vw,250px);margin-left:-.04em}
+.intro .lead{margin-top:clamp(24px,3vw,40px);max-width:44ch;font-size:15px;line-height:1.5;opacity:.6}
+.spec{margin-top:18px;display:grid;gap:2px;font-size:clamp(15px,1.25vw,19px);line-height:1.3}
+.spec div{display:flex;gap:.4em;flex-wrap:wrap}
+.spec dt{opacity:.45;text-transform:uppercase;letter-spacing:.01em}
+.spec dt::after{content:" :"}
+.spec dd{font-weight:700}
+
+.wide{padding-bottom:clamp(70px,8vw,120px)}
+.wide figure{background:var(--white)}
+.wide img{width:100%;mix-blend-mode:multiply}
+.wide figcaption,.fig figcaption{margin-top:10px}
+
+.team{border-top:1.5px solid var(--ink);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px;padding-top:14px;padding-bottom:clamp(80px,9vw,140px)}
+.team h3{font-size:clamp(48px,7vw,120px);text-transform:uppercase}
+.team h3 b{color:var(--acc);font-weight:700;font-size:.55em;vertical-align:.35em;margin:0 .08em}
+.team p{margin-top:24px;max-width:56ch;font-size:15px;line-height:1.5}
+
+/* ---------- capítol ---------- */
+.ch{position:relative;height:clamp(300px,52vh,520px);overflow:hidden;display:flex;align-items:flex-end;background:var(--black)}
+.ch .bg{position:absolute;inset:-30px;background:center/cover no-repeat;filter:blur(14px) grayscale(.5) brightness(.42);transform:scale(1.05)}
+.ch h2{position:relative;font-size:clamp(80px,13vw,230px);padding-bottom:clamp(20px,3vw,40px);color:var(--bone);opacity:.92}
+.ch h2 sup{font-family:var(--sans);font-size:clamp(18px,1.8vw,28px);font-weight:700;color:var(--acc);vertical-align:top;margin-right:.3em;letter-spacing:0;position:relative;top:.3em}
+
+.dark{background:var(--black);color:var(--bone);padding-top:clamp(70px,8vw,120px);padding-bottom:clamp(80px,9vw,140px)}
+.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr);gap:clamp(20px,3vw,48px)}
+.txt p{font-size:clamp(17px,1.45vw,21px);line-height:1.5;margin-bottom:1em;max-width:50ch}
+.txt p.dim{opacity:.6;font-size:15px}
+.quote{font-size:clamp(34px,4.2vw,72px);margin:clamp(60px,7vw,110px) 0 0;max-width:17ch}
+.quote em{font-style:normal;color:var(--acc)}
+.qs{list-style:none;border-top:1.5px solid currentColor;margin-top:28px}
+.qs li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:12px 0;border-bottom:1.5px solid currentColor;font-size:15px;line-height:1.4}
+.qs li b{color:var(--acc)}
+
+/* graella de fotos */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:clamp(60px,7vw,110px)}
+.fig .ph{background:#111 center/cover no-repeat;filter:grayscale(.3)}
+.fig figcaption{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+.fig figcaption span{opacity:.55}
+.g7{grid-column:span 7}.g5{grid-column:span 5}.g4{grid-column:span 4}.g8{grid-column:span 8}
+
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(60px,7vw,100px);border-top:1.5px solid currentColor;padding-top:14px}
+.steps .n{font-family:var(--title);font-weight:900;font-size:clamp(56px,6vw,96px);line-height:.8;color:var(--acc)}
+.steps h4{margin-top:18px;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.steps p{margin-top:8px;font-size:14px;line-height:1.45;opacity:.7;max-width:30ch}
+
+/* el wearable */
+.views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(50px,6vw,90px)}
+.views figure{background:var(--white);aspect-ratio:4/3;display:grid;place-items:center;padding:8%}
+.views img{width:100%;mix-blend-mode:multiply}
+.data{margin-top:30px;border-top:1.5px solid var(--ink)}
+.data div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:11px 0;border-bottom:1.5px solid var(--ink);font-size:14px}
+.data dt{font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:14px;background:var(--ink);color:var(--bone);font-family:var(--title);font-weight:900;text-transform:uppercase;font-size:clamp(20px,1.9vw,28px);line-height:1;padding:16px 20px 14px;transition:background .3s,color .3s}
+.btn i{font-style:normal;transition:transform .35s var(--ease)}
+.btn:hover{background:var(--acc);color:var(--ink)}
+.btn:hover i{transform:translateX(6px)}
+.btn.acc{background:var(--acc);color:var(--ink)}
+.btn.acc:hover{background:var(--bone);color:var(--ink)}
+.sheet .btn.acc:hover{background:var(--ink);color:var(--bone)}
+
+/* tancament */
+.end{background:var(--black);color:var(--bone);padding-top:clamp(90px,10vw,160px)}
+.end h2{font-size:clamp(70px,13.5vw,240px)}
+.end h2 em{font-style:normal;color:var(--acc)}
+.end .cols{margin-top:clamp(40px,5vw,70px)}
+.foot{margin-top:clamp(90px,10vw,150px);border-top:1.5px solid var(--bone);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-top:16px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 30px)}
+.foot a:hover{color:var(--acc)}
+
+/* aparicions línia a línia */
+.rv{display:block;overflow:hidden;padding-bottom:.04em}
+.rv>span{display:block;transform:translateY(105%);transition:transform .9s var(--ease)}
+.in .rv>span{transform:none}
+.in .rv:nth-child(2)>span{transition-delay:.08s}.in .rv:nth-child(3)>span{transition-delay:.16s}
+.fade{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.fade.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv>span,.fade{transform:none;opacity:1;transition:none}}
+
+@media (max-width:860px){
+  .intro,.team,.cols{grid-template-columns:1fr}
+  .cols>.sp{display:none}
+  .grid>*{grid-column:span 12}
+  .steps{grid-template-columns:1fr 1fr;row-gap:34px}
+  .views{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr 1fr}
+  .data div{grid-template-columns:110px minmax(0,1fr)}
+  .ch h2{font-size:13.5vw}
+}
 </style>
 </head>
 <body>
-<header class="hero">
-  <!-- Posa el vídeo a memoria/video/entrada.mp4 (es veurà en blanc i negre encara que sigui en color) -->
+<a class="tab l" href="#top">IRIDA</a>
+<a class="tab r" href="../diadema3d/">Veure en 3D</a>
+
+<!-- 0 · ENTRADA -->
+<header class="hero" id="top">
+  <!-- Posa el vídeo a memoria/video/entrada.mp4 (es veurà en blanc i negre) -->
   <video autoplay muted loop playsinline preload="auto" aria-hidden="true">
     <source src="video/entrada.mp4" type="video/mp4">
   </video>
   <div class="band"><h1 id="t">IRIDA</h1></div>
 </header>
 
-<main class="next" id="memoria"></main>
+<main>
+<!-- 1 · FITXA -->
+<section class="sheet">
+  <div class="wrap intro">
+    <div class="ph fade" role="img" aria-label="Persona amb la diadema Tercer ull posada"></div>
+    <div>
+      <h2 class="disp" data-rv><span class="rv"><span>Tercer</span></span><span class="rv"><span>ull</span></span></h2>
+      <p class="lead fade">Una diadema amb una càmera al front que llegeix l'estat d'una persona a través dels seus ulls. Un objecte fet per incomodar: el que llegeix és inventat, però la pregunta no.</p>
+      <dl class="spec fade">
+        <div><dt>Any</dt><dd>2026</dd></div>
+        <div><dt>Tipologia</dt><dd>Wearable crític</dd></div>
+        <div><dt>Material</dt><dd>PLA imprès en 3D · ESP32-CAM</dd></div>
+        <div><dt>Programa</dt><dd>Càmera, botó i informe al mòbil</dd></div>
+        <div><dt>Assignatura</dt><dd>DATA</dd></div>
+        <div><dt>Context</dt><dd>ELISAVA</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="wrap wide">
+    <figure class="fade"><img src="img/tres.jpg" alt="Render de la diadema Tercer ull en vista de tres quarts" loading="lazy"></figure>
+    <p class="cap" style="margin-top:10px">La càmera queda a l'alçada exacta de la mirada.</p>
+  </div>
+  <div class="wrap team">
+    <p class="cap">Equip</p>
+    <div>
+      <h3 class="disp" data-rv><span class="rv"><span>Xavi Baró <b>×</b></span></span><span class="rv"><span>Nil Solà</span></span></h3>
+      <p class="fade">Projecte de l'assignatura DATA del Grau en Disseny a ELISAVA. L'encàrrec era dissenyar un wearable a partir de dades. En lloc de partir d'una dada que l'objecte reculli, vam partir d'una que ja ens estan recollint: el nostre ull.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 01 · INVESTIGACIÓ -->
+<section>
+  <div class="ch"><div class="bg" style="background-image:url(../web/img/worldcoin-orbs.jpg)"></div>
+    <h2 class="tt wrap" data-rv><span class="rv"><span><sup>01</sup>Investigació</span></span></h2></div>
+  <div class="dark">
+    <div class="wrap cols">
+      <p class="cap">L'ull com a dada</p>
+      <div class="txt fade">
+        <p>Desbloquegem el mòbil amb la cara, passem controls d'aeroport amb escàners i provem ulleres de realitat virtual que segueixen cada moviment de la mirada. Ho fem gairebé sense pensar-hi.</p>
+        <p>L'iris és irrepetible i no canvia en tota la vida. La pupil·la es dilata amb l'esforç i l'emoció sense que la puguem controlar. I la retina, fotografiada, permet estimar l'edat o el risc cardiovascular.</p>
+        <p class="dim">A Europa, el RGPD protegeix les dades biomètriques com a categoria especial. Però el 91 % de la gent accepta les condicions sense llegir-les.</p>
+        <ol class="qs">
+          <li><b>01</b>Quina informació personal es pot extreure d'una imatge de l'ull?</li>
+          <li><b>02</b>Quines tecnologies la capturen avui, i on ens les trobem?</li>
+          <li><b>03</b>Sap la gent què entrega quan comparteix el seu ull?</li>
+          <li><b>04</b>Com pot intervenir-hi un objecte que es porta posat?</li>
+        </ol>
+      </div>
+      <span class="sp"></span>
+    </div>
+    <div class="wrap">
+      <p class="quote disp" data-rv><span class="rv"><span>Una contrasenya</span></span><span class="rv"><span>es canvia.</span></span><span class="rv"><span><em>Un iris, no.</em></span></span></p>
+      <div class="grid">
+        <figure class="fig g7 fade"><div class="ph" style="aspect-ratio:16/10;background-image:url(../web/img/ref-reflectacles.jpg)"></div><figcaption class="cap">Reflectacles <span>Scott Urban · 2019</span></figcaption></figure>
+        <figure class="fig g5 fade"><div class="ph" style="aspect-ratio:4/3;background-image:url(../web/img/ref-privacy-visor.jpg)"></div><figcaption class="cap">Privacy Visor <span>Echizen i Gohshi · 2012</span></figcaption></figure>
+        <figure class="fig g4 fade"><div class="ph" style="aspect-ratio:4/5;background-image:url(../web/img/ref-fws.jpg)"></div><figcaption class="cap">Facial Weaponization Suite <span>Zach Blas</span></figcaption></figure>
+        <figure class="fig g8 fade"><div class="ph" style="aspect-ratio:16/10;background-image:url(../web/img/ref-caress.jpg)"></div><figcaption class="cap">Caress of the Gaze <span>Behnaz Farahi · 2015</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · EXPERIMENT -->
+<section>
+  <div class="ch"><div class="bg" style="background-image:url(../web/img/mostra.jpg)"></div>
+    <h2 class="tt wrap" data-rv><span class="rv"><span><sup>02</sup>Experiment</span></span></h2></div>
+  <div class="dark">
+    <div class="wrap cols">
+      <p class="cap">Gràcies per regalar-nos el teu ull</p>
+      <div class="txt fade">
+        <p>Vam fer una web amb aspecte de servei real que prometia un informe gratuït del teu iris. Només calia pujar una foto de l'ull i acceptar unes condicions que ningú llegeix.</p>
+        <p>En gris i a 10 píxels, les condicions deien que cedies la teva imatge per sempre, a tercers i per entrenar intel·ligència artificial. Després venia l'«UPSSS» i l'explicació: no hi havia cap informe i la foto no havia sortit mai del mòbil.</p>
+        <div class="btns"><a class="btn acc" href="../web/">Provar l'experiment <i>→</i></a></div>
+      </div>
+      <span class="sp"></span>
+    </div>
+    <div class="wrap steps">
+      <div class="fade"><div class="n">01</div><h4>Difusió</h4><p>Cartells amb un codi QR penjats a la universitat.</p></div>
+      <div class="fade"><div class="n">02</div><h4>Petició</h4><p>Una pàgina ofereix un informe gratuït de l'iris.</p></div>
+      <div class="fade"><div class="n">03</div><h4>Entrega</h4><p>La persona puja la foto i accepta uns termes abusius.</p></div>
+      <div class="fade"><div class="n">04</div><h4>Revelació</h4><p>Simulació de robatori, «UPSSS» i explicació de l'experiment.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · TERCER ULL -->
+<section>
+  <div class="ch"><div class="bg" style="background-image:url(img/posada.jpg)"></div>
+    <h2 class="tt wrap" data-rv><span class="rv"><span><sup>03</sup>Tercer ull</span></span></h2></div>
+  <div class="sheet" style="padding-top:clamp(70px,8vw,120px);padding-bottom:clamp(80px,9vw,140px)">
+    <div class="wrap cols">
+      <p class="cap">El wearable</p>
+      <div class="txt fade">
+        <p>Una càmera al front, un botó i el mòbil. Mires una persona, prems, i en menys de deu segons arriba una notificació amb un informe: l'ull ampliat, el seu estat i el risc que se li atribueix.</p>
+        <p class="dim">L'estat, el risc i la conclusió són inventats: cap sistema pot llegir això d'un ull. Les fotos no surten mai de la diadema.</p>
+        <dl class="data">
+          <div><dt>Mides</dt><dd>180 × 90 × 176 mm</dd></div>
+          <div><dt>Compartiment</dt><dd>75 × 45 × 30 mm</dd></div>
+          <div><dt>Càmera</dt><dd>ESP32-CAM · OV3660 · 3 MP</dd></div>
+          <div><dt>Peces</dt><dd>Frontal i dues patilles, una amb canal per al cable</dd></div>
+        </dl>
+        <div class="btns"><a class="btn" href="../diadema3d/">Veure en 3D <i>→</i></a><a class="btn acc" href="../web/ull.html?img=img/mostra.jpg&amp;n=03">Veure un informe <i>→</i></a></div>
+      </div>
+      <span class="sp"></span>
+    </div>
+    <div class="wrap views">
+      <figure class="fade"><img src="img/front.jpg" alt="Vista frontal" loading="lazy"></figure>
+      <figure class="fade"><img src="img/lateral.jpg" alt="Vista lateral" loading="lazy"></figure>
+      <figure class="fade"><img src="img/top.jpg" alt="Vista superior" loading="lazy"></figure>
+    </div>
+    <div class="wrap steps">
+      <div class="fade"><div class="n">01</div><h4>Mira</h4><p>La càmera queda a l'alçada de la mirada de qui la porta.</p></div>
+      <div class="fade"><div class="n">02</div><h4>Prem</h4><p>Un botó al costat fa la foto de la cara.</p></div>
+      <div class="fade"><div class="n">03</div><h4>Llegeix</h4><p>La diadema localitza l'ull i el fa gran.</p></div>
+      <div class="fade"><div class="n">04</div><h4>Conclou</h4><p>El mòbil vibra i s'obre l'informe.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · TANCAMENT -->
+<section class="end">
+  <div class="wrap">
+    <h2 class="tt" data-rv><span class="rv"><span>Res d'això</span></span><span class="rv"><span>és <em>real.</em></span></span></h2>
+    <div class="cols">
+      <p class="cap">Conclusió</p>
+      <div class="txt fade"><p>La diadema existeix, però el que diu no. Cap sistema pot llegir l'estat d'una persona en un ull. La pregunta és qui ho intentarà igualment, i quantes persones li regalaran l'ull sense llegir la lletra petita.</p></div>
+      <span class="sp"></span>
+    </div>
+    <footer class="foot cap">
+      <span>IRIDA<br>Tercer ull</span>
+      <span>Xavi Baró<br>Nil Solà</span>
+      <span><a href="../web/">Web d'IRIDA</a><br><a href="../diadema3d/">Model 3D</a></span>
+      <span><a href="#top">Tornar a dalt ↑</a><br>ELISAVA · DATA 2026</span>
+    </footer>
+  </div>
+</section>
+</main>
 
 <script>
 /* «IRIDA» omple l'alçada de la franja negra (sense passar-se de l'amplada) */
 const t=document.getElementById('t'),band=t.parentElement;
-function fit(){
-  t.style.fontSize='100px';
-  const w=t.getBoundingClientRect().width,h=t.getBoundingClientRect().height;
-  const byW=100*(innerWidth*.94)/w, byH=100*(band.clientHeight*.9)/h;
-  t.style.fontSize=Math.min(byW,byH).toFixed(1)+'px';
-}
-fit();addEventListener('resize',fit);
-document.fonts&&document.fonts.ready.then(fit);
+function fit(){t.style.fontSize='100px';const r=t.getBoundingClientRect();
+  t.style.fontSize=Math.min(100*innerWidth*.94/r.width,100*band.clientHeight*.9/r.height).toFixed(1)+'px'}
+fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+
+/* pestanyes fixes quan surts de l'entrada */
+new IntersectionObserver(([e])=>document.body.classList.toggle('away',!e.isIntersecting),{threshold:.15}).observe(document.getElementById('top'));
+
+/* aparicions */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+document.querySelectorAll('[data-rv],.fade').forEach(el=>io.observe(el));
 </script>
 </body>
 </html>
