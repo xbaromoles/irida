@@ -118,6 +118,8 @@ a:focus-visible,button:focus-visible{outline:1.5px solid var(--ink);outline-offs
 .end .row p{max-width:34ch;color:rgba(239,236,228,.75)}
 .end .btn{justify-self:center;display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 22px;border-radius:999px;background:#efece4;color:#191714;transition:background .3s}
 .end .btn:hover{background:#8FD1B0}
+.end .btn+.btn{justify-self:end;background:#8FD1B0}
+.end .btn+.btn:hover{background:#efece4}
 .end footer{display:flex;justify-content:space-between;gap:16px;padding:22px 0;border-top:1px solid rgba(239,236,228,.2);font-size:13px;color:rgba(239,236,228,.6)}
 
 @media (max-width:860px){
@@ -134,7 +136,7 @@ a:focus-visible,button:focus-visible{outline:1.5px solid var(--ink);outline-offs
   .side p{margin-top:10px;font-size:14px}
   .side ul,.side dl{display:none}
   .end .row{grid-template-columns:1fr}
-  .end .btn{justify-self:start}
+  .end .btn,.end .btn+.btn{justify-self:start}
 }
 @media (prefers-reduced-motion:reduce){
   .ln>span,.st .fade{transition:none}
@@ -145,6 +147,7 @@ a:focus-visible,button:focus-visible{outline:1.5px solid var(--ink);outline-offs
 <nav class="nav" aria-label="Principal">
   <span class="lang"><b>Ca</b> / Es</span>
   <a href="#final">Memòria</a>
+  <a href="../diadema3d/">Veure en 3D</a>
   <a href="../web/ull.html?img=img/mostra.jpg&n=03">Veure un informe</a>
 </nav>
 
@@ -171,7 +174,7 @@ a:focus-visible,button:focus-visible{outline:1.5px solid var(--ink);outline-offs
     <div class="row">
       <p>La diadema existeix, però l'estat, el risc i la conclusió són inventats: cap sistema pot llegir això d'un ull. La pregunta és qui ho intentarà igualment.</p>
       <a class="btn" href="../web/ull.html?img=img/mostra.jpg&n=03">Veure un informe <svg width="14" height="10" viewBox="0 0 14 10"><path d="M1 5h11M8 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
-      <span></span>
+      <a class="btn" href="../diadema3d/">Veure en 3D <svg width="14" height="10" viewBox="0 0 14 10"><path d="M1 5h11M8 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
     </div>
   </div>
   <footer><span>IRIDA · Xavi Baró · Nil Solà</span><span>Elisava · DATA 2026</span></footer>
@@ -184,7 +187,7 @@ const S=[
  {t:'Tercer ull',n:'',img:'img/tres.jpg',bg:'#d4d1c5',l:'IRIDA · Model 01',r:'Diadema de lectura',
   tag:'Una diadema que llegeix l\'estat d\'una persona a través dels seus ulls.',
   h:'Tercer ull',p:'Una càmera al front, un botó i el mòbil. Mira una persona, prem, i en menys de deu segons tens un informe sobre com està.',
-  links:[['Com funciona','#s1'],['Veure un informe','../web/ull.html?img=img/mostra.jpg&n=03']]},
+  links:[['Veure en 3D','../diadema3d/'],['Com funciona','#s1'],['Veure un informe','../web/ull.html?img=img/mostra.jpg&n=03']]},
  {t:'Visió',n:'01',img:'img/front.jpg',bg:'#c8ccbc',l:'Càmera frontal',r:'OV3660 · 3 MP',
   tag:'Veu el que tu veus. Però ho llegeix.',
   h:'Un ull al centre del front',p:'La càmera queda a l\'alçada exacta de la mirada. Captura la cara sencera, localitza l\'ull i el fa gran.',
