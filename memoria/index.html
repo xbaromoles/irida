@@ -11,7 +11,7 @@
 <style>
 :root{
   --white:#ffffff;--black:#000000;
-  --cut:78;            /* % d'alçada de la part blanca (vídeo) */
+  --cut:64;            /* % d'alçada de la part blanca (vídeo) */
   --tilt:.7;           /* quants punts baixa el tall a la dreta */
   --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
 }
@@ -32,6 +32,8 @@ body{-webkit-font-smoothing:antialiased}
   .band h1{animation:up 1.2s cubic-bezier(.16,.84,.24,1) both .15s}
   @keyframes up{from{transform:translateY(40%);opacity:0}}
 }
+
+@media (max-aspect-ratio:3/4){:root{--cut:72}}
 
 /* A SOTA: de moment buit */
 .next{min-height:60vh;background:var(--black)}
@@ -54,7 +56,7 @@ const t=document.getElementById('t'),band=t.parentElement;
 function fit(){
   t.style.fontSize='100px';
   const w=t.getBoundingClientRect().width,h=t.getBoundingClientRect().height;
-  const byW=100*(innerWidth*.92)/w, byH=100*(band.clientHeight*.8)/h;
+  const byW=100*(innerWidth*.94)/w, byH=100*(band.clientHeight*.9)/h;
   t.style.fontSize=Math.min(byW,byH).toFixed(1)+'px';
 }
 fit();addEventListener('resize',fit);
