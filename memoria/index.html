@@ -50,83 +50,125 @@ body.away .tab{transform:none}
 @media (max-aspect-ratio:3/4){:root{--cut:72}}
 @media (prefers-reduced-motion:no-preference){.band h1{animation:up 1.2s var(--ease) both .15s}@keyframes up{from{transform:translateY(40%);opacity:0}}}
 
-/* ---------- 1 · FITXA (full os) ---------- */
-.sheet{background:var(--bone);color:var(--ink)}
-.intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,3vw,48px);padding-top:clamp(70px,9vw,130px);padding-bottom:clamp(60px,7vw,100px);align-items:start}
-.intro .ph{aspect-ratio:3/4;background:#111 url(img/posada.jpg) center 30%/cover no-repeat;filter:grayscale(1) contrast(1.05)}
-.intro h2{font-size:clamp(90px,14vw,250px);margin-left:-.04em}
-.intro .lead{margin-top:clamp(24px,3vw,40px);max-width:44ch;font-size:15px;line-height:1.5;opacity:.6}
-.spec{margin-top:18px;display:grid;gap:2px;font-size:clamp(15px,1.25vw,19px);line-height:1.3}
-.spec div{display:flex;gap:.4em;flex-wrap:wrap}
-.spec dt{opacity:.45;text-transform:uppercase;letter-spacing:.01em}
-.spec dt::after{content:" :"}
-.spec dd{font-weight:700}
+/* ---------- MEMÒRIA (sota el 3D): ordenada per parts, com la web d'IRIDA ---------- */
+.doc{background:var(--bone);color:var(--ink);--accD:#1d7f54;--rule:1.5px solid var(--ink);--hair:1px solid rgba(16,16,16,.14)}
+.lab{font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;line-height:1.35}
+.mut{opacity:.5}
 
-.wide{padding-bottom:clamp(70px,8vw,120px)}
-.wide figure{background:var(--white)}
-.wide img{width:100%;mix-blend-mode:multiply}
-.wide figcaption,.fig figcaption{margin-top:10px}
+/* introducció i índex */
+.intro{padding-top:clamp(80px,9vw,140px);padding-bottom:clamp(40px,5vw,70px)}
+.intro .row{display:flex;justify-content:space-between;gap:20px;border-bottom:var(--rule);padding-bottom:12px}
+.intro .lead{font-weight:700;font-size:clamp(28px,3.3vw,56px);line-height:1.06;letter-spacing:-.035em;max-width:23ch;margin-top:clamp(40px,5vw,80px)}
+.intro .lead em{font-style:normal;color:var(--accD)}
+.specs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-top:clamp(50px,6vw,90px);border-top:var(--rule);padding-top:12px}
+.specs dd{margin-top:8px;font-size:15px;font-weight:700;line-height:1.35}
+.index{margin-top:clamp(70px,8vw,120px)}
+.index>.lab{display:block;margin-bottom:12px}
+.index a{display:grid;grid-template-columns:70px minmax(0,1.3fr) minmax(0,1fr) 40px;align-items:center;gap:20px;border-top:var(--rule);padding:16px 0 18px;transition:color .3s}
+.index a:last-child{border-bottom:var(--rule)}
+.index .num{color:var(--accD);font-weight:700;font-size:13px;letter-spacing:.06em}
+.index h2{font-family:var(--title);font-weight:900;text-transform:uppercase;font-size:clamp(46px,6vw,104px);line-height:.85}
+.index p{font-size:16px;line-height:1.45;max-width:36ch;opacity:.68}
+.index i{font-style:normal;font-size:26px;justify-self:end;transition:transform .4s var(--ease)}
+.index a:hover{color:var(--accD)}
+.index a:hover i{transform:translateX(8px)}
 
-.team{border-top:1.5px solid var(--ink);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px;padding-top:14px;padding-bottom:clamp(80px,9vw,140px)}
-.team h3{font-size:clamp(48px,7vw,120px);text-transform:uppercase}
-.team h3 b{color:var(--acc);font-weight:700;font-size:.55em;vertical-align:.35em;margin:0 .08em}
-.team p{margin-top:24px;max-width:56ch;font-size:15px;line-height:1.5}
-
-/* ---------- capítol ---------- */
-.ch{position:relative;height:clamp(300px,52vh,520px);overflow:hidden;display:flex;align-items:flex-end;background:var(--black)}
-.ch .bg{position:absolute;inset:-30px;background:center/cover no-repeat;filter:blur(14px) grayscale(.5) brightness(.42);transform:scale(1.05)}
-.ch h2{position:relative;font-size:clamp(80px,13vw,230px);padding-bottom:clamp(20px,3vw,40px);color:var(--bone);opacity:.92}
-.ch h2 sup{font-family:var(--sans);font-size:clamp(18px,1.8vw,28px);font-weight:700;color:var(--acc);vertical-align:top;margin-right:.3em;letter-spacing:0;position:relative;top:.3em}
-
-.dark{background:var(--black);color:var(--bone);padding-top:clamp(70px,8vw,120px);padding-bottom:clamp(80px,9vw,140px)}
-.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr);gap:clamp(20px,3vw,48px)}
-.txt p{font-size:clamp(17px,1.45vw,21px);line-height:1.5;margin-bottom:1em;max-width:50ch}
-.txt p.dim{opacity:.6;font-size:15px}
-.quote{font-size:clamp(34px,4.2vw,72px);margin:clamp(60px,7vw,110px) 0 0;max-width:17ch}
-.quote em{font-style:normal;color:var(--acc)}
-.qs{list-style:none;border-top:1.5px solid currentColor;margin-top:28px}
-.qs li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:12px 0;border-bottom:1.5px solid currentColor;font-size:15px;line-height:1.4}
-.qs li b{color:var(--acc)}
-
-/* graella de fotos */
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:clamp(60px,7vw,110px)}
-.fig .ph{background:#111 center/cover no-repeat;filter:grayscale(.3)}
-.fig figcaption{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
-.fig figcaption span{opacity:.55}
-.g7{grid-column:span 7}.g5{grid-column:span 5}.g4{grid-column:span 4}.g8{grid-column:span 8}
-
-/* passos */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(60px,7vw,100px);border-top:1.5px solid currentColor;padding-top:14px}
-.steps .n{font-family:var(--title);font-weight:900;font-size:clamp(56px,6vw,96px);line-height:.8;color:var(--acc)}
-.steps h4{margin-top:18px;font-size:20px;font-weight:700;letter-spacing:-.02em}
-.steps p{margin-top:8px;font-size:14px;line-height:1.45;opacity:.7;max-width:30ch}
-
-/* el wearable */
-.views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(50px,6vw,90px)}
-.views figure{background:var(--white);aspect-ratio:4/3;display:grid;place-items:center;padding:8%}
+/* cada part */
+.part{padding-top:clamp(100px,11vw,170px);padding-bottom:clamp(30px,4vw,60px)}
+.phead{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(20px,3vw,48px);border-top:var(--rule);padding-top:14px}
+.phead .num{font-family:var(--title);font-weight:900;font-size:clamp(60px,7vw,124px);line-height:.8;color:var(--accD)}
+.phead h2{font-family:var(--title);font-weight:900;text-transform:uppercase;font-size:clamp(64px,9vw,170px);line-height:.82}
+.phead p{margin-top:22px;max-width:50ch;font-size:clamp(17px,1.4vw,21px);line-height:1.5;opacity:.75}
+.layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(20px,3vw,48px);margin-top:clamp(60px,7vw,110px)}
+.toc{position:sticky;top:90px;align-self:start}
+.toc ol{list-style:none;margin-top:12px;border-top:var(--hair)}
+.toc a{display:grid;grid-template-columns:34px 1fr;gap:4px;padding:9px 0;border-bottom:var(--hair);font-size:14px;line-height:1.3;opacity:.45;transition:opacity .25s}
+.toc a:hover{opacity:.9}
+.toc a.on{opacity:1;font-weight:700}
+.toc a b{font-size:11px;letter-spacing:.06em;padding-top:2px}
+.toc a.on b{color:var(--accD)}
+.body>section{scroll-margin-top:90px}
+.body>section+section{margin-top:clamp(90px,9vw,140px)}
+.sub{display:block;color:var(--accD);margin-bottom:14px}
+.body h3{font-weight:700;font-size:clamp(30px,3.1vw,50px);letter-spacing:-.04em;line-height:1.02;max-width:20ch}
+.pr{max-width:64ch;margin-top:26px}
+.pr p{font-size:clamp(17px,1.3vw,19px);line-height:1.62}
+.pr p+p{margin-top:1em}
+.pr h4{font-weight:700;font-size:19px;letter-spacing:-.01em;margin:34px 0 8px}
+.big{font-weight:700;font-size:clamp(32px,3.6vw,62px);line-height:1.03;letter-spacing:-.04em;max-width:18ch;margin-top:clamp(50px,6vw,90px)}
+.big em{font-style:normal;color:var(--accD)}
+.qs{list-style:none;margin-top:34px;border-top:var(--rule);max-width:64ch}
+.qs li{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:13px 0;border-bottom:var(--hair);font-size:16px;line-height:1.45}
+.qs li b{color:var(--accD);font-size:13px;padding-top:2px}
+.tw{margin-top:34px;overflow-x:auto}
+.tbl{width:100%;min-width:560px;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:0 14px 10px 0;border-bottom:var(--rule)}
+.tbl td{padding:14px 14px 14px 0;border-bottom:var(--hair);vertical-align:top;line-height:1.45}
+.tbl td:first-child{font-weight:700}
+.tag{display:inline-block;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px 3px;border:1.5px solid currentColor;white-space:nowrap}
+.tag.ok{color:var(--accD)}.tag.mid{color:#8a5a00}.tag.no{color:#a3241c}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:38px}
+.stats div{border-top:var(--rule);padding-top:14px}
+.stats b{display:block;font-family:var(--title);font-weight:900;font-size:clamp(50px,4.8vw,88px);line-height:.85;white-space:nowrap}
+.stats span{display:block;margin-top:12px;font-size:14px;line-height:1.45;opacity:.72;max-width:28ch}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:34px}
+.cards article{border-top:var(--rule);padding:14px 0 30px}
+.cards h4{font-weight:700;font-size:21px;letter-spacing:-.02em;margin-top:10px}
+.cards p{font-size:15px;line-height:1.55;margin-top:8px;opacity:.78;max-width:46ch}
+.cards .n3{font-family:var(--title);font-weight:900;font-size:56px;line-height:.85;color:var(--accD)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 18px;margin-top:36px}
+.ph{background:#cfcac0 center/cover no-repeat}
+.figs .ph{aspect-ratio:4/3;filter:grayscale(.25)}
+.cp{display:flex;justify-content:space-between;gap:12px;margin-top:10px}
+.cp span{opacity:.5}
+.figs p{margin-top:8px;font-size:14px;line-height:1.5;opacity:.75;max-width:48ch}
+.fig1{margin-top:36px}
+.fig1 .ph{aspect-ratio:16/9;filter:grayscale(.4)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:38px}
+.steps div{border-top:var(--rule);padding-top:12px}
+.steps b{display:block;font-family:var(--title);font-weight:900;font-size:clamp(46px,4vw,66px);line-height:.85;color:var(--accD)}
+.steps h4{margin-top:16px;font-size:18px;font-weight:700;letter-spacing:-.01em}
+.steps p{margin-top:6px;font-size:14px;line-height:1.5;opacity:.72}
+.tl{list-style:none;margin-top:36px}
+.tl li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;border-top:var(--rule);padding:16px 0 30px}
+.tl li:last-child{border-bottom:var(--rule)}
+.tl .w b{display:block;font-family:var(--title);font-weight:900;font-size:48px;line-height:.85;color:var(--accD)}
+.tl .w span{display:block;margin-top:10px}
+.tl h4{font-size:23px;font-weight:700;letter-spacing:-.025em}
+.tl p{margin-top:8px;font-size:16px;line-height:1.58;max-width:60ch;opacity:.8}
+.views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.views figure>div{background:#fff;aspect-ratio:4/3;display:grid;place-items:center;padding:8%}
 .views img{width:100%;mix-blend-mode:multiply}
-.data{margin-top:30px;border-top:1.5px solid var(--ink)}
-.data div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:11px 0;border-bottom:1.5px solid var(--ink);font-size:14px}
-.data dt{font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:36px}
+.gal .ph{aspect-ratio:4/5;filter:grayscale(1) contrast(1.05)}
+.gal .wh{background:#fff;display:grid;place-items:center;aspect-ratio:4/5;padding:6%}
+.gal .wh img{width:100%;mix-blend-mode:multiply}
+.fitxa{margin-top:34px;border-top:var(--rule);max-width:72ch}
+.fitxa div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:var(--hair);font-size:15px;line-height:1.45}
+.fitxa dd{font-weight:700}
+.bib{list-style:none;margin-top:30px;max-width:72ch;border-top:var(--hair)}
+.bib li{padding:11px 0;border-bottom:var(--hair);font-size:14px;line-height:1.5}
+.bib em{font-style:italic}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
 .btn{display:inline-flex;align-items:center;gap:14px;background:var(--ink);color:var(--bone);font-family:var(--title);font-weight:900;text-transform:uppercase;font-size:clamp(20px,1.9vw,28px);line-height:1;padding:16px 20px 14px;transition:background .3s,color .3s}
 .btn i{font-style:normal;transition:transform .35s var(--ease)}
-.btn:hover{background:var(--acc);color:var(--ink)}
+.btn:hover{background:var(--accD)}
 .btn:hover i{transform:translateX(6px)}
 .btn.acc{background:var(--acc);color:var(--ink)}
-.btn.acc:hover{background:var(--bone);color:var(--ink)}
-.sheet .btn.acc:hover{background:var(--ink);color:var(--bone)}
+.btn.acc:hover{background:var(--ink);color:var(--bone)}
 
-/* tancament */
-.end{background:var(--black);color:var(--bone);padding-top:clamp(90px,10vw,160px)}
-.end h2{font-size:clamp(70px,13.5vw,240px)}
-.credit{opacity:.4;padding:0 0 28px;font-weight:500;letter-spacing:.04em;text-transform:none}
+/* reflexió i tancament (fosc) */
+.dk{background:var(--black);color:var(--bone);--rule:1.5px solid var(--bone);--hair:1px solid rgba(232,227,218,.16);--accD:var(--acc)}
+.dk .big em{color:var(--acc)}
+.end{padding-top:clamp(100px,11vw,170px)}
+.end h2{font-family:var(--title);font-weight:900;text-transform:uppercase;font-size:clamp(70px,13.5vw,240px);line-height:.82}
 .end h2 em{font-style:normal;color:var(--acc)}
-.end .cols{margin-top:clamp(40px,5vw,70px)}
-.foot{margin-top:clamp(90px,10vw,150px);border-top:1.5px solid var(--bone);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-top:16px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 30px)}
+.end .pr{margin-top:clamp(40px,5vw,70px);margin-left:calc(25% + 12px)}
+.foot{margin-top:clamp(90px,10vw,150px);border-top:var(--rule);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-top:16px;padding-bottom:20px}
 .foot a:hover{color:var(--acc)}
+.credit{opacity:.4;padding:0 0 calc(env(safe-area-inset-bottom,0px) + 28px);font-size:12px;line-height:1.4}
 
-/* aparicions línia a línia */
+/* aparicions */
 .rv{display:block;overflow:hidden;padding-bottom:.04em}
 .rv>span{display:block;transform:translateY(105%);transition:transform .9s var(--ease)}
 .in .rv>span{transform:none}
@@ -136,14 +178,22 @@ body.away .tab{transform:none}
 @media (prefers-reduced-motion:reduce){.rv>span,.fade{transform:none;opacity:1;transition:none}}
 
 @media (max-width:860px){
-  .intro,.team,.cols{grid-template-columns:1fr}
-  .cols>.sp{display:none}
-  .grid>*{grid-column:span 12}
-  .steps{grid-template-columns:1fr 1fr;row-gap:34px}
+  .specs{grid-template-columns:1fr 1fr}
+  .index a{grid-template-columns:44px minmax(0,1fr);row-gap:8px}
+  .index p{grid-column:2}
+  .index i{display:none}
+  .phead,.layout{grid-template-columns:minmax(0,1fr)}
+  .index h2{font-size:clamp(40px,12vw,80px)}
+  .phead .num{font-size:56px}
+  .phead h2{font-size:clamp(56px,16vw,120px)}
+  .toc{display:none}
+  .stats,.cards,.figs{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:1fr 1fr;row-gap:30px}
+  .tl li{grid-template-columns:1fr;gap:12px}
   .views{grid-template-columns:1fr}
+  .fitxa div{grid-template-columns:120px minmax(0,1fr)}
+  .end .pr{margin-left:0}
   .foot{grid-template-columns:1fr 1fr}
-  .data div{grid-template-columns:110px minmax(0,1fr)}
-  .ch h2{font-size:13.5vw}
 }
 
 /* 0b · seqüència 3D: la diadema entra flotant sobre una tela de punts i explica IRIDA */
@@ -302,167 +352,347 @@ html.lenis,html.lenis body{height:auto}
 </section>
 
 <main>
-<!-- 1 · FITXA -->
-<section class="sheet">
-  <div class="wrap intro">
-    <div class="ph fade" role="img" aria-label="Persona amb la diadema IRIDA posada"></div>
-    <div>
-      <h2 class="disp" data-rv><span class="rv"><span>Irida</span></span></h2>
-      <p class="lead fade">Un wearable especulatiu per a un futur en què la policia fa servir la intel·ligència artificial. Es porta al front, captura els ulls de les persones i en treu una conclusió sobre la seva actitud.</p>
-      <dl class="spec fade">
-        <div><dt>Any</dt><dd>2026</dd></div>
-        <div><dt>Tipologia</dt><dd>Wearable especulatiu</dd></div>
-        <div><dt>Material</dt><dd>PLA imprès en 3D · ESP32-CAM</dd></div>
-        <div><dt>Programa</dt><dd>Càmera, anàlisi simulada i informe al mòbil</dd></div>
-        <div><dt>Prototip</dt><dd>Performatiu</dd></div>
-        <div><dt>Assignatura</dt><dd>DATA</dd></div>
-        <div><dt>Context</dt><dd>ELISAVA</dd></div>
-      </dl>
-    </div>
-  </div>
-  <div class="wrap wide">
-    <figure class="fade"><img src="img/tres.jpg" alt="Render de la diadema IRIDA en vista de tres quarts" loading="lazy"></figure>
-    <p class="cap" style="margin-top:10px">La càmera queda a l'alçada exacta de la mirada.</p>
-  </div>
-  <div class="wrap team">
-    <p class="cap">Equip</p>
-    <div>
-      <h3 class="disp" data-rv><span class="rv"><span>Xavi Baró <b>×</b></span></span><span class="rv"><span>Nil Solà</span></span></h3>
-      <p class="fade">Projecte de l'assignatura DATA del Grau en Disseny a ELISAVA. El projecte parteix de l'experiència d'un de nosaltres, que va deixar escanejar el seu iris a canvi de criptomonedes. Això ens va fer preguntar-nos què estàvem entregant realment, i com es podria fer servir aquesta informació en el futur.</p>
-    </div>
-  </div>
+<div class="doc">
+
+<!-- INTRODUCCIÓ I ÍNDEX -->
+<section class="wrap intro" id="index">
+  <div class="row lab"><span>Memòria del projecte</span><span>ELISAVA · DATA · 2026</span></div>
+  <p class="lead fade">IRIDA és un wearable especulatiu que imagina un futur en què la policia fa servir la intel·ligència artificial per llegir-nos els ulls. <em>I decidir per nosaltres.</em></p>
+  <dl class="specs fade">
+    <div><dt class="lab mut">Equip</dt><dd>Xavi Baró<br>Nil Solà</dd></div>
+    <div><dt class="lab mut">Tipologia</dt><dd>Wearable especulatiu</dd></div>
+    <div><dt class="lab mut">Material</dt><dd>PLA imprès en 3D<br>ESP32-CAM</dd></div>
+    <div><dt class="lab mut">Prototip</dt><dd>Performatiu: la càmera funciona, l'anàlisi és simulada</dd></div>
+    <div><dt class="lab mut">Context</dt><dd>Grau en Disseny<br>Assignatura DATA</dd></div>
+  </dl>
+  <nav class="index" aria-label="Parts de la memòria">
+    <span class="lab mut">Índex</span>
+    <a href="#investigacio"><span class="num">01</span><h2>Investigació</h2><p>Què revela un ull, com es captura i qui el fa servir.</p><i>→</i></a>
+    <a href="#camp"><span class="num">02</span><h2>Treball de camp</h2><p>Una web falsa que demanava una foto de l'ull a canvi d'un informe gratuït.</p><i>→</i></a>
+    <a href="#proces"><span class="num">03</span><h2>Procés</h2><p>Del tema a l'objecte: fases, decisions i prototip.</p><i>→</i></a>
+    <a href="#wearable"><span class="num">04</span><h2>Wearable</h2><p>Què és, com funciona i de què està fet.</p><i>→</i></a>
+    <a href="#reflexio"><span class="num">05</span><h2>Reflexió</h2><p>Per què hem dissenyat un producte que qüestiona la seva pròpia existència.</p><i>→</i></a>
+  </nav>
 </section>
 
 <!-- 01 · INVESTIGACIÓ -->
-<section>
-  <div class="ch"><div class="bg" style="background-image:url(../web/img/worldcoin-orbs.jpg)"></div>
-    <h2 class="tt wrap" data-rv><span class="rv"><span><sup>01</sup>Investigació</span></span></h2></div>
-  <div class="dark">
-    <div class="wrap cols">
-      <p class="cap">L'ull com a dada</p>
-      <div class="txt fade">
-        <p>Desbloquegem el mòbil amb la cara, passem controls d'aeroport amb escàners i provem ulleres de realitat virtual que segueixen cada moviment de la mirada. Ho fem gairebé sense pensar-hi.</p>
-        <p>L'iris és irrepetible i no canvia en tota la vida. La pupil·la es dilata amb l'esforç i l'emoció sense que la puguem controlar. I la retina, fotografiada, permet estimar l'edat o el risc cardiovascular.</p>
-        <p class="dim">A Europa, el RGPD protegeix les dades biomètriques com a categoria especial. Però el 91 % de la gent accepta les condicions sense llegir-les.</p>
-        <ol class="qs">
+<section class="wrap part" id="investigacio">
+  <header class="phead">
+    <span class="num">01</span>
+    <div><h2 data-rv><span class="rv"><span>Investigació</span></span></h2>
+    <p class="fade">Abans de dissenyar res, volíem entendre què es pot saber d'una persona només mirant-li els ulls, qui ho està fent ja i què en diu la llei.</p></div>
+  </header>
+  <div class="layout">
+    <aside class="toc"><span class="lab mut">01 · Capítols</span><ol></ol></aside>
+    <div class="body">
+
+      <section id="i-partida" data-toc="Punt de partida">
+        <span class="sub lab">1.1</span><h3>Punt de partida</h3>
+        <div class="pr fade">
+          <p>Desbloquegem el mòbil amb la cara, passem controls d'aeroport amb escàners i provem ulleres de realitat virtual que segueixen cada moviment de la mirada. Ho fem gairebé sense pensar-hi, perquè és còmode i ràpid.</p>
+          <p>L'assignatura DATA ens demanava dissenyar un wearable a partir de dades. En lloc de partir d'una dada que l'objecte reculli, vam partir d'una que ja ens estan recollint. L'ull ens va semblar el cas més clar: és íntim, és únic i gairebé ningú sap tot el que diu de nosaltres.</p>
+          <p>El punt de partida va ser personal: un de nosaltres havia deixat escanejar el seu iris a canvi de criptomonedes.</p>
+        </div>
+        <ol class="qs fade">
           <li><b>01</b>Quina informació personal es pot extreure d'una imatge de l'ull?</li>
           <li><b>02</b>Quines tecnologies la capturen avui, i on ens les trobem?</li>
           <li><b>03</b>Sap la gent què entrega quan comparteix el seu ull?</li>
           <li><b>04</b>Com pot intervenir-hi un objecte que es porta posat?</li>
         </ol>
-      </div>
-      <span class="sp"></span>
-    </div>
-    <div class="wrap">
-      <p class="quote disp" data-rv><span class="rv"><span>Una contrasenya</span></span><span class="rv"><span>es canvia.</span></span><span class="rv"><span><em>Un iris, no.</em></span></span></p>
-      <div class="grid">
-        <figure class="fig g7 fade"><div class="ph" style="aspect-ratio:16/10;background-image:url(../web/img/ref-reflectacles.jpg)"></div><figcaption class="cap">Reflectacles <span>Scott Urban · 2019</span></figcaption></figure>
-        <figure class="fig g5 fade"><div class="ph" style="aspect-ratio:4/3;background-image:url(../web/img/ref-privacy-visor.jpg)"></div><figcaption class="cap">Privacy Visor <span>Echizen i Gohshi · 2012</span></figcaption></figure>
-        <figure class="fig g4 fade"><div class="ph" style="aspect-ratio:4/5;background-image:url(../web/img/ref-fws.jpg)"></div><figcaption class="cap">Facial Weaponization Suite <span>Zach Blas</span></figcaption></figure>
-        <figure class="fig g8 fade"><div class="ph" style="aspect-ratio:16/10;background-image:url(../web/img/ref-caress.jpg)"></div><figcaption class="cap">Caress of the Gaze <span>Behnaz Farahi · 2015</span></figcaption></figure>
-      </div>
+      </section>
+
+      <section id="i-anatomia" data-toc="Anatomia d'una mirada">
+        <span class="sub lab">1.2</span><h3>Anatomia d'una mirada</h3>
+        <div class="pr fade">
+          <p>L'ull té diverses capes i cadascuna explica una cosa diferent. Per entendre què s'hi pot llegir, cal separar el que és fix, com l'iris o la retina, del que canvia a cada segon, com la pupil·la o la direcció de la mirada.</p>
+          <h4>L'iris, un patró per a tota la vida</h4>
+          <p>La seva textura de fibres, criptes i solcs es forma abans de néixer i amb prou feines canvia. És diferent a cada ull, fins i tot entre bessons idèntics.</p>
+          <h4>La pupil·la, un indicador que no controlem</h4>
+          <p>S'obre i es tanca amb la llum, però també amb l'esforç mental i l'emoció. Ja als anys seixanta es va relacionar la dilatació amb la càrrega cognitiva.</p>
+          <h4>La retina i la mirada</h4>
+          <p>Els vasos de la retina es poden fotografiar sense cirurgia, i s'han fet servir per estimar l'edat o el risc cardiovascular. La direcció de la mirada revela què ens crida l'atenció i quant temps ens hi aturem.</p>
+        </div>
+        <div class="tw fade"><table class="tbl">
+          <thead><tr><th>Part</th><th>Tipus de dada</th><th>Què pot revelar</th><th>Canvia?</th></tr></thead>
+          <tbody>
+            <tr><td>Iris</td><td>Biomètrica</td><td>Identitat</td><td>No</td></tr>
+            <tr><td>Retina</td><td>Biomètrica · salut</td><td>Identitat, edat, indicadors de salut</td><td>Poc</td></tr>
+            <tr><td>Pupil·la</td><td>Fisiològica</td><td>Atenció, esforç, emoció</td><td>Cada segon</td></tr>
+            <tr><td>Mirada</td><td>Conductual</td><td>Interessos, lectura, decisions</td><td>Cada segon</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section id="i-captura" data-toc="Com es captura un ull">
+        <span class="sub lab">1.3</span><h3>Com es captura un ull</h3>
+        <div class="pr fade">
+          <p>Llegir un ull ja no requereix un laboratori. Un sistema de reconeixement d'iris no guarda una foto: localitza l'iris, el «desenrotlla» en una banda i el converteix en un codi binari. El mètode més conegut, l'IrisCode de John Daugman, representa cada iris amb 2.048 bits.</p>
+        </div>
+        <div class="stats fade">
+          <div><b>2.048</b><span>bits per descriure un iris amb l'IrisCode</span></div>
+          <div><b>IR</b><span>llum infraroja, invisible per a nosaltres, per llegir la textura de l'iris</span></div>
+          <div><b>+1.000 M</b><span>persones amb l'iris registrat al sistema Aadhaar de l'Índia</span></div>
+        </div>
+        <div class="cards fade">
+          <article><span class="lab mut">Mòbil</span><h4>Desbloqueig facial</h4><p>Donem la cara al mòbil desenes de vegades al dia. Alguns telèfons han fet servir escàners d'iris.</p></article>
+          <article><span class="lab mut">Realitat virtual</span><h4>Visors que segueixen la mirada</h4><p>Visors com l'Apple Vision Pro segueixen la mirada per controlar la interfície i fan servir l'iris per identificar l'usuari (Optic ID).</p></article>
+          <article><span class="lab mut">Fronteres</span><h4>Controls biomètrics</h4><p>Aeroports i fronteres fan servir l'iris i la cara per verificar identitats.</p></article>
+          <article><span class="lab mut">Publicitat</span><h4>Mesurar l'atenció</h4><p>Els estudis de mercat fan servir el seguiment ocular per saber què mirem en un anunci o en una botiga.</p></article>
+        </div>
+      </section>
+
+      <section id="i-casos" data-toc="Casos reals">
+        <span class="sub lab">1.4</span><h3>Casos reals</h3>
+        <div class="pr fade">
+          <h4>World (abans Worldcoin)</h4>
+          <p>Escaneja l'iris de les persones amb un dispositiu esfèric, l'Orb, i els ofereix criptomoneda a canvi. El 2024, l'Agència Espanyola de Protecció de Dades en va ordenar la suspensió cautelar a Espanya. És el cas més proper al nostre: donar l'ull a canvi d'alguna cosa, sense entendre bé què s'entrega.</p>
+        </div>
+        <figure class="fig1 fade"><div class="ph" style="background-image:url(../web/img/worldcoin-orbs.jpg)"></div><figcaption class="cp lab">Orbs de World <span>El dispositiu que escaneja l'iris</span></figcaption></figure>
+        <div class="pr fade">
+          <h4>Aadhaar, Índia</h4>
+          <p>El sistema d'identitat digital de l'Índia registra les empremtes i l'iris de més de mil milions de persones. És el registre biomètric més gran del món i mostra què vol dir que l'ull es converteixi en un document d'identitat.</p>
+        </div>
+      </section>
+
+      <section id="i-llei" data-toc="Privacitat i llei">
+        <span class="sub lab">1.5</span><h3>Privacitat i llei</h3>
+        <div class="pr fade">
+          <p>A Europa, el Reglament General de Protecció de Dades (article 9) inclou les dades biomètriques que identifiquen una persona entre les categories especials: per norma, se'n prohibeix el tractament, llevat d'excepcions com el consentiment explícit.</p>
+          <p>La Llei d'Intel·ligència Artificial de la Unió Europea prohibeix el reconeixement d'emocions a la feina i als centres educatius, i limita la identificació biomètrica a distància i en temps real en espais públics per part de la policia, amb excepcions. IRIDA imagina què passaria si aquests límits caiguessin.</p>
+        </div>
+        <p class="big fade">Una contrasenya es canvia. <em>Un iris, no.</em></p>
+      </section>
+
+      <section id="i-gent" data-toc="Què en pensa la gent">
+        <span class="sub lab">1.6</span><h3>Què en pensa la gent</h3>
+        <div class="pr fade">
+          <p>Les enquestes mostren una contradicció: diem que ens preocupa la privacitat, però acceptem condicions sense llegir-les i cada cop ens sentim més còmodes fent servir el cos com a contrasenya. I la confiança depèn de qui mira.</p>
+        </div>
+        <div class="stats fade">
+          <div><b>91 %</b><span>accepta les condicions sense llegir-les (Deloitte, EUA)</span></div>
+          <div><b>55 %</b><span>dels espanyols veu la privacitat com un fre a la biometria (IBM, 2018)</span></div>
+          <div><b>56 %</b><span>confiava que la policia faria servir el reconeixement facial de manera responsable (Pew, 2019)</span></div>
+        </div>
+      </section>
+
+      <section id="i-referents" data-toc="Referents">
+        <span class="sub lab">1.7</span><h3>Referents</h3>
+        <div class="pr fade"><p>Altres artistes i dissenyadors ja han treballat la relació entre cos, cara i vigilància. Ens interessen sobretot els que converteixen la crítica en un objecte que es porta posat.</p></div>
+        <div class="figs">
+          <figure class="fade"><div class="ph" style="background-image:url(../web/img/ref-reflectacles.jpg)"></div><figcaption class="cp lab">Reflectacles <span>Scott Urban · 2019</span></figcaption><p>Ulleres que reflecteixen la llum infraroja de les càmeres de vigilància i fan que els ulls surtin borrosos.</p></figure>
+          <figure class="fade"><div class="ph" style="background-image:url(../web/img/ref-privacy-visor.jpg)"></div><figcaption class="cp lab">Privacy Visor <span>Echizen i Gohshi · 2012</span></figcaption><p>Ulleres amb LED infrarojos, invisibles per a les persones, que impedeixen que les càmeres detectin la cara.</p></figure>
+          <figure class="fade"><div class="ph" style="background-image:url(../web/img/ref-fws.jpg)"></div><figcaption class="cp lab">Facial Weaponization Suite <span>Zach Blas · 2011–14</span></figcaption><p>Màscares col·lectives que no es poden llegir com un rostre, com a protesta contra el reconeixement facial.</p></figure>
+          <figure class="fade"><div class="ph" style="background-image:url(../web/img/ref-caress.jpg)"></div><figcaption class="cp lab">Caress of the Gaze <span>Behnaz Farahi · 2015</span></figcaption><p>Una peça impresa en 3D amb una càmera que detecta qui la mira i es mou en resposta.</p></figure>
+        </div>
+      </section>
+
+      <section id="i-conclusions" data-toc="Conclusions">
+        <span class="sub lab">1.8</span><h3>Conclusions</h3>
+        <div class="cards fade">
+          <article><span class="n3">01</span><h4>L'ull és una dada permanent</h4><p>Una contrasenya es canvia; un iris, no. Entregar-lo té conseqüències per a tota la vida.</p></article>
+          <article><span class="n3">02</span><h4>La captura és invisible</h4><p>Es fa amb llum infraroja, càmeres petites i pantalles que donen les gràcies. No sabem quan ens estan llegint.</p></article>
+          <article><span class="n3">03</span><h4>El consentiment és feble</h4><p>Acceptem sense llegir i a canvi de molt poc, com mostra el nostre treball de camp.</p></article>
+          <article><span class="n3">04</span><h4>Confiem en la màquina</h4><p>Donem autoritat a sistemes que interpreten el cos, encara que no puguin entendre les nostres intencions.</p></article>
+        </div>
+      </section>
+
+      <section id="i-fonts" data-toc="Bibliografia">
+        <span class="sub lab">1.9</span><h3>Bibliografia</h3>
+        <ol class="bib fade">
+          <li>Daugman, J. (2004). How iris recognition works. <em>IEEE Transactions on Circuits and Systems for Video Technology</em>.</li>
+          <li>Hess, E. H. i Polt, J. M. (1964). Pupil size in relation to mental activity during simple problem-solving. <em>Science</em>.</li>
+          <li>Kahneman, D. i Beatty, J. (1966). Pupil diameter and load on memory. <em>Science</em>.</li>
+          <li>Poplin, R. et al. (2018). Prediction of cardiovascular risk factors from retinal fundus photographs via deep learning. <em>Nature Biomedical Engineering</em>.</li>
+          <li>Reglament (UE) 2016/679, General de Protecció de Dades, article 9.</li>
+          <li>Reglament (UE) 2024/1689, d'Intel·ligència Artificial.</li>
+          <li>Agencia Española de Protección de Datos (2024). Mesura cautelar sobre Worldcoin.</li>
+          <li>Crawford, K. (2021). <em>Atlas of AI</em>. Yale University Press.</li>
+          <li>Zuboff, S. (2019). <em>The Age of Surveillance Capitalism</em>. PublicAffairs.</li>
+          <li>Echizen, I. i Gohshi, S. (2012). Privacy Visor. National Institute of Informatics, Japó.</li>
+          <li>Blas, Z. (2011–2014). Facial Weaponization Suite.</li>
+          <li>Farahi, B. (2015). Caress of the Gaze.</li>
+          <li>Urban, S. (2019). Reflectacles. Design Museum, Beazley Designs of the Year.</li>
+          <li>Deloitte. Enquesta a 2.000 consumidors dels EUA, citada a Business Insider (2017).</li>
+          <li>IBM Security (2018). <em>Future of Identity Study</em>.</li>
+          <li>Pew Research Center (2019). More Than Half of U.S. Adults Trust Law Enforcement to Use Facial Recognition Responsibly.</li>
+        </ol>
+      </section>
     </div>
   </div>
 </section>
 
-<!-- 02 · EXPERIMENT -->
-<section>
-  <div class="ch"><div class="bg" style="background-image:url(../web/img/mostra.jpg)"></div>
-    <h2 class="tt wrap" data-rv><span class="rv"><span><sup>02</sup>Experiment</span></span></h2></div>
-  <div class="dark">
-    <div class="wrap cols">
-      <p class="cap">Gràcies per regalar-nos el teu ull</p>
-      <div class="txt fade">
-        <p>Vam fer una web amb aspecte de servei real que prometia un informe gratuït del teu iris. Només calia pujar una foto de l'ull i acceptar unes condicions que ningú llegeix.</p>
-        <p>En gris i a 10 píxels, les condicions deien que cedies la teva imatge per sempre, a tercers i per entrenar intel·ligència artificial. Després venia l'«UPSSS» i l'explicació: no hi havia cap informe i la foto no havia sortit mai del mòbil.</p>
-        <div class="btns"><a class="btn acc" href="../web/">Provar l'experiment <i>→</i></a></div>
-      </div>
-      <span class="sp"></span>
-    </div>
-    <div class="wrap steps">
-      <div class="fade"><div class="n">01</div><h4>Difusió</h4><p>Cartells amb un codi QR penjats a la universitat.</p></div>
-      <div class="fade"><div class="n">02</div><h4>Petició</h4><p>Una pàgina ofereix un informe gratuït de l'iris.</p></div>
-      <div class="fade"><div class="n">03</div><h4>Entrega</h4><p>La persona puja la foto i accepta uns termes abusius.</p></div>
-      <div class="fade"><div class="n">04</div><h4>Revelació</h4><p>Simulació de robatori, «UPSSS» i explicació de l'experiment.</p></div>
+<!-- 02 · TREBALL DE CAMP -->
+<section class="wrap part" id="camp">
+  <header class="phead">
+    <span class="num">02</span>
+    <div><h2 data-rv><span class="rv"><span>Treball de camp</span></span></h2>
+    <p class="fade">«Gràcies per regalar-nos el teu ull.» Una web amb aspecte de servei real per comprovar de prop fins on arriba la gent per un informe gratuït.</p></div>
+  </header>
+  <div class="layout">
+    <aside class="toc"><span class="lab mut">02 · Apartats</span><ol></ol></aside>
+    <div class="body">
+      <section id="c-experiment" data-toc="L'experiment">
+        <span class="sub lab">2.1</span><h3>L'experiment</h3>
+        <div class="pr fade">
+          <p>Vam fer una web que prometia un informe gratuït del teu iris. Només calia pujar una foto de l'ull i acceptar unes condicions que ningú llegeix.</p>
+          <p>En gris i a 10 píxels, les condicions deien que cedies la teva imatge per sempre, a tercers i per entrenar intel·ligència artificial. Després venia l'«UPSSS» i l'explicació: no hi havia cap informe i la foto no havia sortit mai del mòbil.</p>
+        </div>
+        <div class="btns fade"><a class="btn acc" href="../web/">Provar l'experiment <i>→</i></a></div>
+      </section>
+      <section id="c-perque" data-toc="Per què">
+        <span class="sub lab">2.2</span><h3>Ho vam fer per incomodar</h3>
+        <div class="pr fade">
+          <p>A la investigació vam veure que la gent entrega dades biomètriques a canvi de molt poc, com en el cas de World. Volíem comprovar-ho de prop: una web que promet una cosa gratis, amaga les condicions i no explica res.</p>
+          <p>L'ensurt final no busca espantar per espantar. Serveix perquè la persona senti durant uns segons què vol dir perdre el control d'una dada que no es pot canviar, i després explicar-li què ha passat.</p>
+        </div>
+      </section>
+      <section id="c-metode" data-toc="Mètode">
+        <span class="sub lab">2.3</span><h3>Mètode</h3>
+        <div class="steps fade">
+          <div><b>01</b><h4>Difusió</h4><p>Cartells amb un codi QR penjats a la universitat.</p></div>
+          <div><b>02</b><h4>Petició</h4><p>Una pàgina ofereix un informe gratuït de l'iris.</p></div>
+          <div><b>03</b><h4>Entrega</h4><p>La persona puja la foto i accepta uns termes abusius.</p></div>
+          <div><b>04</b><h4>Revelació</h4><p>Simulació de robatori, «UPSSS» i explicació de l'experiment.</p></div>
+        </div>
+      </section>
+      <section id="c-veritat" data-toc="Veritat o exageració">
+        <span class="sub lab">2.4</span><h3>Veritat o exageració</h3>
+        <div class="pr fade"><p>La pàgina falsa barrejava dades reals amb promeses exagerades, igual que fan molts serveis. Això és el que hi havia darrere de cada frase.</p></div>
+        <div class="tw fade"><table class="tbl">
+          <thead><tr><th>El que dèiem</th><th>Veredicte</th><th>Per què</th></tr></thead>
+          <tbody>
+            <tr><td>L'iris t'identifica millor que l'empremta</td><td><span class="tag ok">Cert</span></td><td>És un dels mètodes biomètrics més precisos, i el patró amb prou feines canvia.</td></tr>
+            <tr><td>«1 entre 10⁷⁸»</td><td><span class="tag mid">Exagerat</span></td><td>Una xifra cridanera sense font clara. La idea, que és gairebé impossible que dos iris coincideixin, sí que és correcta.</td></tr>
+            <tr><td>La teva edat, amb ± 3 anys</td><td><span class="tag mid">Exagerat</span></td><td>Hi ha estudis que estimen l'edat a partir de l'ull, sobretot de la retina, però no amb una foto de mòbil.</td></tr>
+            <tr><td>Diabetis o colesterol a l'iris</td><td><span class="tag no">Fals</span></td><td>La iridologia no té base científica. Alguns indicadors de salut sí que es veuen a la retina, amb un altre tipus d'imatge.</td></tr>
+            <tr><td>El teu estat emocional</td><td><span class="tag mid">Exagerat</span></td><td>La pupil·la reacciona a l'esforç i a l'emoció, però cal mesurar-la en el temps. Una sola foto no n'hi ha prou.</td></tr>
+            <tr><td>Les dades del teu dispositiu</td><td><span class="tag ok">Cert</span></td><td>Qualsevol web pot llegir el model, la pantalla, l'idioma i la zona horària sense demanar permís.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
     </div>
   </div>
 </section>
 
-<!-- 03 · EL WEARABLE -->
-<section>
-  <div class="ch"><div class="bg" style="background-image:url(img/posada.jpg)"></div>
-    <h2 class="tt wrap" data-rv><span class="rv"><span><sup>03</sup>El wearable</span></span></h2></div>
-  <div class="sheet" style="padding-top:clamp(70px,8vw,120px);padding-bottom:clamp(80px,9vw,140px)">
-    <div class="wrap cols">
-      <p class="cap">Com funciona</p>
-      <div class="txt fade">
-        <p>L'agent mira una persona i prem el botó. A través d'una aplicació mòbil rep una anàlisi amb diferents paràmetres oculars, un estat detectat, un percentatge de confiança i una conclusió sobre la possible actitud de la persona. La seva finalitat aparent: facilitar les decisions policials i prevenir situacions perilloses.</p>
-        <p class="dim">El nostre prototip reprodueix aquesta experiència de manera performativa: la càmera funciona, però les anàlisis i les conclusions són simulades. Les fotos no surten mai de la diadema.</p>
-        <dl class="data">
-          <div><dt>Mides</dt><dd>180 × 90 × 176 mm</dd></div>
-          <div><dt>Compartiment</dt><dd>75 × 45 × 30 mm</dd></div>
-          <div><dt>Càmera</dt><dd>ESP32-CAM · OV3660 · 3 MP</dd></div>
-          <div><dt>Peces</dt><dd>Frontal i dues patilles, una amb canal per al cable</dd></div>
+<!-- 03 · PROCÉS -->
+<section class="wrap part" id="proces">
+  <header class="phead">
+    <span class="num">03</span>
+    <div><h2 data-rv><span class="rv"><span>Procés</span></span></h2>
+    <p class="fade">Com hem arribat de la pregunta a l'objecte: cada fase amb les seves decisions.</p></div>
+  </header>
+  <div class="layout">
+    <aside class="toc"><span class="lab mut">03 · Apartats</span><ol></ol></aside>
+    <div class="body">
+      <section id="p-fases" data-toc="Fases">
+        <span class="sub lab">3.1</span><h3>Fases</h3>
+        <ol class="tl fade">
+          <li><div class="w"><b>01</b><span class="lab mut">Setmanes 1–2</span></div><div><h4>Tema i pregunta</h4><p>Triem l'ull com a punt de partida: privacitat, biometria i el que ens poden treure sense saber-ho. Una experiència pròpia, deixar escanejar l'iris a canvi de criptomonedes, ens fa preguntar què estem entregant.</p></div></li>
+          <li><div class="w"><b>02</b><span class="lab mut">Setmanes 3–5</span></div><div><h4>Investigació i experiment</h4><p>Lectures, referents, casos reals i marc legal. En paral·lel, la web «Gràcies pel teu ull» posa a prova el consentiment de la gent.</p></div></li>
+          <li><div class="w"><b>03</b><span class="lab mut">Setmanes 6–7</span></div><div><h4>Concepte</h4><p>Passem de protegir l'ull a imaginar el pitjor ús possible: un wearable per a la policia que llegeix els ulls i decideix. Les dues prolongacions punxegudes, com unes banyes, en fan la ironia visible.</p></div></li>
+          <li><div class="w"><b>04</b><span class="lab mut">Setmanes 8–10</span></div><div><h4>Prototip</h4><p>Un frontal i dues patilles impresos en 3D, amb una ESP32-CAM al front. Un botó fa la foto, el mòbil rep una notificació i s'obre l'informe. Afegim un mode en directe per veure les lectures en una tauleta.</p></div></li>
+          <li><div class="w"><b>05</b><span class="lab mut">Entrega</span></div><div><h4>Presentació</h4><p>El prototip es presenta de manera performativa: la càmera funciona, però les anàlisis i les conclusions són simulades.</p></div></li>
+        </ol>
+      </section>
+      <section id="p-forma" data-toc="Forma">
+        <span class="sub lab">3.2</span><h3>Forma</h3>
+        <div class="pr fade"><p>Una sola peça frontal que allotja la càmera a l'alçada exacta de la mirada, i dues patilles que l'aguanten al cap. Una de les patilles té un canal per amagar el cable.</p></div>
+        <div class="views fade">
+          <figure><div><img src="img/front.jpg" alt="Vista frontal de la diadema" loading="lazy"></div><figcaption class="cp lab">Frontal</figcaption></figure>
+          <figure><div><img src="img/lateral.jpg" alt="Vista lateral de la diadema" loading="lazy"></div><figcaption class="cp lab">Lateral</figcaption></figure>
+          <figure><div><img src="img/top.jpg" alt="Vista superior de la diadema" loading="lazy"></div><figcaption class="cp lab">Superior</figcaption></figure>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · WEARABLE -->
+<section class="wrap part" id="wearable">
+  <header class="phead">
+    <span class="num">04</span>
+    <div><h2 data-rv><span class="rv"><span>Wearable</span></span></h2>
+    <p class="fade">L'objecte final: una diadema amb una càmera al front que llegeix els ulls de qui tens davant.</p></div>
+  </header>
+  <div class="layout">
+    <aside class="toc"><span class="lab mut">04 · Apartats</span><ol></ol></aside>
+    <div class="body">
+      <section id="w-concepte" data-toc="Concepte">
+        <span class="sub lab">4.1</span><h3>Concepte</h3>
+        <div class="pr fade">
+          <p>IRIDA està pensat per a un futur en què les forces de seguretat fan servir la intel·ligència artificial per donar suport a les seves intervencions. Es col·loca al front i, amb una càmera, captura imatges dels ulls i del rostre de les persones.</p>
+          <p>Imaginem que aquesta tecnologia podria extreure'n l'estat emocional, el cansament, la salut o possibles conductes de risc, relacionant les imatges amb dades biomètriques recollides prèviament. La seva finalitat aparent seria facilitar les decisions policials i prevenir situacions perilloses.</p>
+        </div>
+      </section>
+      <section id="w-funciona" data-toc="Com funciona">
+        <span class="sub lab">4.2</span><h3>Com funciona</h3>
+        <div class="steps fade">
+          <div><b>01</b><h4>Mira</h4><p>La càmera queda a l'alçada de la mirada de qui la porta.</p></div>
+          <div><b>02</b><h4>Prem</h4><p>Un botó al costat fa la foto de la cara.</p></div>
+          <div><b>03</b><h4>Llegeix</h4><p>La diadema localitza l'ull i el fa gran.</p></div>
+          <div><b>04</b><h4>Conclou</h4><p>El mòbil vibra i s'obre l'informe: estat, confiança i conclusió.</p></div>
+        </div>
+        <div class="btns fade"><a class="btn" href="../diadema3d/">Veure en 3D <i>→</i></a><a class="btn acc" href="../web/ull.html?img=img/mostra.jpg&amp;n=03">Veure un informe <i>→</i></a></div>
+      </section>
+      <section id="w-fitxa" data-toc="Fitxa tècnica">
+        <span class="sub lab">4.3</span><h3>Fitxa tècnica</h3>
+        <dl class="fitxa fade">
+          <div><dt class="lab">Mides</dt><dd>180 × 90 × 176 mm</dd></div>
+          <div><dt class="lab">Compartiment</dt><dd>75 × 45 × 30 mm</dd></div>
+          <div><dt class="lab">Càmera</dt><dd>ESP32-CAM · OV3660 · 3 MP</dd></div>
+          <div><dt class="lab">Peces</dt><dd>Frontal i dues patilles, una amb canal per al cable</dd></div>
+          <div><dt class="lab">Material</dt><dd>PLA imprès en 3D, gris</dd></div>
+          <div><dt class="lab">Interacció</dt><dd>Botó, notificació i informe al mòbil</dd></div>
+          <div><dt class="lab">Privacitat</dt><dd>Les fotos només viuen a la memòria de la diadema i s'esborren en apagar-la</dd></div>
         </dl>
-        <div class="btns"><a class="btn" href="../diadema3d/">Veure en 3D <i>→</i></a><a class="btn acc" href="../web/ull.html?img=img/mostra.jpg&amp;n=03">Veure un informe <i>→</i></a></div>
-      </div>
-      <span class="sp"></span>
-    </div>
-    <div class="wrap views">
-      <figure class="fade"><img src="img/front.jpg" alt="Vista frontal" loading="lazy"></figure>
-      <figure class="fade"><img src="img/lateral.jpg" alt="Vista lateral" loading="lazy"></figure>
-      <figure class="fade"><img src="img/top.jpg" alt="Vista superior" loading="lazy"></figure>
-    </div>
-    <div class="wrap steps">
-      <div class="fade"><div class="n">01</div><h4>Mira</h4><p>La càmera queda a l'alçada de la mirada de qui la porta.</p></div>
-      <div class="fade"><div class="n">02</div><h4>Prem</h4><p>Un botó al costat fa la foto de la cara.</p></div>
-      <div class="fade"><div class="n">03</div><h4>Llegeix</h4><p>La diadema localitza l'ull i el fa gran.</p></div>
-      <div class="fade"><div class="n">04</div><h4>Conclou</h4><p>El mòbil vibra i s'obre l'informe.</p></div>
+      </section>
+      <section id="w-galeria" data-toc="Galeria">
+        <span class="sub lab">4.4</span><h3>Galeria</h3>
+        <div class="gal">
+          <figure class="fade"><div class="ph" style="background-image:url(img/posada.jpg)"></div><figcaption class="cp lab">En ús</figcaption></figure>
+          <figure class="fade"><div class="wh"><img src="img/tres.jpg" alt="La diadema en vista de tres quarts" loading="lazy"></div><figcaption class="cp lab">Tres quarts</figcaption></figure>
+        </div>
+      </section>
     </div>
   </div>
 </section>
+</div>
 
-<!-- 04 · REFLEXIÓ -->
-<section>
-  <div class="ch"><div class="bg" style="background-image:url(img/tres.jpg)"></div>
-    <h2 class="tt wrap" data-rv><span class="rv"><span><sup>04</sup>Reflexió</span></span></h2></div>
-  <div class="dark">
-    <div class="wrap cols">
-      <p class="cap">Dues preocupacions</p>
-      <div class="txt fade">
-        <p>IRIDA neix de dues preocupacions que creiem cada cop més relacionades: la facilitat amb què entreguem les nostres dades personals i biomètriques, i la confiança cega que dipositem en la intel·ligència artificial.</p>
-        <p>Ens preocupa imaginar una societat on una persona innocent pugui ser considerada perillosa simplement perquè una màquina interpreta els seus ulls d'una manera determinada. Fins i tot si la tecnologia arribés a obtenir informació molt precisa, això no voldria dir que pogués comprendre les nostres intencions o decidir si som culpables.</p>
-        <p class="dim">No estem en contra de la intel·ligència artificial ni del progrés tecnològic. Qüestionem la facilitat amb què cedim la nostra informació i l'autoritat que atorguem a sistemes les interpretacions dels quals poden tenir conseqüències reals sobre les persones.</p>
+<!-- 05 · REFLEXIÓ -->
+<section class="dk">
+  <div class="wrap part" id="reflexio">
+    <header class="phead">
+      <span class="num">05</span>
+      <div><h2 data-rv><span class="rv"><span>Reflexió</span></span></h2>
+      <p class="fade">Dues preocupacions cada cop més relacionades: la facilitat amb què entreguem les dades i la confiança cega en la intel·ligència artificial.</p></div>
+    </header>
+    <div class="layout">
+      <span></span>
+      <div class="body">
+        <div class="pr fade">
+          <p>Ens preocupa imaginar una societat on una persona innocent pugui ser considerada perillosa simplement perquè una màquina interpreta els seus ulls d'una manera determinada. Fins i tot si la tecnologia arribés a obtenir informació molt precisa, això no voldria dir que pogués comprendre les nostres intencions o decidir si som culpables.</p>
+          <p>El disseny de l'objecte també forma part del discurs. Les dues prolongacions punxegudes, que recorden unes banyes, introdueixen una ironia intencionada: presentem com una innovació beneficiosa allò que podria convertir-se en una amenaça.</p>
+          <p>No estem en contra de la intel·ligència artificial ni del progrés tecnològic. Qüestionem la facilitat amb què cedim la nostra informació i l'autoritat que atorguem a sistemes les interpretacions dels quals poden tenir conseqüències reals sobre les persones.</p>
+        </div>
+        <p class="big fade">Allò que semblava protegir-nos podria ser <em>el nostre propi diable.</em></p>
       </div>
-      <span class="sp"></span>
-    </div>
-    <div class="wrap">
-      <p class="quote disp" data-rv><span class="rv"><span>Allò que semblava</span></span><span class="rv"><span>protegir-nos podria ser</span></span><span class="rv"><span><em>el nostre propi diable.</em></span></span></p>
-    </div>
-    <div class="wrap cols" style="margin-top:clamp(40px,5vw,70px)">
-      <p class="cap">El disseny com a discurs</p>
-      <div class="txt fade"><p>Les dues prolongacions punxegudes, que recorden unes banyes, introdueixen una ironia intencionada. La tecnologia sol associar-se al progrés, però quan entreguem la informació sense qüestionar-ne els usos i confiem en les màquines sense reconèixer-ne els límits, allò que semblava protegir-nos podria convertir-se en el nostre propi diable.</p></div>
-      <span class="sp"></span>
     </div>
   </div>
-</section>
 
-<!-- 05 · TANCAMENT -->
-<section class="end">
-  <div class="wrap">
-    <h2 class="tt" data-rv><span class="rv"><span>Un futur</span></span><span class="rv"><span>que no <em>volem.</em></span></span></h2>
-    <div class="cols">
-      <p class="cap">Conclusió</p>
-      <div class="txt fade"><p>IRIDA és un producte que hem dissenyat per qüestionar la seva pròpia existència. Representa un futur que no volem assolir, però que ens convida a reflexionar sobre decisions que ja estem prenent avui.</p><p>Potser hauríem de començar a qüestionar-nos què estem entregant a la tecnologia, abans de permetre que sigui ella qui decideixi qui som.</p></div>
-      <span class="sp"></span>
+  <!-- TANCAMENT -->
+  <div class="wrap end">
+    <h2 data-rv><span class="rv"><span>Un futur</span></span><span class="rv"><span>que no <em>volem.</em></span></span></h2>
+    <div class="pr fade">
+      <p>IRIDA és un producte que hem dissenyat per qüestionar la seva pròpia existència. Representa un futur que no volem assolir, però que ens convida a reflexionar sobre decisions que ja estem prenent avui.</p>
+      <p>Potser hauríem de començar a qüestionar-nos què estem entregant a la tecnologia, abans de permetre que sigui ella qui decideixi qui som.</p>
     </div>
-    <footer class="foot cap">
+    <footer class="foot lab">
       <span>IRIDA<br>Wearable especulatiu</span>
       <span>Xavi Baró<br>Nil Solà</span>
       <span><a href="../web/">Web d'IRIDA</a><br><a href="../diadema3d/">Model 3D</a></span>
       <span><a href="#top">Tornar a dalt ↑</a><br>ELISAVA · DATA 2026</span>
     </footer>
-    <p class="cap credit">Cap del maniquí: escaneig de Lee Perry-Smith (Infinite Realities), llicència CC BY 3.0.</p>
+    <p class="credit">Cap del maniquí: escaneig de Lee Perry-Smith (Infinite Realities), llicència CC BY 3.0.</p>
   </div>
 </section>
 </main>
@@ -480,6 +710,20 @@ new IntersectionObserver(([e])=>document.body.classList.toggle('away',!e.isInter
 /* aparicions */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
 document.querySelectorAll('[data-rv],.fade').forEach(el=>io.observe(el));
+
+/* índex lateral de cada part: es construeix sol i marca on ets */
+const tocs=[];
+document.querySelectorAll('.part').forEach(part=>{
+  const ol=part.querySelector('.toc ol');if(!ol)return;
+  const n=parseInt(part.querySelector('.num').textContent,10);
+  part.querySelectorAll('[data-toc]').forEach((s,i)=>{
+    const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('b'),t=document.createElement('span');
+    a.href='#'+s.id;b.textContent=n+'.'+(i+1);t.textContent=s.dataset.toc;a.append(b,t);li.append(a);ol.append(li);tocs.push([s,a])});
+});
+function mark(){const y=innerHeight*.35;let cur=null;
+  for(const [s,a] of tocs){const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y)cur=a}
+  for(const [,a] of tocs)a.classList.toggle('on',a===cur)}
+addEventListener('scroll',mark,{passive:true});mark();
 }</script>
 
 <!-- scroll suau a tota la pàgina -->
