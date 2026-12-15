@@ -565,7 +565,7 @@ const P=[
   {x:-2.6,y:0,z:0,s:1,yaw:-3*PI-.6,tilt:1,head:0},  // fora de la pantalla
   {x:.5,y:0,z:0,s:1,yaw:-.6,tilt:1,head:0},          // 01 la pregunta
   {x:-.5,y:0,z:0,s:1,yaw:.6,tilt:1,head:0},          // 02 el futur
-  {x:.5,y:85,z:0,s:.82,yaw:-.55,tilt:0,head:1},      // 03 càmera al front: sobre el maniquí
+  {x:.5,y:25,z:0,s:.85,yaw:-.55,tilt:0,head:1},      // 03 càmera al front: sobre el maniquí
   {x:0,y:60,z:0,s:0,yaw:.3,tilt:.4,head:0},          // 04 llegeix: s'encongeix i deixa lloc a l'escàner
   {x:-.4,y:60,z:0,s:0,yaw:-.3,tilt:.4,head:0},       // 05 veredicte: deixa lloc al mòbil
   {x:-.5,y:20,z:60,s:1.05,yaw:1.05,tilt:.5,head:0},  // 06 banyes
@@ -680,7 +680,7 @@ R.setAnimationLoop(()=>{
   pS+=(p-pS)*(window.lenis?.3:.1);
   const q=poseAt(pS),e=ss(0,T0,pS);
   const x=q.x*halfW*.85,yw=wave(x,0,t);
-  const y=q.y+58+yw*lerp(.3,1,q.tilt)+Math.sin(t*1.6)*5*lerp(.4,1,q.tilt);
+  const y=q.y+(port?15*q.head:0)+58+yw*lerp(.3,1,q.tilt)+Math.sin(t*1.6)*5*lerp(.4,1,q.tilt);
   const slope=(wave(x+4,0,t)-wave(x-4,0,t))/8;
   holder.position.set(x,y,q.z);holder.scale.setScalar(Math.max(q.s,1e-3));
   holder.rotation.set((.18+Math.sin(t*1.1)*.04)*lerp(.3,1,q.tilt),q.yaw+Math.sin(t*.7)*.12*q.tilt,Math.atan(slope)*.8*q.tilt+(1-e)*.35);
