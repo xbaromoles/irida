@@ -146,12 +146,45 @@ body.away .tab{transform:none}
 }
 
 /* 0b · la diadema entra flotant per sobre d'una tela de punts */
-.vol{position:relative;height:330vh;background:var(--black)}
+.vol{position:relative;height:760vh;background:var(--black)}
 .vol .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .vol canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .vol .lbl{position:absolute;left:var(--gut);right:var(--gutR);bottom:calc(28px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:20px;color:var(--bone);opacity:0;transform:translateY(12px);transition:opacity .7s var(--ease),transform .7s var(--ease);pointer-events:none}
 .vol .lbl.on{opacity:1;transform:none}
 .vol .lbl b{color:var(--acc);font-weight:700}
+
+/* textos que expliquen IRIDA mentre la diadema flota */
+.beat{position:absolute;top:50%;width:min(36vw,520px);transform:translateY(-50%);pointer-events:none}
+.beat.l{left:var(--gut)}.beat.r{right:var(--gutR)}
+.beat .n{display:block;color:var(--acc);margin-bottom:18px}
+.beat h3{font-family:var(--title);font-weight:900;text-transform:uppercase;font-size:clamp(54px,6.4vw,112px);line-height:.84;letter-spacing:-.005em;color:var(--bone)}
+.beat h3,.beat p{text-shadow:0 0 24px var(--black),0 0 8px var(--black)}
+.beat p{margin-top:22px;font-size:clamp(16px,1.35vw,20px);line-height:1.5;color:rgba(232,227,218,.72);max-width:38ch}
+.beat .n,.beat h3,.beat p{opacity:0;transform:translateY(28px);transition:opacity .6s var(--ease),transform .8s var(--ease)}
+.beat.on .n{opacity:1;transform:none}
+.beat.on h3{opacity:1;transform:none;transition-delay:.08s}
+.beat.on p{opacity:1;transform:none;transition-delay:.18s}
+.beat:not(.on) *{transition-delay:0s!important;transition-duration:.35s}
+.prog{position:absolute;left:50%;bottom:calc(32px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:grid;grid-auto-flow:column;gap:10px;opacity:0;transition:opacity .5s}
+.prog.on{opacity:1}
+.prog i{display:block;width:6px;height:6px;border-radius:50%;background:rgba(232,227,218,.25);transition:background .3s,transform .3s}
+.prog i.on{background:var(--acc);transform:scale(1.4)}
+.pin{position:absolute;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .5s;will-change:transform}
+.pin.on{opacity:1}
+.pin i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--acc);animation:pulse 1.8s infinite}
+.pin s{position:absolute;left:0;top:0;width:130px;height:1.5px;background:var(--acc);transform-origin:0 0;transform:rotate(-52deg)}
+.pin span{position:absolute;left:84px;top:-118px;white-space:nowrap;color:var(--acc)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(63,191,133,.6)}100%{box-shadow:0 0 0 14px rgba(63,191,133,0)}}
+@media (max-aspect-ratio:4/5){
+  .beat,.beat.l,.beat.r{left:var(--gut);right:var(--gutR);width:auto;top:auto;bottom:calc(30px + env(safe-area-inset-bottom,0px));transform:none}
+  .beat h3{font-size:clamp(46px,13vw,72px)}
+  .beat p{font-size:15px;margin-top:14px}
+  .beat .n{margin-bottom:10px}
+  .pin s{left:0;width:70px;transform:rotate(-90deg)}
+  .pin span{left:-95px;top:-96px}
+  .prog{top:calc(78px + env(safe-area-inset-top,0px));bottom:auto}
+}
+@media (prefers-reduced-motion:reduce){.pin i{animation:none}}
 </style>
 </head>
 <body>
@@ -171,6 +204,13 @@ body.away .tab{transform:none}
 <section class="vol" id="vol" aria-label="La diadema Tercer ull entra flotant">
   <div class="stick">
     <canvas id="vc"></canvas>
+    <div class="beat l" data-side="1"><span class="n cap">01 · Què és IRIDA</span><h3>L'ull com a dada.</h3><p>IRIDA és un projecte de disseny crític sobre una de les dades més íntimes que tenim, i la que menys protegim: el nostre ull.</p></div>
+    <div class="beat r" data-side="-1"><span class="n cap">02 · Què diu</span><h3>Diu més del que creus.</h3><p>L'iris és irrepetible i no canvia en tota la vida. La pupil·la es dilata amb l'emoció sense que la puguem controlar. I una foto de la retina permet estimar l'edat.</p></div>
+    <div class="beat l" data-side="1"><span class="n cap">03 · Qui el vol</span><h3>Ja ens el demanen.</h3><p>Desbloquegem el mòbil amb la cara, passem aeroports amb escàners i provem ulleres que segueixen la mirada. I el 91 % acceptem les condicions sense llegir-les.</p></div>
+    <div class="beat r" data-side="-1"><span class="n cap">04 · L'objecte</span><h3>El Tercer ull.</h3><p>Una diadema amb una càmera al front, a l'alçada exacta de la mirada. Prems el botó, fotografia l'ull de qui tens davant i al mòbil t'arriba un informe del seu estat.</p></div>
+    <div class="beat l" data-side="1"><span class="n cap">05 · Per què</span><h3>Fet per incomodar.</h3><p>L'informe és inventat. La pregunta, no: sabem què entreguem quan algú ens mira als ulls?</p></div>
+    <div class="prog" id="prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="pin" id="pin" aria-hidden="true"><i></i><s></s><span class="cap">Càmera ESP32-CAM · 3 MP</span></div>
     <div class="lbl cap" id="vlbl"><span>Diadema amb càmera <b>·</b> ESP32-CAM</span><span>180 × 90 × 176 mm</span></div>
   </div>
 </section>
@@ -386,17 +426,19 @@ if(window.DIADEMA_B64){const b=atob(window.DIADEMA_B64),u=new Uint8Array(b.lengt
 else L.load('../diadema3d/diadema.glb',use);
 
 /* ---- mides i càmera ---- */
-let halfW=300;
+let halfW=300,port=false;
 function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;
   const vis=cam.aspect<.8?300:520;            // amplada visible (en mm) al centre
   const d=vis/(2*Math.tan(THREE.MathUtils.degToRad(15))*cam.aspect);
-  cam.position.set(0,d*.2,d);cam.lookAt(0,38,0);cam.updateProjectionMatrix();
+  cam.position.set(0,d*.2,d);cam.lookAt(0,cam.aspect<.8?-55:38,0);port=cam.aspect<.8;cam.updateProjectionMatrix();
   halfW=vis/2;U.uS.value=Math.min(devicePixelRatio,2)*(cam.aspect<.8?.8:1)}
 addEventListener('resize',size);size();
 
 /* ---- scroll → recorregut ---- */
 const clamp=v=>Math.min(1,Math.max(0,v)),ease=t=>1-Math.pow(1-t,3);
-let pS=0,on=false;
+let pS=0,on=false,xo=0,yaw=-.55;
+const beats=[...sec.querySelectorAll('.beat')],prog=document.getElementById('prog'),dots=[...prog.children],pin=document.getElementById('pin');
+const YAW=[-.7,.6,-.6,-.12,.5],LENS=new THREE.Vector3(0,25.5,88);
 new IntersectionObserver(([e])=>{on=e.isIntersecting},{rootMargin:'100px'}).observe(sec);
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clk=new THREE.Clock();let t=0;
@@ -405,15 +447,25 @@ R.setAnimationLoop(()=>{
   const dt=Math.min(clk.getDelta(),.05);t+=reduce?dt*.25:dt;U.uT.value=t;
   const r=sec.getBoundingClientRect(),p=clamp(-r.top/(r.height-innerHeight));
   pS+=(p-pS)*.09;
-  // 0 → .7 : entra des de l'esquerra, girant, cavalcant la tela ; .7 → 1 : es queda al centre
-  const e=ease(clamp(pS/.7));
-  const x=THREE.MathUtils.lerp(-halfW*1.9-160,0,e);
+  // 0 → .16 entra des de l'esquerra girant ; .16 → .86 cinc textos ; .86 → 1 fitxa
+  const e=ease(clamp(pS/.16));
+  const bi=pS<.16||pS>=.86?-1:Math.floor((pS-.16)/.14);
+  beats.forEach((b,i)=>b.classList.toggle('on',i===bi));
+  dots.forEach((d,i)=>d.classList.toggle('on',i===bi));prog.classList.toggle('on',bi>=0);
+  const side=bi>=0&&!port?+beats[bi].dataset.side:0;
+  xo+=(side*halfW*.42-xo)*.05;
+  yaw+=((bi>=0?YAW[bi]:-.55+Math.sin(t*.4)*.4)-yaw)*.04;
+  const x=THREE.MathUtils.lerp(-halfW*1.9-160,0,e)+xo;
   const y=wave(x,0,t)+58+Math.sin(t*1.6)*5;
   const slope=(wave(x+4,0,t)-wave(x-4,0,t))/8;
   holder.position.set(x,y,0);
-  holder.rotation.set(.18+Math.sin(t*1.1)*.04,(1-e)*-Math.PI*3-.55+clamp((pS-.7)/.3)*.9,Math.atan(slope)*.8+(1-e)*.35);
+  holder.rotation.set(.18+Math.sin(t*1.1)*.04,(1-e)*-Math.PI*3+yaw+Math.sin(t*.7)*.12,Math.atan(slope)*.8+(1-e)*.35);
   holder.visible=!!model;U.uP.value.set(x,y,0);
-  lbl.classList.toggle('on',pS>.62);
+  lbl.classList.toggle('on',pS>.88);
+  // l'etiqueta de la càmera segueix la lent
+  if(bi===3&&model){holder.updateMatrixWorld();const v=LENS.clone().applyMatrix4(holder.matrixWorld).project(cam);
+    pin.style.transform=`translate(${(v.x*.5+.5)*cv.clientWidth}px,${(-v.y*.5+.5)*cv.clientHeight}px)`;pin.classList.add('on')}
+  else pin.classList.remove('on');
   R.render(sc,cam);
 });
 </script>
