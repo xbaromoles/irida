@@ -120,6 +120,7 @@ body.away .tab{transform:none}
 /* tancament */
 .end{background:var(--black);color:var(--bone);padding-top:clamp(90px,10vw,160px)}
 .end h2{font-size:clamp(70px,13.5vw,240px)}
+.credit{opacity:.4;padding:0 0 28px;font-weight:500;letter-spacing:.04em;text-transform:none}
 .end h2 em{font-style:normal;color:var(--acc)}
 .end .cols{margin-top:clamp(40px,5vw,70px)}
 .foot{margin-top:clamp(90px,10vw,150px);border-top:1.5px solid var(--bone);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-top:16px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 30px)}
@@ -145,46 +146,96 @@ body.away .tab{transform:none}
   .ch h2{font-size:13.5vw}
 }
 
-/* 0b · la diadema entra flotant per sobre d'una tela de punts */
-.vol{position:relative;height:900vh;background:var(--black)}
+/* 0b · seqüència 3D: la diadema entra flotant sobre una tela de punts i explica IRIDA */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.vol{position:relative;height:1150vh;background:var(--black)}
 .vol .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.vol canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.vol .lbl{position:absolute;left:var(--gut);right:var(--gutR);bottom:calc(28px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:20px;color:var(--bone);opacity:0;transform:translateY(12px);transition:opacity .7s var(--ease),transform .7s var(--ease);pointer-events:none}
-.vol .lbl.on{opacity:1;transform:none}
+.vol canvas.gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vol .lbl{position:absolute;left:var(--gut);right:var(--gutR);bottom:calc(28px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:20px;color:var(--bone);opacity:0;pointer-events:none}
 .vol .lbl b{color:var(--acc);font-weight:700}
 
-/* textos que expliquen IRIDA mentre la diadema flota */
-.beat{position:absolute;top:50%;width:min(36vw,520px);transform:translateY(-50%);pointer-events:none}
+/* textos (es mouen amb l'scroll) */
+.beat{position:absolute;top:50%;width:min(44vw,700px);transform:translateY(-50%);pointer-events:none;visibility:hidden}
 .beat.l{left:var(--gut)}.beat.r{right:var(--gutR)}
-.beat .n{display:block;color:var(--acc);margin-bottom:18px}
-.beat h3{font-family:var(--title);font-weight:900;text-transform:uppercase;font-size:clamp(54px,6.4vw,112px);line-height:.84;letter-spacing:-.005em;color:var(--bone)}
-.beat h3,.beat p{text-shadow:0 0 24px var(--black),0 0 8px var(--black)}
-.beat p{margin-top:22px;font-size:clamp(16px,1.35vw,20px);line-height:1.5;color:rgba(232,227,218,.72);max-width:38ch}
-.beat .n,.beat h3,.beat p{opacity:0;transform:translateY(28px);transition:opacity .6s var(--ease),transform .8s var(--ease)}
-.beat.on .n{opacity:1;transform:none}
-.beat.on h3{opacity:1;transform:none;transition-delay:.08s}
-.beat.on p{opacity:1;transform:none;transition-delay:.18s}
-.beat:not(.on) *{transition-delay:0s!important;transition-duration:.35s}
+.beat>*{display:block;opacity:0;will-change:transform,opacity,filter}
+.beat .n{color:var(--acc);margin-bottom:22px;font-size:13px}
+.beat h3{font-family:var(--title);font-weight:900;text-transform:uppercase;font-size:clamp(68px,8vw,156px);line-height:.84;letter-spacing:-.005em;color:var(--bone)}
+.beat p{margin-top:26px;font-size:clamp(19px,1.75vw,27px);line-height:1.42;color:rgba(232,227,218,.88);max-width:30ch}
+.beat h3,.beat p{text-shadow:0 0 30px var(--black),0 0 10px var(--black)}
 .prog{position:absolute;left:50%;bottom:calc(32px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:grid;grid-auto-flow:column;gap:10px;opacity:0;transition:opacity .5s}
 .prog.on{opacity:1}
 .prog i{display:block;width:6px;height:6px;border-radius:50%;background:rgba(232,227,218,.25);transition:background .3s,transform .3s}
 .prog i.on{background:var(--acc);transform:scale(1.4)}
-.pin{position:absolute;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .5s;will-change:transform}
-.pin.on{opacity:1}
-.pin i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--acc);animation:pulse 1.8s infinite}
+
+/* etiqueta que segueix un punt del model */
+.pin{position:absolute;left:0;top:0;pointer-events:none;opacity:0;will-change:transform,opacity}
+.pin i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--acc);animation:pulse 1.8s infinite}
 .pin s{position:absolute;left:0;top:0;width:130px;height:1.5px;background:var(--acc);transform-origin:0 0;transform:rotate(-52deg)}
-.pin span{position:absolute;left:84px;top:-118px;white-space:nowrap;color:var(--acc)}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(63,191,133,.6)}100%{box-shadow:0 0 0 14px rgba(63,191,133,0)}}
+.pin span{position:absolute;left:84px;top:-128px;white-space:nowrap;color:var(--acc);font-size:13px;background:rgba(14,14,13,.8);padding:5px 8px 4px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(63,191,133,.6)}100%{box-shadow:0 0 0 16px rgba(63,191,133,0)}}
+
+/* «Llegeix els teus ulls»: escàner */
+.scn{position:absolute;top:50%;left:calc(var(--gut) + 2vw);width:min(46vw,76vh);aspect-ratio:1;opacity:0;pointer-events:none;will-change:transform,opacity}
+.scn canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:radial-gradient(closest-side,#000 58%,transparent 100%);mask:radial-gradient(closest-side,#000 58%,transparent 100%)}
+.scn svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#sSc{filter:drop-shadow(0 0 3px #3FBF85) drop-shadow(0 0 8px rgba(63,191,133,.7))}
+.tg{position:absolute;color:var(--acc);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;opacity:0}
+.tg b{display:block;margin-top:6px;color:var(--bone);font-family:var(--title);font-weight:900;font-size:clamp(28px,2.7vw,46px);letter-spacing:0;line-height:.9;font-variant-numeric:tabular-nums}
+.tg.a{left:-2%;top:4%}.tg.b{right:-2%;top:4%;text-align:right}.tg.c{left:-2%;bottom:4%}.tg.d{right:-2%;bottom:4%;text-align:right}
+.scn .done{position:absolute;left:50%;bottom:-4%;transform:translateX(-50%);background:var(--acc);color:var(--black);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:9px 14px 8px;white-space:nowrap;opacity:0}
+
+/* «Un veredicte al mòbil»: iPhone amb l'informe */
+.phone{position:absolute;top:50%;right:calc(var(--gutR) + 6vw);height:min(82vh,780px);aspect-ratio:9/19.5;opacity:0;pointer-events:none;border-radius:15%/7%;background:#0b0b0b;padding:2.4%;box-shadow:inset 0 0 0 1.5px #5a5a57,0 0 0 2px #1b1b1a,0 50px 120px rgba(0,0,0,.7);will-change:transform,opacity}
+.scr{position:relative;height:100%;border-radius:12.5%/5.8%;background:#050505;overflow:hidden;container-type:inline-size;color:#f5f5f2;font-family:var(--sans)}
+.p-isl{position:absolute;z-index:5;top:2.8cqw;left:50%;width:30cqw;height:8.6cqw;margin-left:-15cqw;border-radius:5cqw;background:#000}
+.p-sb{display:flex;justify-content:space-between;align-items:center;height:14cqw;padding:3cqw 8cqw 0 10cqw;font-weight:700;font-size:4.2cqw}
+.p-sb i{display:block;width:7cqw;height:3.4cqw;border-radius:1cqw;border:.5cqw solid #f5f5f2;padding:.4cqw}
+.p-sb i::after{content:"";display:block;height:100%;width:70%;background:#f5f5f2;border-radius:.4cqw}
+.p-nt{position:absolute;z-index:4;top:14cqw;left:3.5cqw;right:3.5cqw;display:flex;gap:3cqw;align-items:center;padding:3.6cqw;border-radius:6cqw;background:rgba(62,62,60,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0}
+.p-nt .ico{flex:none;width:10.5cqw;height:10.5cqw;border-radius:2.6cqw;background:var(--acc);color:#050505;display:grid;place-items:center;font-family:var(--title);font-weight:900;font-size:6.5cqw}
+.p-nt div{flex:1;font-size:3.7cqw;line-height:1.3}
+.p-nt b{font-weight:700}.p-nt div>span{float:right;opacity:.6}
+.p-app{padding:1cqw 6cqw}
+.p-app .it{opacity:0}
+.p-top{display:flex;justify-content:space-between;align-items:center;padding:1cqw 0 3cqw;border-bottom:1px solid #1d1d1c;font-size:3cqw;letter-spacing:.12em;text-transform:uppercase;color:#8d8d89}
+.p-top b{font-family:var(--title);font-weight:900;font-size:5.6cqw;letter-spacing:.06em;color:#f5f5f2}
+.p-top i{display:inline-block;width:1.8cqw;height:1.8cqw;border-radius:50%;background:var(--acc);margin-right:1.6cqw;box-shadow:0 0 2cqw var(--acc)}
+.p-eye{position:relative;margin-top:3.5cqw;aspect-ratio:1.6;border-radius:1.4cqw;overflow:hidden;background:#000}
+.p-eye canvas{width:100%;height:100%;object-fit:cover;display:block}
+.p-eye span{position:absolute;left:0;right:0;top:0;height:.5cqw;background:var(--acc);box-shadow:0 0 3cqw 1cqw rgba(63,191,133,.6);animation:psw 1.8s ease-in-out infinite alternate}
+@keyframes psw{to{top:calc(100% - .5cqw)}}
+.p-id{display:flex;justify-content:space-between;padding:2.6cqw 0;border-bottom:1px solid #1d1d1c;font-size:3cqw;letter-spacing:.12em;text-transform:uppercase;color:#8d8d89}
+.p-id b{color:#f5f5f2;font-weight:700}
+.p-lb{display:block;font-size:2.7cqw;letter-spacing:.12em;text-transform:uppercase;color:#8d8d89}
+.p-mood{padding-top:4.5cqw}
+.p-st{font-family:var(--title);font-weight:900;text-transform:uppercase;font-size:20cqw;line-height:.85;margin-top:2cqw}
+.p-cf{display:flex;align-items:center;gap:3cqw;margin-top:3cqw}
+.p-cf .tr{flex:1;height:1.8cqw;border-radius:1cqw;background:#1a1a19;overflow:hidden}
+.p-cf .tr i{display:block;height:100%;width:0;background:var(--acc)}
+.p-cf b{font-family:var(--title);font-weight:900;font-size:7cqw;font-variant-numeric:tabular-nums}
+.p-gr{display:grid;grid-template-columns:1fr 1fr;margin-top:4cqw;border-top:1px solid #2b2b29}
+.p-gr div{padding:3cqw 0;border-bottom:1px solid #1a1a19}
+.p-gr div:nth-child(odd){border-right:1px solid #1a1a19;padding-right:3cqw}
+.p-gr div:nth-child(even){padding-left:3cqw}
+.p-gr b{display:block;margin-top:1.4cqw;font-family:var(--title);font-weight:900;text-transform:uppercase;font-size:6.4cqw}
+.p-co{margin-top:4cqw}
+.p-co p{margin-top:1.6cqw;font-size:3.7cqw;line-height:1.4}
+.p-co .p-lb+p+.p-lb{margin-top:2.4cqw;color:#5d5d5a}
+
 @media (max-aspect-ratio:4/5){
-  .beat,.beat.l,.beat.r{left:var(--gut);right:var(--gutR);width:auto;top:auto;bottom:calc(30px + env(safe-area-inset-bottom,0px));transform:none}
-  .beat h3{font-size:clamp(46px,13vw,72px)}
-  .beat p{font-size:15px;margin-top:14px}
-  .beat .n{margin-bottom:10px}
+  .beat,.beat.l,.beat.r{left:var(--gut);right:var(--gutR);width:auto;top:auto;bottom:calc(64px + env(safe-area-inset-bottom,0px));transform:none}
+  .beat h3{font-size:clamp(50px,14.5vw,84px)}
+  .beat p{font-size:17px;margin-top:14px;max-width:none}
+  .beat .n{margin-bottom:12px;font-size:12px}
+  .prog{bottom:calc(26px + env(safe-area-inset-bottom,0px))}
   .pin s{left:0;width:70px;transform:rotate(90deg)}
   .pin span{left:-95px;top:80px}
-  .prog{top:calc(78px + env(safe-area-inset-top,0px));bottom:auto}
+  .scn{left:50%;top:calc(70px + env(safe-area-inset-top,0px));width:min(90vw,46vh)}
+  .tg{font-size:10px}.tg b{font-size:24px}
+  .phone{left:50%;right:auto;top:calc(64px + env(safe-area-inset-top,0px));height:min(48vh,440px)}
 }
-@media (prefers-reduced-motion:reduce){.pin i{animation:none}}
+@media (prefers-reduced-motion:reduce){.pin i,.p-eye span{animation:none}}
 </style>
 </head>
 <body>
@@ -200,18 +251,52 @@ body.away .tab{transform:none}
   <div class="band"><h1 id="t">IRIDA</h1></div>
 </header>
 
-<!-- 0b · LA DIADEMA ENTRA (3D, mogut per l'scroll) -->
-<section class="vol" id="vol" aria-label="La diadema IRIDA entra flotant">
+<!-- 0b · SEQÜÈNCIA 3D (mogut per l'scroll) -->
+<section class="vol" id="vol" aria-label="Què és IRIDA, explicat amb la diadema en 3D">
   <div class="stick">
-    <canvas id="vc"></canvas>
+    <canvas class="gl" id="vc"></canvas>
+
+    <div class="scn" id="scn" aria-hidden="true">
+      <canvas id="eyeC" width="760" height="760"></canvas>
+      <svg viewBox="0 0 100 100" fill="none">
+        <g id="sTk" stroke="rgba(232,227,218,.4)" stroke-width=".25"></g>
+        <circle id="sRt" cx="50" cy="50" r="40" stroke="#3FBF85" stroke-width=".35" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" transform="rotate(-90 50 50)"/>
+        <path id="sBr" d="M10 31v-7h7M90 31v-7h-7M10 69v7h7M90 69v7h-7" stroke="#e8e3da" stroke-width=".3"/>
+        <circle id="sIr" cx="50" cy="50" r="20.6" stroke="#3FBF85" stroke-width=".45" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" transform="rotate(-90 50 50)"/>
+        <circle id="sPu" cx="50" cy="50" r="8" stroke="#e8e3da" stroke-width=".3" stroke-dasharray="1 1"/>
+        <path id="sCr" d="M50 2v8M50 90v8M2 50h8M90 50h8" stroke="#3FBF85" stroke-width=".35"/>
+        <g id="sSc"><rect x="6" y="-.2" width="88" height=".4" fill="#3FBF85"/></g>
+      </svg>
+      <div class="tg a">Pupil·la<b id="tPu">3,0 mm</b></div>
+      <div class="tg b">Dilatació<b id="tDi">+0 %</b></div>
+      <div class="tg c">Mirada<b id="tMi">—</b></div>
+      <div class="tg d">Iris ID<b id="tId">——</b></div>
+      <div class="done">Lectura completa · estat: nerviós</div>
+    </div>
+
+    <div class="phone" id="phone" aria-hidden="true"><div class="scr">
+      <div class="p-isl"></div>
+      <div class="p-sb"><span>14:32</span><i></i></div>
+      <div class="p-nt" id="pNt"><span class="ico">I</span><div><b>IRIDA</b><span>ara</span><p>Nova lectura · Subjecte #0417</p></div></div>
+      <div class="p-app">
+        <div class="it p-top"><b>IRIDA</b><span><i></i>Analitzat</span></div>
+        <div class="it p-eye"><canvas id="pEye" width="480" height="300"></canvas><span></span></div>
+        <div class="it p-id"><span>Subjecte <b>#0417</b></span><span>14:32</span></div>
+        <div class="it p-mood"><span class="p-lb">Anàlisi especulativa · Estat detectat</span><div class="p-st">Nerviós</div><div class="p-cf"><div class="tr"><i id="pBar"></i></div><b id="pNum">0 %</b></div></div>
+        <div class="it p-gr"><div><span class="p-lb">Pupil·les</span><b>Dilatades</b></div><div><span class="p-lb">Mirada</span><b>Esquiva</b></div><div><span class="p-lb">Cansament</span><b>Mitjà</b></div><div><span class="p-lb">Tensió facial</span><b>Elevada</b></div></div>
+        <div class="it p-co"><span class="p-lb">Conclusió operativa</span><p>Signes aparents de tensió. Possible inquietud davant la presència policial.</p><span class="p-lb">Resultat simulat · no és una avaluació real</span></div>
+      </div>
+    </div></div>
+
     <div class="beat l" data-side="1"><span class="n cap">01 · La pregunta</span><h3>I si decidís ella?</h3><p>I si la tecnologia deixés de ser una ajuda per convertir-se en qui decideix?</p></div>
     <div class="beat r" data-side="-1"><span class="n cap">02 · El futur</span><h3>Un futur policial.</h3><p>IRIDA és un wearable especulatiu per a un futur en què les forces de seguretat fan servir la intel·ligència artificial per donar suport a les seves intervencions.</p></div>
-    <div class="beat l" data-side="1" data-pin="cam"><span class="n cap">03 · L'objecte</span><h3>Una càmera al front.</h3><p>Es col·loca al front i, amb una càmera, captura imatges dels ulls i del rostre de les persones.</p></div>
+    <div class="beat l" data-side="1"><span class="n cap">03 · L'objecte</span><h3>Una càmera al front.</h3><p>Es col·loca al front i, amb una càmera, captura imatges dels ulls i del rostre de les persones.</p></div>
     <div class="beat r" data-side="-1"><span class="n cap">04 · La lectura</span><h3>Llegeix els teus ulls.</h3><p>Estat emocional, cansament, salut o possibles conductes de risc, relacionant les imatges amb dades biomètriques recollides prèviament.</p></div>
     <div class="beat l" data-side="1"><span class="n cap">05 · El veredicte</span><h3>Un veredicte al mòbil.</h3><p>L'agent rep paràmetres oculars, un estat detectat, un percentatge de confiança i una conclusió sobre la possible actitud de la persona.</p></div>
-    <div class="beat r" data-side="-1" data-pin="horn"><span class="n cap">06 · La forma</span><h3>Dues banyes.</h3><p>Les dues prolongacions punxegudes recorden unes banyes: una ironia intencionada. Presentem com una innovació beneficiosa allò que podria convertir-se en una amenaça.</p></div>
+    <div class="beat r" data-side="-1"><span class="n cap">06 · La forma</span><h3>Dues banyes.</h3><p>Les dues prolongacions punxegudes recorden unes banyes: una ironia intencionada. Presentem com una innovació beneficiosa allò que podria convertir-se en una amenaça.</p></div>
+
     <div class="prog" id="prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="pin" id="pin" aria-hidden="true"><i></i><s></s><span class="cap" id="pint">Càmera ESP32-CAM · 3 MP</span></div>
+    <div class="pin" id="pin" aria-hidden="true"><i></i><s></s><span class="cap" id="pint"></span></div>
     <div class="lbl cap" id="vlbl"><span>La càmera funciona <b>·</b> l'anàlisi és simulada</span><span>180 × 90 × 176 mm</span></div>
   </div>
 </section>
@@ -377,11 +462,12 @@ body.away .tab{transform:none}
       <span><a href="../web/">Web d'IRIDA</a><br><a href="../diadema3d/">Model 3D</a></span>
       <span><a href="#top">Tornar a dalt ↑</a><br>ELISAVA · DATA 2026</span>
     </footer>
+    <p class="cap credit">Cap del maniquí: escaneig de Lee Perry-Smith (Infinite Realities), llicència CC BY 3.0.</p>
   </div>
 </section>
 </main>
 
-<script>
+<script>{
 /* «IRIDA» omple l'alçada de la franja negra (sense passar-se de l'amplada) */
 const t=document.getElementById('t'),band=t.parentElement;
 function fit(){t.style.fontSize='100px';const r=t.getBoundingClientRect();
@@ -394,43 +480,51 @@ new IntersectionObserver(([e])=>document.body.classList.toggle('away',!e.isInter
 /* aparicions */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
 document.querySelectorAll('[data-rv],.fade').forEach(el=>io.observe(el));
-</script>
+}</script>
 
+<!-- scroll suau a tota la pàgina -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script>
+try{if(window.Lenis&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const l=new Lenis({lerp:.085,anchors:true});window.lenis=l;
+  (function f(t){l.raf(t);requestAnimationFrame(f)})(0);
+}}catch(e){}
+</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
-const sec=document.getElementById('vol'),cv=document.getElementById('vc'),lbl=document.getElementById('vlbl');
+const $=id=>document.getElementById(id);
+const clamp=v=>Math.min(1,Math.max(0,v)),lerp=(a,b,t)=>a+(b-a)*t;
+const ss=(a,b,v)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t)};
+const sec=$('vol'),cv=$('vc'),lbl=$('vlbl');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- escena ---------- */
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
 R.setPixelRatio(Math.min(devicePixelRatio,2));
-R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.1;
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.1;R.localClippingEnabled=true;
 const sc=new THREE.Scene();
 sc.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
 const key=new THREE.DirectionalLight(0xfff4e6,1.4);key.position.set(-200,300,260);sc.add(key);
 const rim=new THREE.DirectionalLight(0x9fe8c6,.8);rim.position.set(260,80,-200);sc.add(rim);
 const cam=new THREE.PerspectiveCamera(30,1,1,6000);
 
-/* ---- la tela: una franja de punts que ondula (mateixa fórmula a la GPU i aquí) ---- */
+/* ---------- la tela de punts (mateixa ona a la GPU i aquí) ---------- */
 const W=1300,COLS=300,ROWS=26,DEPTH=200;
-function wave(x,z,t){
-  return 34*Math.sin(x*.0055+t*.9)+15*Math.sin(x*.016-t*1.3+z*.02)+6*Math.sin(z*.045+t*1.7+x*.011)-x*.045;
-}
+function wave(x,z,t){return 34*Math.sin(x*.0055+t*.9)+15*Math.sin(x*.016-t*1.3+z*.02)+6*Math.sin(z*.045+t*1.7+x*.011)-x*.045}
 const pos=new Float32Array(COLS*ROWS*3);let k=0;
-for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){
-  pos[k++]=-W+2*W*i/(COLS-1);pos[k++]=0;pos[k++]=-DEPTH/2+DEPTH*j/(ROWS-1);
-}
-const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){pos[k++]=-W+2*W*i/(COLS-1);pos[k++]=0;pos[k++]=-DEPTH/2+DEPTH*j/(ROWS-1)}
+const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
 const U={uT:{value:0},uP:{value:new THREE.Vector3(-9999,0,0)},uS:{value:1},uC:{value:new THREE.Color(0xe8e3da)},uA:{value:new THREE.Color(0x3FBF85)}};
-const mat=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,
+sc.add(new THREE.Points(geo,new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,
 vertexShader:`
 uniform float uT,uS;uniform vec3 uP;varying float vA,vG;
-float wave(float x,float z,float t){
-  return 34.*sin(x*.0055+t*.9)+15.*sin(x*.016-t*1.3+z*.02)+6.*sin(z*.045+t*1.7+x*.011)-x*.045;}
+float wave(float x,float z,float t){return 34.*sin(x*.0055+t*.9)+15.*sin(x*.016-t*1.3+z*.02)+6.*sin(z*.045+t*1.7+x*.011)-x*.045;}
 void main(){
   vec3 p=position;p.y=wave(p.x,p.z,uT);
-  // la diadema empeny la tela: un clot suau i una ona que se n'allunya
   float d=distance(p.xz,uP.xz);
   p.y-=30.*exp(-d*d/9000.)+5.*sin(d*.05-uT*4.)*exp(-d/260.);
   vG=exp(-d*d/6000.);
@@ -441,60 +535,174 @@ void main(){
   gl_Position=projectionMatrix*mv;}`,
 fragmentShader:`
 uniform vec3 uC,uA;varying float vA,vG;
-void main(){float r=length(gl_PointCoord-.5);if(r>.5)discard;
-  gl_FragColor=vec4(mix(uC,uA,vG),vA*smoothstep(.5,.3,r));}`});
-sc.add(new THREE.Points(g,mat));
+void main(){float r=length(gl_PointCoord-.5);if(r>.5)discard;gl_FragColor=vec4(mix(uC,uA,vG),vA*smoothstep(.5,.3,r));}`})));
 
-/* ---- la diadema ---- */
-const holder=new THREE.Group();sc.add(holder);let model=null;
-function use(gl){model=gl.scene;model.traverse(o=>{if(o.isMesh)o.material.side=THREE.DoubleSide});holder.add(model);holder.visible=false}
+/* ---------- la diadema i el cap de maniquí ---------- */
+const holder=new THREE.Group();sc.add(holder);
+const dia=new THREE.Group();holder.add(dia);
+const headG=new THREE.Group();holder.add(headG);headG.position.set(0,-125,-13);headG.visible=false;
+const clipLo=new THREE.Plane(new THREE.Vector3(0,1,0),0),clipHi=new THREE.Plane(new THREE.Vector3(0,-1,0),0);
+const headMat=new THREE.MeshStandardMaterial({color:0xdcd7ce,roughness:.6,metalness:0,clippingPlanes:[clipLo,clipHi],transparent:true,opacity:0});
+let model=null,head=null;
 const L=new GLTFLoader();
-if(window.DIADEMA_B64){const b=atob(window.DIADEMA_B64),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);L.parse(u.buffer,'',use)}
-else L.load('../diadema3d/diadema.glb',use);
+const buf=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
+const load=(k,url,cb)=>window[k]?L.parse(buf(window[k]),'',cb):L.load(url,cb);
+load('DIADEMA_B64','../diadema3d/diadema.glb',g=>{model=g.scene;model.traverse(o=>{if(o.isMesh)o.material.side=THREE.DoubleSide});dia.add(model)});
+load('MANIQUI_B64','3d/maniqui.glb',g=>{g.scene.traverse(o=>{if(o.isMesh&&!head)head=o});if(head){head.material=headMat;head.position.set(0,0,0);head.scale.setScalar(44);headG.add(head)}});
 
-/* ---- mides i càmera ---- */
+/* ---------- càmera ---------- */
 let halfW=300,port=false;
-function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;
-  const vis=cam.aspect<.8?300:520;            // amplada visible (en mm) al centre
-  const d=vis/(2*Math.tan(THREE.MathUtils.degToRad(15))*cam.aspect);
-  cam.position.set(0,d*.2,d);cam.lookAt(0,cam.aspect<.8?-55:38,0);port=cam.aspect<.8;cam.updateProjectionMatrix();
-  halfW=vis/2;U.uS.value=Math.min(devicePixelRatio,2)*(cam.aspect<.8?.8:1)}
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;port=cam.aspect<.8;
+  const vis=port?300:520,d=vis/(2*Math.tan(THREE.MathUtils.degToRad(15))*cam.aspect);
+  cam.position.set(0,d*.2,d);cam.lookAt(0,port?-40:38,0);cam.updateProjectionMatrix();
+  halfW=vis/2;U.uS.value=Math.min(devicePixelRatio,2)*(port?.8:1)}
 addEventListener('resize',size);size();
 
-/* ---- scroll → recorregut ---- */
-const clamp=v=>Math.min(1,Math.max(0,v)),ease=t=>1-Math.pow(1-t,3);
-let pS=0,on=false,xo=0,yaw=-.55;
-const beats=[...sec.querySelectorAll('.beat')],prog=document.getElementById('prog'),dots=[...prog.children],pin=document.getElementById('pin');
-const NB=beats.length,YAW=[-.7,.6,-.15,-.5,.55,.75],pint=document.getElementById('pint');
-const PINS={cam:[new THREE.Vector3(0,25.5,88),'Càmera ESP32-CAM · 3 MP'],horn:[new THREE.Vector3(40.3,-45,52.9),'Prolongació punxeguda']};
+/* ---------- guió: on és la diadema a cada moment ---------- */
+// x en mitges amplades de pantalla · y/z en mm · gir · quant segueix la tela · cap de maniquí
+const PI=Math.PI;
+const P=[
+  {x:-2.6,y:0,z:0,s:1,yaw:-3*PI-.6,tilt:1,head:0},  // fora de la pantalla
+  {x:.5,y:0,z:0,s:1,yaw:-.6,tilt:1,head:0},          // 01 la pregunta
+  {x:-.5,y:0,z:0,s:1,yaw:.6,tilt:1,head:0},          // 02 el futur
+  {x:.5,y:85,z:0,s:.82,yaw:-.55,tilt:0,head:1},      // 03 càmera al front: sobre el maniquí
+  {x:0,y:60,z:0,s:0,yaw:.3,tilt:.4,head:0},          // 04 llegeix: s'encongeix i deixa lloc a l'escàner
+  {x:-.4,y:60,z:0,s:0,yaw:-.3,tilt:.4,head:0},       // 05 veredicte: deixa lloc al mòbil
+  {x:-.5,y:20,z:60,s:1.05,yaw:1.05,tilt:.5,head:0},  // 06 banyes
+  {x:0,y:0,z:0,s:1,yaw:-.55,tilt:1,head:0}           // final
+];
+const NB=6,T0=.1,S=.82/NB,KEYS=[[0,0],[T0,1]];
+for(let i=0;i<NB;i++)KEYS.push([T0+S*i+S*.24,i+1],[T0+S*i+S*.76,i+1]);
+KEYS.push([.95,7],[1,7]);
+const pose={};
+function poseAt(p){let a=0;while(a<KEYS.length-2&&p>KEYS[a+1][0])a++;
+  const [t0,i0]=KEYS[a],[t1,i1]=KEYS[a+1],u=ss(0,1,(p-t0)/(t1-t0||1)),A=P[i0],B=P[i1];
+  for(const k in A){let va=A[k],vb=B[k];if(k==='x'&&port){va=i0?0:va;vb=i1?0:vb}pose[k]=lerp(va,vb,u)}return pose}
+
+/* ---------- textos ---------- */
+const beats=[...sec.querySelectorAll('.beat')],prog=$('prog'),dots=[...prog.children];
+beats.forEach(b=>b._k=[...b.children]);
+function scrub(b,lp){
+  const vis=lp>-.02&&lp<1.02;b.style.visibility=vis?'visible':'hidden';if(!vis)return;
+  b._k.forEach((el,k)=>{const a=ss(.04+k*.05,.22+k*.05,lp),o=ss(.8+k*.02,.97,lp),v=a*(1-o);
+    el.style.opacity=v.toFixed(3);
+    el.style.transform=`translate3d(0,${((1-a)*60-o*50).toFixed(1)}px,0)`;
+    el.style.filter=v>.98?'none':`blur(${((1-v)*12).toFixed(1)}px)`});
+}
+
+/* ---------- etiquetes sobre el model ---------- */
+const pin=$('pin'),pint=$('pint');
+const PINS=[[2,new THREE.Vector3(0,-25.5,88),'Càmera · a l\'alçada de la mirada',.42],[5,new THREE.Vector3(-40.3,45,52.9),'Prolongació punxeguda',.3]];
+const tmp=new THREE.Vector3();
+
+/* ---------- l'ull (dibuixat, en blanc i negre) ---------- */
+function rnd(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function makeIris(R){const c=document.createElement('canvas');c.width=c.height=R*2;const x=c.getContext('2d'),r=rnd(7);
+  let g=x.createRadialGradient(R,R,R*.2,R,R,R);g.addColorStop(0,'#a3a29d');g.addColorStop(.45,'#74736e');g.addColorStop(.85,'#4b4a47');g.addColorStop(1,'#141414');
+  x.fillStyle=g;x.beginPath();x.arc(R,R,R,0,7);x.fill();
+  for(let i=0;i<1600;i++){const a=r()*PI*2,r0=R*(.2+r()*.16),r1=R*(.55+r()*.43),w=(r()-.5)*.09;
+    x.strokeStyle=r()<.5?`rgba(235,235,230,${.05+r()*.2})`:`rgba(15,15,15,${.06+r()*.22})`;x.lineWidth=.6+r()*1.5;
+    x.beginPath();x.moveTo(R+Math.cos(a)*r0,R+Math.sin(a)*r0);x.quadraticCurveTo(R+Math.cos(a+w)*(r0+r1)/2,R+Math.sin(a+w)*(r0+r1)/2,R+Math.cos(a+w*2)*r1,R+Math.sin(a+w*2)*r1);x.stroke()}
+  for(let i=0;i<70;i++){const a=r()*7,d=R*(.4+r()*.42);x.fillStyle='rgba(8,8,8,.28)';x.beginPath();x.ellipse(R+Math.cos(a)*d,R+Math.sin(a)*d,R*(.03+r()*.04),R*(.012+r()*.02),a,0,7);x.fill()}
+  x.strokeStyle='rgba(225,225,220,.28)';x.lineWidth=R*.03;x.beginPath();
+  for(let i=0;i<=160;i++){const a=i/160*PI*2,d=R*(.42+Math.sin(a*9)*.025+Math.sin(a*23)*.012);i?x.lineTo(R+Math.cos(a)*d,R+Math.sin(a)*d):x.moveTo(R+Math.cos(a)*d,R+Math.sin(a)*d)}x.stroke();
+  g=x.createRadialGradient(R,R,R*.8,R,R,R);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.9)');x.fillStyle=g;x.beginPath();x.arc(R,R,R,0,7);x.fill();
+  return c}
+const IRIS=makeIris(200);
+function drawEye(x,Wd,Ht,pr){ // ull centrat; iris = 20% de l'amplada de referència
+  const S=Math.min(Wd,Ht*1.25),cx=Wd/2,cy=Ht/2,IR=S*.2;
+  let g=x.createRadialGradient(cx,cy,S*.1,cx,cy,S*.75);g.addColorStop(0,'#8b8985');g.addColorStop(1,'#1b1a19');x.fillStyle=g;x.fillRect(0,0,Wd,Ht);
+  const L0=cx-S*.42,R0=cx+S*.42;
+  const lid=()=>{x.beginPath();x.moveTo(L0,cy+S*.02);x.bezierCurveTo(cx-S*.2,cy-S*.33,cx+S*.22,cy-S*.31,R0,cy-S*.01);x.bezierCurveTo(cx+S*.2,cy+S*.24,cx-S*.2,cy+S*.25,L0,cy+S*.02);x.closePath()};
+  x.save();lid();x.clip();
+  g=x.createRadialGradient(cx,cy,S*.05,cx,cy,S*.45);g.addColorStop(0,'#ecebe7');g.addColorStop(1,'#7d7b77');x.fillStyle=g;x.fillRect(0,0,Wd,Ht);
+  x.drawImage(IRIS,cx-IR,cy-IR,IR*2,IR*2);
+  g=x.createRadialGradient(cx,cy,IR*pr*.8,cx,cy,IR*pr*1.08);g.addColorStop(0,'#030303');g.addColorStop(1,'rgba(3,3,3,0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,IR*pr*1.08,0,7);x.fill();
+  x.fillStyle='rgba(255,255,255,.85)';x.beginPath();x.ellipse(cx-IR*.36,cy-IR*.34,IR*.13,IR*.09,-.5,0,7);x.fill();
+  g=x.createLinearGradient(0,cy-S*.3,0,cy-S*.05);g.addColorStop(0,'rgba(0,0,0,.75)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,Wd,Ht);
+  x.restore();
+  x.strokeStyle='rgba(20,20,20,.55)';x.lineWidth=S*.008;x.beginPath();x.moveTo(L0+S*.04,cy-S*.12);x.bezierCurveTo(cx-S*.18,cy-S*.42,cx+S*.2,cy-S*.4,R0-S*.03,cy-S*.12);x.stroke();
+  x.strokeStyle='rgba(12,12,12,.8)';x.lineCap='round';
+  for(let i=0;i<46;i++){const u=i/45,bx=(1-u)**3*L0+3*(1-u)**2*u*(cx-S*.2)+3*(1-u)*u*u*(cx+S*.22)+u**3*R0,
+    by=(1-u)**3*(cy+S*.02)+3*(1-u)**2*u*(cy-S*.33)+3*(1-u)*u*u*(cy-S*.31)+u**3*(cy-S*.01),len=S*(.03+.04*Math.sin(u*PI)),ang=-PI/2+(u-.5)*1.6;
+    x.lineWidth=S*.004;x.beginPath();x.moveTo(bx,by);x.quadraticCurveTo(bx+Math.cos(ang)*len*.5,by+Math.sin(ang)*len*.7,bx+Math.cos(ang-.3)*len,by+Math.sin(ang-.3)*len);x.stroke()}
+}
+const eyeC=$('eyeC'),ex=eyeC.getContext('2d');
+{const pc=$('pEye');drawEye(pc.getContext('2d'),pc.width,pc.height,.62)}
+
+/* ---------- escàner ---------- */
+const scn=$('scn'),sRt=$('sRt'),sIr=$('sIr'),sPu=$('sPu'),sSc=$('sSc'),sTk=$('sTk'),tags=[...scn.querySelectorAll('.tg')],done=scn.querySelector('.done');
+{let h='';for(let i=0;i<90;i++){const a=i/90*PI*2,r1=43,r2=i%6?44.6:46.4;h+=`<line x1="${50+Math.cos(a)*r1}" y1="${50+Math.sin(a)*r1}" x2="${50+Math.cos(a)*r2}" y2="${50+Math.sin(a)*r2}"/>`}sTk.innerHTML=h}
+const HEX='0123456789ABCDEF',hx=()=>HEX[Math.random()*16|0]+HEX[Math.random()*16|0];
+const MIR=['Directa','Fixa','Perduda','Esquiva'];
+function scanner(lp,t){
+  const vin=ss(0,.16,lp),vout=ss(.84,1,lp),v=vin*(1-vout);
+  scn.style.opacity=v.toFixed(3);
+  scn.style.transform=(port?'translateX(-50%) ':'translateY(-50%) ')+`scale(${(.86+.14*vin+.08*vout).toFixed(3)})`;
+  if(v<=0)return;
+  const pr=.36+.24*ss(.44,.64,lp)+Math.sin(t*2.3)*.012;
+  drawEye(ex,eyeC.width,eyeC.height,pr);
+  sRt.setAttribute('stroke-dashoffset',(1-ss(.06,.34,lp)).toFixed(3));
+  sTk.setAttribute('transform',`rotate(${(t*8).toFixed(2)} 50 50)`);
+  sIr.setAttribute('stroke-dashoffset',(1-ss(.34,.46,lp)).toFixed(3));
+  sPu.setAttribute('r',(pr*20*1.05).toFixed(2));sPu.style.opacity=ss(.42,.5,lp);
+  const sy=8+84*ss(.16,.46,lp);sSc.setAttribute('transform',`translate(0 ${sy.toFixed(2)})`);
+  sSc.style.opacity=(ss(.14,.18,lp)*(1-ss(.46,.5,lp))).toFixed(3);
+  tags.forEach((g,i)=>{const a=ss(.46+i*.06,.54+i*.06,lp);g.style.opacity=a.toFixed(3);g.style.transform=`translateY(${((1-a)*14).toFixed(1)}px)`});
+  $('tPu').textContent=(3+3.2*ss(.46,.62,lp)).toFixed(1).replace('.',',')+' mm';
+  $('tDi').textContent='+'+Math.round(34*ss(.52,.68,lp))+' %';
+  $('tMi').textContent=ss(.58,.7,lp)<1?MIR[(t*9|0)%4]:'Esquiva';
+  $('tId').textContent=ss(.64,.74,lp)<1?[hx(),hx(),hx(),hx()].join('·'):'4F·2A·91·C7';
+  done.style.opacity=ss(.74,.8,lp).toFixed(3);
+}
+
+/* ---------- iPhone ---------- */
+const ph=$('phone'),pNt=$('pNt'),its=[...ph.querySelectorAll('.it')],pBar=$('pBar'),pNum=$('pNum');
+function phone(lp){
+  const vin=ss(0,.22,lp),vout=ss(.84,1,lp);
+  ph.style.opacity=(Math.min(1,vin*1.6)*(1-vout)).toFixed(3);
+  if(lp<-.02||lp>1.02)return;
+  ph.style.transform=(port?'translateX(-50%) ':'translateY(-50%) ')+`perspective(1400px) translate3d(0,${((1-vin)*70-vout*25).toFixed(2)}vh,0) rotateX(${((1-vin)*30).toFixed(2)}deg) rotateY(${(port?0:-16*(1-vin)-7).toFixed(2)}deg) rotateZ(${((1-vin)*-8).toFixed(2)}deg)`;
+  const ni=ss(.2,.28,lp),no=ss(.36,.42,lp);
+  pNt.style.opacity=(ni*(1-no)).toFixed(3);pNt.style.transform=`translateY(${((1-ni)*-140-no*30).toFixed(1)}%) scale(${(1-no*.08).toFixed(3)})`;
+  its.forEach((el,i)=>{const a=ss(.4+i*.04,.5+i*.04,lp);el.style.opacity=a.toFixed(3);el.style.transform=`translateY(${((1-a)*4).toFixed(2)}cqw)`});
+  const c=ss(.58,.72,lp);pBar.style.width=(76*c).toFixed(1)+'%';pNum.textContent=Math.round(76*c)+' %';
+}
+
+/* ---------- bucle ---------- */
+let pS=0,on=false,t=0;
 new IntersectionObserver(([e])=>{on=e.isIntersecting},{rootMargin:'100px'}).observe(sec);
-const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const clk=new THREE.Clock();let t=0;
+const clk=new THREE.Clock();
 R.setAnimationLoop(()=>{
-  if(!on)return;
-  const dt=Math.min(clk.getDelta(),.05);t+=reduce?dt*.25:dt;U.uT.value=t;
+  const dt=Math.min(clk.getDelta(),.05);if(!on)return;
+  t+=reduce?dt*.25:dt;U.uT.value=t;
   const r=sec.getBoundingClientRect(),p=clamp(-r.top/(r.height-innerHeight));
-  pS+=(p-pS)*.09;
-  // 0 → .16 entra des de l'esquerra girant ; .16 → .86 cinc textos ; .86 → 1 fitxa
-  const e=ease(clamp(pS/.14));
-  const bi=pS<.14||pS>=.88?-1:Math.min(NB-1,Math.floor((pS-.14)/(.74/NB)));
-  beats.forEach((b,i)=>b.classList.toggle('on',i===bi));
-  dots.forEach((d,i)=>d.classList.toggle('on',i===bi));prog.classList.toggle('on',bi>=0);
-  const side=bi>=0&&!port?+beats[bi].dataset.side:0;
-  xo+=(side*halfW*.42-xo)*.05;
-  yaw+=((bi>=0?YAW[bi]:-.55+Math.sin(t*.4)*.4)-yaw)*.04;
-  const x=THREE.MathUtils.lerp(-halfW*1.9-160,0,e)+xo;
-  const y=wave(x,0,t)+58+Math.sin(t*1.6)*5;
+  pS+=(p-pS)*(window.lenis?.3:.1);
+  const q=poseAt(pS),e=ss(0,T0,pS);
+  const x=q.x*halfW*.85,yw=wave(x,0,t);
+  const y=q.y+58+yw*lerp(.3,1,q.tilt)+Math.sin(t*1.6)*5*lerp(.4,1,q.tilt);
   const slope=(wave(x+4,0,t)-wave(x-4,0,t))/8;
-  holder.position.set(x,y,0);
-  holder.rotation.set(.18+Math.sin(t*1.1)*.04,(1-e)*-Math.PI*3+yaw+Math.sin(t*.7)*.12,Math.atan(slope)*.8+(1-e)*.35);
-  holder.visible=!!model;U.uP.value.set(x,y,0);
-  lbl.classList.toggle('on',pS>.9);
-  // l'etiqueta de la càmera segueix la lent
-  const pk=bi>=0?beats[bi].dataset.pin:null;
-  if(pk&&model){holder.updateMatrixWorld();pint.textContent=PINS[pk][1];const v=PINS[pk][0].clone().applyMatrix4(holder.matrixWorld).project(cam);
-    pin.style.transform=`translate(${(v.x*.5+.5)*cv.clientWidth}px,${(-v.y*.5+.5)*cv.clientHeight}px)`;pin.classList.add('on')}
-  else pin.classList.remove('on');
+  holder.position.set(x,y,q.z);holder.scale.setScalar(Math.max(q.s,1e-3));
+  holder.rotation.set((.18+Math.sin(t*1.1)*.04)*lerp(.3,1,q.tilt),q.yaw+Math.sin(t*.7)*.12*q.tilt,Math.atan(slope)*.8*q.tilt+(1-e)*.35);
+  U.uP.value.set(x,y,q.z+(1-ss(0,.4,q.s))*5000);
+  // maniquí: apareix des del coll cap amunt i la diadema hi baixa a sobre
+  const hv=q.head;headG.visible=!!head&&hv>.002;
+  if(headG.visible){headMat.opacity=ss(0,.35,hv);headMat.transparent=hv<.999;headMat.depthWrite=hv>.5;
+    const neck=y-182*q.s,top=y+58*q.s;clipLo.constant=-neck;clipHi.constant=lerp(neck,top,ss(0,.6,hv))}
+  dia.position.y=70*ss(0,.3,hv)*(1-ss(.62,1,hv));
+  holder.visible=!!model;
+  // textos i punts
+  let act=-1;beats.forEach((b,i)=>{const lp=(pS-(T0+S*i))/S;scrub(b,lp);if(lp>=0&&lp<1)act=i});
+  dots.forEach((d,i)=>d.classList.toggle('on',i===act));prog.classList.toggle('on',act>=0);
+  lbl.style.opacity=ss(.93,.97,pS).toFixed(3);
+  // etiqueta sobre el model
+  let pv=0;
+  for(const [bi,v3,txt,a] of PINS){const lp=(pS-(T0+S*bi))/S,o=ss(a,a+.1,lp)*(1-ss(.76,.86,lp));
+    if(o>0&&model){pv=o;pint.textContent=txt;model.updateMatrixWorld();tmp.copy(v3).applyMatrix4(model.matrixWorld).project(cam);
+      pin.style.transform=`translate3d(${((tmp.x*.5+.5)*cv.clientWidth).toFixed(1)}px,${((-tmp.y*.5+.5)*cv.clientHeight).toFixed(1)}px,0)`}}
+  pin.style.opacity=pv.toFixed(3);
+  scanner((pS-(T0+S*3))/S,t);
+  phone((pS-(T0+S*4))/S);
   R.render(sc,cam);
 });
 </script>
