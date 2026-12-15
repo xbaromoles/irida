@@ -11,7 +11,7 @@
 <style>
 :root{
   --white:#ffffff;--black:#000000;
-  --cut:59;            /* % d'alçada de la part blanca (vídeo) */
+  --cut:78;            /* % d'alçada de la part blanca (vídeo) */
   --tilt:.7;           /* quants punts baixa el tall a la dreta */
   --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
 }
@@ -49,12 +49,12 @@ body{-webkit-font-smoothing:antialiased}
 <main class="next" id="memoria"></main>
 
 <script>
-/* «IRIDA» ocupa el 60 % de l'amplada, sense passar-se de l'alçada de la franja negra */
+/* «IRIDA» omple l'alçada de la franja negra (sense passar-se de l'amplada) */
 const t=document.getElementById('t'),band=t.parentElement;
 function fit(){
   t.style.fontSize='100px';
   const w=t.getBoundingClientRect().width,h=t.getBoundingClientRect().height;
-  const byW=100*(innerWidth*(innerWidth<700?.84:.6))/w, byH=100*(band.clientHeight*.72)/h;
+  const byW=100*(innerWidth*.92)/w, byH=100*(band.clientHeight*.8)/h;
   t.style.fontSize=Math.min(byW,byH).toFixed(1)+'px';
 }
 fit();addEventListener('resize',fit);
