@@ -276,7 +276,7 @@ function frame(t){
     const o=Math.max(0,1-ad*1.6);s.fEl.style.opacity=o;s.fEl.style.visibility=o?'visible':'hidden';
     s.fEl.style.transform=`translate(-50%,calc(-50% + ${(RM.matches?0:d*14).toFixed(2)}vh)) scale(${(1-Math.min(ad,1)*.05).toFixed(3)})`});
   document.getElementById('prod').style.setProperty('--o3',Math.max(0,Math.min(1,1-(g-(N-2))*1.6)).toFixed(3));
-  window.M3D&&window.M3D(g);
+  window.M3D&&window.M3D(g,cur);
   const near=Math.round(g);
   if(near!==last){last=near;S.forEach((s,k)=>{s.cEl.classList.toggle('on',k===near);s.pEl.setAttribute('aria-current',k===near)});
     pillT.textContent=S[near].t;pillI.src=S[near].img;document.querySelector('meta[name=theme-color]').content=S[near].bg}
@@ -309,19 +309,31 @@ addEventListener('resize',size);size();
 const dist=()=>{const t=Math.tan(THREE.MathUtils.degToRad(cam.fov/2));return Math.max(105/t,105/(t*cam.aspect))*1.12};
 const a=new THREE.Vector3(),b=new THREE.Vector3(),q=new THREE.Quaternion(),qi=new THREE.Quaternion();
 let G=0,ok=false;const RM=matchMedia('(prefers-reduced-motion: reduce)');
-window.M3D=g=>{G=g};
+let C=0,mx=0,my=0,tx=0,ty=0;
+window.M3D=(g,c)=>{G=g;C=c};
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
+const Y=new THREE.Vector3(0,1,0),X=new THREE.Vector3();
 new GLTFLoader().load(MODEL,m=>{
   m.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.material.side=THREE.DoubleSide}});
   sc.add(m.scene);ok=true;prod.classList.add('has3d');
 },undefined,()=>{});
 R.setAnimationLoop(t=>{
   if(!ok)return;
-  const n=views.length-1,i=Math.min(n-1,Math.floor(G)),f=Math.min(1,G-i);
+  // el moviment segueix el scroll directament (C), sense esperar: cada píxel de scroll fa girar la diadema
+  const n=views.length-1,c=Math.min(n,Math.max(0,C)),i=Math.min(n-1,Math.floor(c)),f=c-i;
+  const sm=f*f*(3-2*f);
   a.set(...views[i]).normalize();b.set(...views[i+1]).normalize();
-  q.setFromUnitVectors(a,b);qi.identity().slerp(q,f);a.applyQuaternion(qi);
-  // un balanceig lent perquè l'objecte respiri
-  if(!RM.matches){const w=Math.sin(t/2600)*.06;a.applyAxisAngle(new THREE.Vector3(0,1,0),w)}
-  cam.position.copy(a.multiplyScalar(dist()));cam.lookAt(0,-4,0);
+  q.setFromUnitVectors(a,b);qi.identity().slerp(q,sm);a.applyQuaternion(qi);
+  const still=RM.matches;
+  // gir extra durant la transició (com l'ampolla que dona la volta) + gir lent continu lligat al scroll
+  const turn=still?0:Math.sin(Math.PI*f)*1.1+c*.18-Math.round(c)*.18;
+  a.applyAxisAngle(Y,turn);
+  // segueix el ratolí i respira
+  mx+=(tx-mx)*.06;my+=(ty-my)*.06;
+  if(!still){a.applyAxisAngle(Y,mx*.5+Math.sin(t/2600)*.05);X.crossVectors(Y,a).normalize();a.applyAxisAngle(X,my*.25)}
+  // s'allunya i puja una mica entre estats
+  const k=still?0:Math.sin(Math.PI*f);
+  cam.position.copy(a.normalize().multiplyScalar(dist()*(1+k*.22)));cam.lookAt(0,-4+k*14,0);
   R.render(sc,cam);
 });
 </script>
