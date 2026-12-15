@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tercer ull — model 3D</title>
+<meta name="theme-color" content="#d4d1c5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Libre+Caslon+Display&display=swap">
+<style>
+:root{--bg:#d4d1c5;--ink:#191714;--ink2:#5f5b53;--pill:#f3f0eb;--pad:clamp(16px,3vw,40px);
+  --serif:'Libre Caslon Display',Georgia,serif;--sans:'Hanken Grotesk',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font:400 15px/1.45 var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:baseline;padding:20px var(--pad);pointer-events:none;z-index:2}
+header a{pointer-events:auto;color:inherit;text-decoration:none}
+h1{font:400 clamp(40px,6vw,88px)/.95 var(--serif);letter-spacing:-.03em;position:fixed;left:var(--pad);top:64px;pointer-events:none;z-index:2}
+h1 small{display:block;font:400 14px/1.4 var(--sans);letter-spacing:0;color:var(--ink2);margin-top:14px}
+.dims{position:fixed;right:var(--pad);top:72px;text-align:right;font-size:13px;color:var(--ink2);z-index:2;pointer-events:none}
+.dims b{display:block;font:400 22px/1.2 var(--serif);color:var(--ink)}
+.bar{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:2px;background:var(--pill);border-radius:999px;padding:5px;z-index:2;box-shadow:0 8px 30px rgba(25,23,20,.08)}
+.bar button{font:500 14px/1 var(--sans);color:var(--ink2);background:none;border:0;border-radius:999px;padding:11px 16px;cursor:pointer;transition:background .2s,color .2s}
+.bar button:hover{color:var(--ink)}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--pill)}
+.dl{position:fixed;right:var(--pad);bottom:calc(28px + env(safe-area-inset-bottom));display:flex;gap:18px;font-size:13px;z-index:2}
+.dl a{color:var(--ink);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
+.hint{position:fixed;left:var(--pad);bottom:calc(28px + env(safe-area-inset-bottom));font-size:13px;color:var(--ink2);z-index:2}
+.load{position:fixed;inset:0;display:grid;place-items:center;font-size:13px;color:var(--ink2);z-index:1;transition:opacity .6s}
+@media (max-width:760px){
+  h1{top:56px}.dims{top:auto;bottom:calc(86px + env(safe-area-inset-bottom));right:var(--pad)}
+  .hint{display:none}.dl{left:var(--pad);right:auto;bottom:calc(92px + env(safe-area-inset-bottom))}
+  .bar button{padding:10px 12px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.bar button{transition:none}}
+</style>
+</head>
+<body>
+<header><a href="../memoria/">← IRIDA · Memòria</a><span>Model 3D</span></header>
+<h1>Tercer ull<small>Diadema amb càmera ESP32-CAM</small></h1>
+<div class="dims"><b>180 × 90 × 176 mm</b>amplada · alçada · fondària</div>
+<div class="load" id="load">Carregant el model…</div>
+<canvas id="c" aria-label="Model 3D de la diadema Tercer ull. Arrossega per girar-lo."></canvas>
+<nav class="bar" aria-label="Vistes">
+  <button data-v="tres" aria-pressed="true">3/4</button>
+  <button data-v="front">Frontal</button>
+  <button data-v="perfil">Perfil</button>
+  <button data-v="planta">Planta</button>
+  <button data-v="gira">Girar</button>
+</nav>
+<div class="hint">Arrossega per girar · pessiga o roda per apropar</div>
+<div class="dl"><a href="diadema.glb" download>Descarrega GLB</a></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const cv=document.getElementById('c');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.VSMShadowMap;
+const sc=new THREE.Scene();
+sc.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const sun=new THREE.DirectionalLight(0xfff6ea,1.6);sun.position.set(-160,320,220);sun.castShadow=true;
+Object.assign(sun.shadow.camera,{left:-160,right:160,top:160,bottom:-160,near:10,far:900});
+sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=14;sun.shadow.blurSamples=20;sun.shadow.bias=-0.0005;sc.add(sun);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(1200,1200),new THREE.ShadowMaterial({opacity:.16}));
+floor.rotation.x=-Math.PI/2;floor.position.y=-45.5;floor.receiveShadow=true;sc.add(floor);
+
+const cam=new THREE.PerspectiveCamera(26,1,1,4000);
+const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.enablePan=false;
+ctl.minDistance=220;ctl.maxDistance=1100;ctl.autoRotateSpeed=1.2;
+
+const V={tres:[-340,150,420],front:[0,0,560],perfil:[-560,0,0],planta:[0,600,1],gira:null};
+let anim=null;
+function go(k){
+  document.querySelectorAll('.bar button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k));
+  ctl.autoRotate=(k==='gira');if(k==='gira')return;
+  const from=cam.position.clone(),to=new THREE.Vector3(...V[k]).setLength(fit());
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  anim={from,to,t0:performance.now(),d:reduce?1:900};
+}
+function fit(){const a=innerWidth/innerHeight;return a<0.8?920:a<1.2?600:520}
+document.querySelectorAll('.bar button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+ctl.addEventListener('start',()=>{anim=null});
+
+function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+cam.position.set(...V.tres).setLength(fit());
+
+new GLTFLoader().load('diadema.glb',g=>{
+  g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.material.side=THREE.DoubleSide}});
+  sc.add(g.scene);document.getElementById('load').style.opacity=0;window.ready=1;
+},undefined,()=>{document.getElementById('load').textContent='No s’ha pogut carregar el model.'});
+
+const ease=t=>1-Math.pow(1-t,3);
+R.setAnimationLoop(()=>{
+  if(anim){let t=Math.min((performance.now()-anim.t0)/anim.d,1);const e=ease(t);
+    // interpolació esfèrica al voltant del centre
+    const a=anim.from.clone().normalize(),b=anim.to.clone().normalize();
+    const q=new THREE.Quaternion().setFromUnitVectors(a,b);const qi=new THREE.Quaternion().slerp(q,e);
+    cam.position.copy(a.applyQuaternion(qi).multiplyScalar(THREE.MathUtils.lerp(anim.from.length(),anim.to.length(),e)));
+    if(t>=1)anim=null;}
+  ctl.update();R.render(sc,cam);
+});
+</script>
+</body>
+</html>
