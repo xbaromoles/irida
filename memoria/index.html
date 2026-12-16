@@ -205,6 +205,113 @@ body.away .tab{transform:none}
   .wsum{grid-template-columns:minmax(0,1fr)}
 }
 
+/* ---------- 2–3 · PRODUCTE (blanc, com un anunci) ---------- */
+.prod{background:#fff;color:var(--ink);--accD:#1d7f54;padding-top:clamp(90px,10vw,160px);padding-bottom:clamp(60px,7vw,110px)}
+.prow{display:flex;justify-content:space-between;gap:20px;border-bottom:1.5px solid var(--ink);padding-bottom:12px}
+.ptitle{font-family:var(--title);font-weight:900;text-transform:uppercase;font-size:clamp(66px,11vw,210px);line-height:.82;margin-top:clamp(30px,4vw,60px)}
+.ptitle em{font-style:normal;color:var(--accD)}
+.phero{margin:clamp(10px,2vw,30px) auto 0;width:min(780px,92%)}
+.phero img{width:100%}
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.feats div{border-top:1.5px solid var(--ink);padding-top:14px}
+.feats b{display:block;font-family:var(--title);font-weight:900;font-size:clamp(56px,6vw,108px);line-height:.85;white-space:nowrap}
+.feats span{display:block;margin-top:12px;font-size:15px;line-height:1.4;opacity:.7;max-width:24ch}
+.pside{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,70px);align-items:center;margin-top:clamp(70px,8vw,130px)}
+.pside img{width:100%}
+.tg2{color:var(--accD)}
+.ph3{margin-top:14px;font-weight:700;font-size:clamp(34px,3.6vw,62px);line-height:1;letter-spacing:-.045em}
+.pp{margin-top:20px;font-size:clamp(16px,1.25vw,19px);line-height:1.55;max-width:44ch;opacity:.8}
+.pspec{margin-top:28px;border-top:1.5px solid var(--ink)}
+.pspec div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid rgba(16,16,16,.14);font-size:15px}
+.pspec dd{font-weight:700}
+.buy{margin-top:30px;display:inline-flex;align-items:center;gap:14px;background:var(--ink);color:#fff;border:0;cursor:pointer;font-family:var(--title);font-weight:900;text-transform:uppercase;font-size:clamp(20px,1.9vw,28px);line-height:1;padding:17px 22px 15px;transition:background .3s}
+.buy i{font-style:normal;transition:transform .35s var(--ease)}
+.buy:hover{background:var(--accD)}
+.buy:hover i{transform:translateX(6px)}
+.nope{margin-top:18px;font-size:clamp(18px,1.5vw,22px);line-height:1.35;max-width:30ch;animation:open .6s var(--ease)}
+.nope b{color:#a3241c}
+.states{padding-top:clamp(40px,5vw,80px)}
+.slist{list-style:none;margin-top:clamp(40px,5vw,70px);border-top:1.5px solid var(--ink)}
+.slist li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,2fr) minmax(0,5fr) 70px;align-items:center;gap:20px;padding:12px 0;border-bottom:1px solid rgba(16,16,16,.14)}
+.sn{font-family:var(--title);font-weight:900;text-transform:uppercase;font-size:clamp(30px,3vw,54px);line-height:.9}
+.sr{opacity:.85}
+.sr.r0,.sr.r1{color:var(--accD)}.sr.r2{color:#8a5a00}.sr.r3{color:#b4431c}.sr.r4{color:#a3241c}
+.sb{height:10px;background:rgba(16,16,16,.08);overflow:hidden}
+.sb i{display:block;height:100%;width:0;background:var(--ink);transition:width 1.4s var(--ease) .2s}
+.slist li.in .sb i{width:calc(var(--v)*100%)}
+.slist li:last-child .sb i{background:#a3241c}
+.slist b{font-family:var(--title);font-weight:900;font-size:clamp(26px,2.4vw,40px);text-align:right;font-variant-numeric:tabular-nums}
+.snote{margin-top:30px;font-size:clamp(17px,1.4vw,21px);line-height:1.45;max-width:46ch}
+
+/* ---------- 4 · MANIFEST (fosc) ---------- */
+.mani{background:var(--black);color:var(--bone);--accD:var(--acc);padding-top:clamp(100px,11vw,170px);padding-bottom:clamp(90px,10vw,150px)}
+.mq{margin-top:20px;font-family:var(--title);font-weight:900;text-transform:uppercase;font-size:clamp(54px,8vw,150px);line-height:.84}
+.mq em{font-style:normal;color:var(--acc)}
+.mcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:clamp(50px,6vw,90px);border-top:1.5px solid var(--bone);padding-top:16px}
+.mcols p{font-size:clamp(16px,1.25vw,19px);line-height:1.55;opacity:.82}
+.msay{margin-top:clamp(70px,8vw,130px);font-weight:700;font-size:clamp(34px,4.2vw,76px);line-height:1.02;letter-spacing:-.045em;max-width:19ch}
+.msay em{font-style:normal;color:var(--acc)}
+.mend{margin-top:clamp(90px,10vw,170px)}
+.mend h2{font-family:var(--title);font-weight:900;text-transform:uppercase;font-size:clamp(70px,13.5vw,240px);line-height:.82}
+.mend h2 em{font-style:normal;color:var(--acc)}
+.mend p{margin-top:clamp(30px,4vw,50px);margin-left:calc(25% + 12px);max-width:52ch;font-size:clamp(17px,1.3vw,20px);line-height:1.55;opacity:.85}
+
+/* ---------- 5 · LES 4 PARTS ---------- */
+.home{position:relative;height:100vh;height:100svh;min-height:560px;background:var(--black);color:var(--bone);overflow:hidden;border-top:1px solid rgba(232,227,218,.12)}
+.hbar{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;padding:calc(22px + env(safe-area-inset-top,0px)) var(--gutR) 14px var(--gut);pointer-events:none;color:rgba(232,227,218,.6)}
+.quads{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.q{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:84px var(--gutR) 30px var(--gut);transition:background .5s var(--ease),color .5s;overflow:hidden}
+.q:nth-child(1){border-right:1px solid rgba(232,227,218,.14);border-bottom:1px solid rgba(232,227,218,.14)}
+.q:nth-child(2){border-bottom:1px solid rgba(232,227,218,.14);text-align:right;align-items:flex-end}
+.q:nth-child(3){border-right:1px solid rgba(232,227,218,.14);padding-top:30px;flex-direction:column-reverse}
+.q:nth-child(4){text-align:right;align-items:flex-end;padding-top:30px;flex-direction:column-reverse}
+.q .n{color:rgba(232,227,218,.5)}
+.q h2{font-family:var(--title);font-weight:900;text-transform:uppercase;font-size:clamp(40px,5.6vw,100px);line-height:.85;margin-top:10px}
+.q p{margin-top:12px;font-size:15px;line-height:1.4;max-width:24em;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.q:nth-child(2) p,.q:nth-child(4) p{margin-left:auto}
+.q .go{display:flex;gap:10px;align-items:center;color:rgba(232,227,218,.5)}
+.q .go::after{content:"→";font-size:16px;transition:transform .3s}
+.q:hover p,.q:focus-visible p{opacity:.85;transform:none}
+.q:hover .go::after{transform:translateX(6px)}
+.q:nth-child(1):hover{background:var(--bone);color:var(--ink)}
+.q:nth-child(2):hover{background:var(--acc);color:var(--ink)}
+.q:nth-child(3):hover{background:#fff;color:var(--ink)}
+.q:nth-child(4):hover{background:#1d7f54;color:#fff}
+.q:hover .n,.q:hover .go{color:inherit}
+.heye{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.hcap{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:3;color:rgba(232,227,218,.55);pointer-events:none;mix-blend-mode:difference}
+
+/* ---------- les parts per dins ---------- */
+.view[hidden]{display:none}
+.view{animation:open .7s var(--ease)}
+.vbar{display:flex;justify-content:space-between;align-items:center;gap:14px 24px;flex-wrap:wrap;padding:16px 0;border-bottom:1.5px solid var(--ink);margin-top:calc(-1*clamp(60px,7vw,110px));margin-bottom:clamp(60px,7vw,110px)}
+.vbar a{opacity:.55;transition:opacity .2s}
+.vbar a:hover,.vbar a.on{opacity:1}
+.vbar a.on{color:var(--accD)}
+.vbar .back{opacity:1;display:inline-flex;gap:10px;border:1.5px solid var(--ink);padding:10px 14px 9px}
+.vbar .back:hover{background:var(--ink);color:var(--bone)}
+.vbar span{display:flex;gap:22px;flex-wrap:wrap}
+.foot2{background:var(--black);color:var(--bone);--rule:1.5px solid var(--bone);padding-top:clamp(40px,5vw,70px)}
+.foot2 .foot{margin-top:0}
+
+@media (max-width:860px){
+  .feats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}
+  .feats b{font-size:13vw}
+  .pside{grid-template-columns:minmax(0,1fr)}
+  .slist li{grid-template-columns:minmax(0,1fr) 60px;row-gap:8px}
+  .slist .sr{grid-column:1;grid-row:2}
+  .slist .sb{grid-column:1/-1}
+  .slist b{grid-column:2;grid-row:1}
+  .mcols{grid-template-columns:minmax(0,1fr)}
+  .mend p{margin-left:0}
+  .q,.q:nth-child(n){padding:74px 16px 18px}
+  .q:nth-child(3),.q:nth-child(4){padding-top:18px}
+  .q h2{font-size:clamp(30px,9vw,48px)}
+  .q p{display:none}
+  .hcap{display:none}
+  .vbar span{display:none}
+}
+
 /* reflexió i tancament (fosc) */
 .dk{background:var(--black);color:var(--bone);--rule:1.5px solid var(--bone);--hair:1px solid rgba(232,227,218,.16);--accD:var(--acc)}
 .dk .big em{color:var(--acc)}
@@ -400,32 +507,94 @@ html.lenis,html.lenis body{height:auto}
 </section>
 
 <main>
-<div class="doc">
-
-<!-- INTRODUCCIÓ I ÍNDEX -->
-<section class="wrap intro" id="index">
-  <div class="row lab"><span>Memòria del projecte</span><span>ELISAVA · DATA · 2026</span></div>
-  <p class="lead fade">IRIDA és un wearable especulatiu que imagina un futur en què la policia fa servir la intel·ligència artificial per llegir-nos els ulls. <em>I decidir per nosaltres.</em></p>
-  <dl class="specs fade">
-    <div><dt class="lab mut">Equip</dt><dd>Xavi Baró<br>Nil Solà</dd></div>
-    <div><dt class="lab mut">Tipologia</dt><dd>Wearable especulatiu</dd></div>
-    <div><dt class="lab mut">Material</dt><dd>PLA imprès en 3D<br>ESP32-CAM</dd></div>
-    <div><dt class="lab mut">Prototip</dt><dd>Performatiu: la càmera funciona, l'anàlisi és simulada</dd></div>
-    <div><dt class="lab mut">Context</dt><dd>Grau en Disseny<br>Assignatura DATA</dd></div>
-  </dl>
-  <nav class="index" aria-label="Parts de la memòria">
-    <span class="lab mut">Índex</span>
-    <a href="#investigacio"><span class="num">01</span><h2>Investigació</h2><p>Què revela un ull, com es captura i qui el fa servir.</p><i>→</i></a>
-    <a href="#camp"><span class="num">02</span><h2>Treball de camp</h2><p>Una web falsa que demanava una foto de l'ull a canvi d'un informe gratuït.</p><i>→</i></a>
-    <a href="#proces"><span class="num">03</span><h2>Procés</h2><p>Del tema a l'objecte: fases, decisions i prototip.</p><i>→</i></a>
-    <a href="#wearable"><span class="num">04</span><h2>Wearable</h2><p>Què és, com funciona i de què està fet.</p><i>→</i></a>
-    <a href="#reflexio"><span class="num">05</span><h2>Reflexió</h2><p>Per què hem dissenyat un producte que qüestiona la seva pròpia existència.</p><i>→</i></a>
-  </nav>
-  <button class="more all" type="button"><span>Obrir tota la memòria</span><i>+</i></button>
+<!-- 2 · PRODUCTE: com si el venguéssim -->
+<section class="prod" id="producte">
+  <div class="wrap">
+    <div class="prow lab"><span>IRIDA · Sistema de lectura ocular</span><span>Per a forces de seguretat</span></div>
+    <h2 class="ptitle" data-rv><span class="rv"><span>Veu el que</span></span><span class="rv"><span>els ulls <em>no diuen.</em></span></span></h2>
+  </div>
+  <figure class="phero fade"><img src="img/producte-frontal.jpg" alt="La diadema IRIDA, gris, vista de front amb la cinta elàstica"></figure>
+  <div class="wrap feats">
+    <div class="fade"><b>&lt;10 s</b><span>De la mirada a l'informe al mòbil.</span></div>
+    <div class="fade"><b>10</b><span>Estats detectats, de «cooperatiu» a «amenaça potencial».</span></div>
+    <div class="fade"><b>3 MP</b><span>Càmera al front, a l'alçada exacta de la mirada.</span></div>
+    <div class="fade"><b>1</b><span>Botó. La resta, la decideix el sistema.</span></div>
+  </div>
+  <div class="wrap pside">
+    <figure class="fade"><img src="img/producte-lateral.jpg" alt="La diadema IRIDA de perfil, amb les dues banyes i la cinta" loading="lazy"></figure>
+    <div>
+      <span class="lab tg2">Disseny</span>
+      <h3 class="ph3 fade">Lleugera. Discreta. Sempre a punt.</h3>
+      <p class="pp fade">Una sola peça de PLA gris que s'adapta al front amb una cinta elàstica. La càmera queda al centre, el botó al costat, i dues formes punxegudes coronen el conjunt.</p>
+      <dl class="pspec fade">
+        <div><dt class="lab">Mides</dt><dd>180 × 90 × 176 mm</dd></div>
+        <div><dt class="lab">Càmera</dt><dd>ESP32-CAM · OV3660 · 3 MP</dd></div>
+        <div><dt class="lab">Material</dt><dd>PLA gris imprès en 3D · cinta elàstica</dd></div>
+        <div><dt class="lab">Connexió</dt><dd>Notificació i informe al mòbil de l'agent</dd></div>
+      </dl>
+      <button class="buy fade" type="button" id="buy">Sol·licitar una demostració <i>→</i></button>
+      <p class="nope" id="nope" hidden>IRIDA no està a la venda. <b>I esperem que no ho estigui mai.</b></p>
+    </div>
+  </div>
 </section>
 
+<!-- 3 · ELS DEU ESTATS -->
+<section class="prod states" id="estats">
+  <div class="wrap">
+    <div class="prow lab"><span>Què detecta</span><span>Confiança del sistema</span></div>
+    <h2 class="ptitle" data-rv><span class="rv"><span>Deu estats.</span></span><span class="rv"><span><em>Un veredicte.</em></span></span></h2>
+    <ol class="slist">
+      <li class="fade" style="--v:.87"><span class="sn">Cooperatiu</span><span class="lab sr r0">Risc molt baix</span><span class="sb"><i></i></span><b>87 %</b></li>
+      <li class="fade" style="--v:.82"><span class="sn">Distret</span><span class="lab sr r1">Risc baix</span><span class="sb"><i></i></span><b>82 %</b></li>
+      <li class="fade" style="--v:.85"><span class="sn">Esgotat</span><span class="lab sr r1">Risc baix</span><span class="sb"><i></i></span><b>85 %</b></li>
+      <li class="fade" style="--v:.70"><span class="sn">Desconfiat</span><span class="lab sr r2">Risc moderat</span><span class="sb"><i></i></span><b>70 %</b></li>
+      <li class="fade" style="--v:.76"><span class="sn">Nerviós</span><span class="lab sr r2">Risc moderat</span><span class="sb"><i></i></span><b>76 %</b></li>
+      <li class="fade" style="--v:.67"><span class="sn">Evasiu</span><span class="lab sr r2">Risc moderat</span><span class="sb"><i></i></span><b>67 %</b></li>
+      <li class="fade" style="--v:.61"><span class="sn">Desorientat</span><span class="lab sr r3">Risc elevat</span><span class="sb"><i></i></span><b>61 %</b></li>
+      <li class="fade" style="--v:.59"><span class="sn">Hipervigilant</span><span class="lab sr r3">Risc elevat</span><span class="sb"><i></i></span><b>59 %</b></li>
+      <li class="fade" style="--v:.72"><span class="sn">Irritat</span><span class="lab sr r3">Risc elevat</span><span class="sb"><i></i></span><b>72 %</b></li>
+      <li class="fade" style="--v:.41"><span class="sn">Amenaça potencial</span><span class="lab sr r4">Risc crític</span><span class="sb"><i></i></span><b>41 %</b></li>
+    </ol>
+    <p class="snote fade">El veredicte més greu és el que té menys confiança. <b>I tots són inventats:</b> cap sistema pot llegir això d'un ull.</p>
+  </div>
+</section>
+
+<!-- 4 · MANIFEST -->
+<section class="mani" id="manifest">
+  <div class="wrap">
+    <span class="lab tg2">Per què IRIDA</span>
+    <h2 class="mq" data-rv><span class="rv"><span>I si la tecnologia</span></span><span class="rv"><span>deixés de ser una ajuda</span></span><span class="rv"><span>per ser <em>qui decideix?</em></span></span></h2>
+    <div class="mcols">
+      <p class="fade">IRIDA neix de dues preocupacions: la facilitat amb què entreguem les nostres dades biomètriques, i la confiança cega que dipositem en la intel·ligència artificial.</p>
+      <p class="fade">Ens preocupa una societat on una persona innocent pugui ser considerada perillosa perquè una màquina interpreta els seus ulls d'una manera determinada.</p>
+      <p class="fade">No estem en contra de la IA ni del progrés. Qüestionem l'autoritat que donem a sistemes que poden tenir conseqüències reals sobre les persones.</p>
+    </div>
+    <p class="msay fade">Allò que semblava protegir-nos podria ser <em>el nostre propi diable.</em></p>
+    <div class="mend">
+      <h2 data-rv><span class="rv"><span>Un futur</span></span><span class="rv"><span>que no <em>volem.</em></span></span></h2>
+      <p class="fade">IRIDA és un producte dissenyat per qüestionar la seva pròpia existència. Potser hauríem de començar a preguntar-nos què estem entregant a la tecnologia, abans de permetre que sigui ella qui decideixi qui som.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · LES 4 PARTS (la portada de la web antiga) -->
+<section class="home" id="parts">
+  <div class="hbar lab"><span>IRIDA · Memòria del projecte</span><span>ELISAVA · DATA · 2026</span></div>
+  <div class="quads">
+    <a class="q" href="#investigacio"><div><span class="n lab">01</span><h2>Investigació</h2><p>Què revela un ull, com es captura i qui el fa servir.</p></div><span class="go lab">Entrar</span></a>
+    <a class="q" href="#camp"><div><span class="n lab">02</span><h2>Treball de camp</h2><p>Una web falsa que demanava una foto de l'ull a canvi d'un informe.</p></div><span class="go lab">Entrar</span></a>
+    <a class="q" href="#proces"><div><span class="n lab">03</span><h2>Procés</h2><p>Del tema a l'objecte: fases, decisions i prototip.</p></div><span class="go lab">Entrar</span></a>
+    <a class="q" href="#wearable"><div><span class="n lab">04</span><h2>Wearable</h2><p>Què és, com funciona i de què està fet.</p></div><span class="go lab">Entrar</span></a>
+  </div>
+  <canvas class="heye" id="heye" aria-hidden="true"></canvas>
+  <p class="hcap lab">Tria una part</p>
+</section>
+
+<!-- LES PARTS PER DINS (s'obren des de la portada de 4 parts) -->
+<div class="doc">
 <!-- 01 · INVESTIGACIÓ -->
-<section class="wrap part" id="investigacio">
+<section class="wrap part view" id="investigacio" hidden>
+  <nav class="vbar lab" aria-label="Parts de la memòria"><a class="back" href="#parts">← Les 4 parts</a><span><a href="#investigacio">01 Investigació</a><a href="#camp">02 Treball de camp</a><a href="#proces">03 Procés</a><a href="#wearable">04 Wearable</a></span></nav>
   <header class="phead">
     <span class="num">01</span>
     <div><h2 data-rv><span class="rv"><span>Investigació</span></span></h2>
@@ -446,8 +615,7 @@ html.lenis,html.lenis body{height:auto}
       <figure><div class="ph" style="background-image:url(../web/img/ref-caress.jpg)"></div><figcaption class="lab">Caress of the Gaze</figcaption></figure>
     </div>
   </div>
-    <button class="more" type="button" aria-expanded="false" aria-controls="full-investigacio"><span>Llegir-ho tot</span><i>+</i></button>
-    <div class="full" id="full-investigacio" hidden><div class="layout">
+    <div class="full"><div class="layout">
     <aside class="toc"><span class="lab mut">01 · Capítols</span><ol></ol></aside>
     <div class="body">
 
@@ -587,7 +755,8 @@ html.lenis,html.lenis body{height:auto}
 </section>
 
 <!-- 02 · TREBALL DE CAMP -->
-<section class="wrap part" id="camp">
+<section class="wrap part view" id="camp" hidden>
+  <nav class="vbar lab" aria-label="Parts de la memòria"><a class="back" href="#parts">← Les 4 parts</a><span><a href="#investigacio">01 Investigació</a><a href="#camp">02 Treball de camp</a><a href="#proces">03 Procés</a><a href="#wearable">04 Wearable</a></span></nav>
   <header class="phead">
     <span class="num">02</span>
     <div><h2 data-rv><span class="rv"><span>Treball de camp</span></span></h2>
@@ -604,8 +773,7 @@ html.lenis,html.lenis body{height:auto}
     </div>
     <div class="btns fade"><a class="btn acc" href="../web/">Provar l'experiment <i>→</i></a></div>
   </div>
-    <button class="more" type="button" aria-expanded="false" aria-controls="full-camp"><span>Llegir-ho tot</span><i>+</i></button>
-    <div class="full" id="full-camp" hidden><div class="layout">
+    <div class="full"><div class="layout">
     <aside class="toc"><span class="lab mut">02 · Apartats</span><ol></ol></aside>
     <div class="body">
       <section id="c-experiment" data-toc="L'experiment">
@@ -652,7 +820,8 @@ html.lenis,html.lenis body{height:auto}
 </section>
 
 <!-- 03 · PROCÉS -->
-<section class="wrap part" id="proces">
+<section class="wrap part view" id="proces" hidden>
+  <nav class="vbar lab" aria-label="Parts de la memòria"><a class="back" href="#parts">← Les 4 parts</a><span><a href="#investigacio">01 Investigació</a><a href="#camp">02 Treball de camp</a><a href="#proces">03 Procés</a><a href="#wearable">04 Wearable</a></span></nav>
   <header class="phead">
     <span class="num">03</span>
     <div><h2 data-rv><span class="rv"><span>Procés</span></span></h2>
@@ -672,8 +841,7 @@ html.lenis,html.lenis body{height:auto}
       <figure><div><img src="img/top.jpg" alt="Vista superior de la diadema" loading="lazy"></div><figcaption class="cp lab">Superior</figcaption></figure>
     </div>
   </div>
-    <button class="more" type="button" aria-expanded="false" aria-controls="full-proces"><span>Llegir-ho tot</span><i>+</i></button>
-    <div class="full" id="full-proces" hidden><div class="layout">
+    <div class="full"><div class="layout">
     <aside class="toc"><span class="lab mut">03 · Apartats</span><ol></ol></aside>
     <div class="body">
       <section id="p-fases" data-toc="Fases">
@@ -700,7 +868,8 @@ html.lenis,html.lenis body{height:auto}
 </section>
 
 <!-- 04 · WEARABLE -->
-<section class="wrap part" id="wearable">
+<section class="wrap part view" id="wearable" hidden>
+  <nav class="vbar lab" aria-label="Parts de la memòria"><a class="back" href="#parts">← Les 4 parts</a><span><a href="#investigacio">01 Investigació</a><a href="#camp">02 Treball de camp</a><a href="#proces">03 Procés</a><a href="#wearable">04 Wearable</a></span></nav>
   <header class="phead">
     <span class="num">04</span>
     <div><h2 data-rv><span class="rv"><span>Wearable</span></span></h2>
@@ -719,8 +888,7 @@ html.lenis,html.lenis body{height:auto}
       <div class="btns fade"><a class="btn" href="../diadema3d/">Veure en 3D <i>→</i></a><a class="btn acc" href="../web/ull.html?img=img/mostra.jpg&amp;n=03">Veure un informe <i>→</i></a></div>
     </div>
   </div>
-    <button class="more" type="button" aria-expanded="false" aria-controls="full-wearable"><span>Llegir-ho tot</span><i>+</i></button>
-    <div class="full" id="full-wearable" hidden><div class="layout">
+    <div class="full"><div class="layout">
     <aside class="toc"><span class="lab mut">04 · Apartats</span><ol></ol></aside>
     <div class="body">
       <section id="w-concepte" data-toc="Concepte">
@@ -764,37 +932,7 @@ html.lenis,html.lenis body{height:auto}
 </section>
 </div>
 
-<!-- 05 · REFLEXIÓ -->
-<section class="dk">
-  <div class="wrap part" id="reflexio">
-    <header class="phead">
-      <span class="num">05</span>
-      <div><h2 data-rv><span class="rv"><span>Reflexió</span></span></h2>
-      <p class="fade">Dues preocupacions cada cop més relacionades: la facilitat amb què entreguem les dades i la confiança cega en la intel·ligència artificial.</p></div>
-    </header>
-    <div class="sum">
-    <p class="say fade">Allò que semblava protegir-nos podria ser <em>el nostre propi diable.</em></p>
-  </div>
-    <button class="more" type="button" aria-expanded="false" aria-controls="full-reflexio"><span>Llegir-ho tot</span><i>+</i></button>
-    <div class="full" id="full-reflexio" hidden><div class="layout">
-      <span></span>
-      <div class="body">
-        <div class="pr fade">
-          <p>Ens preocupa imaginar una societat on una persona innocent pugui ser considerada perillosa simplement perquè una màquina interpreta els seus ulls d'una manera determinada. Fins i tot si la tecnologia arribés a obtenir informació molt precisa, això no voldria dir que pogués comprendre les nostres intencions o decidir si som culpables.</p>
-          <p>El disseny de l'objecte també forma part del discurs. Les dues prolongacions punxegudes, que recorden unes banyes, introdueixen una ironia intencionada: presentem com una innovació beneficiosa allò que podria convertir-se en una amenaça.</p>
-          <p>No estem en contra de la intel·ligència artificial ni del progrés tecnològic. Qüestionem la facilitat amb què cedim la nostra informació i l'autoritat que atorguem a sistemes les interpretacions dels quals poden tenir conseqüències reals sobre les persones.</p>
-        </div>
-      </div>
-    </div></div>
-  </div>
-
-  <!-- TANCAMENT -->
-  <div class="wrap end">
-    <h2 data-rv><span class="rv"><span>Un futur</span></span><span class="rv"><span>que no <em>volem.</em></span></span></h2>
-    <div class="pr fade">
-      <p>IRIDA és un producte que hem dissenyat per qüestionar la seva pròpia existència. Representa un futur que no volem assolir, però que ens convida a reflexionar sobre decisions que ja estem prenent avui.</p>
-      <p>Potser hauríem de començar a qüestionar-nos què estem entregant a la tecnologia, abans de permetre que sigui ella qui decideixi qui som.</p>
-    </div>
+<footer class="foot2"><div class="wrap">
     <footer class="foot lab">
       <span>IRIDA<br>Wearable especulatiu</span>
       <span>Xavi Baró<br>Nil Solà</span>
@@ -802,8 +940,7 @@ html.lenis,html.lenis body{height:auto}
       <span><a href="#top">Tornar a dalt ↑</a><br>ELISAVA · DATA 2026</span>
     </footer>
     <p class="credit">Cap del maniquí: escaneig de Lee Perry-Smith (Infinite Realities), llicència CC BY 3.0.</p>
-  </div>
-</section>
+</div></footer>
 </main>
 
 <script>{
@@ -834,20 +971,71 @@ function mark(){const y=innerHeight*.35;let cur=null;
   for(const [,a] of tocs)a.classList.toggle('on',a===cur)}
 addEventListener('scroll',mark,{passive:true});mark();
 
-/* botons «Llegir-ho tot» */
-const mores=[...document.querySelectorAll('.more:not(.all)')];
-function setOpen(b,open){const f=document.getElementById(b.getAttribute('aria-controls'));f.hidden=!open;b.setAttribute('aria-expanded',open);b.firstChild.textContent=open?'Amagar':'Llegir-ho tot'}
-const relayout=()=>{try{window.lenis&&window.lenis.resize()}catch(e){}mark()};
-mores.forEach(b=>b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')!=='true';setOpen(b,open);relayout()}));
-const all=document.querySelector('.more.all');
-all&&all.addEventListener('click',()=>{const open=all.getAttribute('aria-expanded')!=='true';mores.forEach(b=>setOpen(b,open));all.setAttribute('aria-expanded',open);all.firstChild.textContent=open?'Tancar tota la memòria':'Obrir tota la memòria';relayout()});
+/* ---------- «Sol·licitar una demostració» ---------- */
+const buy=document.getElementById('buy');
+buy&&buy.addEventListener('click',()=>{const n=document.getElementById('nope');n.hidden=false;buy.disabled=true;buy.style.opacity=.35;try{window.lenis&&window.lenis.resize()}catch(e){}});
+
+/* ---------- les 4 parts: entrar i sortir (amb l'historial del navegador) ---------- */
+const views=[...document.querySelectorAll('.view')];
+const reduceM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function goTo(el){if(!el)return;try{window.lenis&&window.lenis.resize()}catch(e){}
+  const y=el.getBoundingClientRect().top+scrollY-(el.closest('.view')&&el.classList.contains('view')?0:20);
+  requestAnimationFrame(()=>{if(window.lenis)window.lenis.scrollTo(Math.max(0,y),{duration:1.2});else scrollTo({top:y,behavior:reduceM?'auto':'smooth'})})}
+function route(h,scroll){
+  const el=h?document.getElementById(h):null,v=el?el.closest('.view'):null;
+  if(v)views.forEach(x=>x.hidden=x!==v);
+  else if(h==='parts')views.forEach(x=>x.hidden=true);
+  document.querySelectorAll('.vbar span a').forEach(a=>a.classList.toggle('on',v&&a.getAttribute('href')==='#'+v.id));
+  mark();if(scroll&&el)goTo(el);
+}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href').slice(1);
+  if(!h||!document.getElementById(h))return;e.preventDefault();history.pushState(null,'','#'+h);route(h,true)});
+addEventListener('popstate',()=>route(location.hash.slice(1),true));
+if(location.hash)setTimeout(()=>route(location.hash.slice(1),true),60);
+
+/* ---------- l'ull de la portada de 4 parts (mira la part on tens el ratolí) ---------- */
+(function(){
+  const cv=document.getElementById('heye');if(!cv)return;const x=cv.getContext('2d'),home=document.getElementById('parts');
+  let W=0,H=0,tx=0,ty=0,lx=0,ly=0,t=0,blink=0,next=2,phase=0,hq=-1,on=false,last=performance.now();
+  const dirs=[[-1,-1],[1,-1],[-1,1],[1,1]];
+  function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let r=Math.imul(s^s>>>15,1|s);r=r+Math.imul(r^r>>>7,61|r)^r;return((r^r>>>14)>>>0)/4294967296}}
+  const SP=document.createElement('canvas');SP.width=SP.height=400;{const c=SP.getContext('2d'),R=200,r=rng(77);
+    let g=c.createRadialGradient(R,R,R*.2,R,R,R);g.addColorStop(0,'#1d5a43');g.addColorStop(.6,'#0E3B2C');g.addColorStop(1,'#050605');c.fillStyle=g;c.beginPath();c.arc(R,R,R,0,7);c.fill();
+    for(let i=0;i<420;i++){const a=r()*7,r1=.6+r()*.4,b=(r()-.5)*.12;c.strokeStyle=`rgba(143,209,176,${.1+r()*.5})`;c.lineWidth=.4+r()*1.4;c.beginPath();c.moveTo(R+Math.cos(a)*R*.25,R+Math.sin(a)*R*.25);c.lineTo(R+Math.cos(a+b)*R*r1,R+Math.sin(a+b)*R*r1);c.stroke()}
+    g=c.createRadialGradient(R,R,R*.82,R,R,R);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.9)');c.fillStyle=g;c.beginPath();c.arc(R,R,R,0,7);c.fill()}
+  function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)}
+  size();addEventListener('resize',size);
+  document.querySelectorAll('.q').forEach((q,i)=>{q.addEventListener('mouseenter',()=>hq=i);q.addEventListener('mouseleave',()=>hq=-1);q.addEventListener('focus',()=>hq=i);q.addEventListener('blur',()=>hq=-1)});
+  addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2},{passive:true});
+  function draw(){x.clearRect(0,0,W,H);
+    const mob=W<=640,cx=W/2,cy=H/2,ew=mob?Math.min(W*.2,80):Math.min(W*.15,H*.28),eh=ew*.44;
+    const gx=hq>=0?dirs[hq][0]:tx,gy=hq>=0?dirs[hq][1]:ty;lx+=(gx-lx)*.08;ly+=(gy-ly)*.08;
+    x.save();x.beginPath();x.moveTo(cx-ew*1.15,cy);x.quadraticCurveTo(cx,cy-eh*2.6,cx+ew*1.15,cy);x.quadraticCurveTo(cx,cy+eh*2.6,cx-ew*1.15,cy);x.fillStyle='#0e0e0d';x.fill();x.restore();
+    const e2=eh*Math.max(.015,1-blink);
+    x.save();x.beginPath();x.moveTo(cx-ew,cy);x.quadraticCurveTo(cx,cy-e2*2.1,cx+ew,cy);x.quadraticCurveTo(cx,cy+e2*2.1,cx-ew,cy);x.closePath();
+    x.lineWidth=1.5;x.strokeStyle='#e8e3da';x.stroke();x.clip();
+    const R=eh*1.05,ix=cx+lx*ew*.42,iy=cy+ly*eh*.45,p=.3+.05*Math.sin(t*.7)+.02*Math.sin(t*2.3)+(hq>=0?.08:0);
+    x.drawImage(SP,ix-R,iy-R,2*R,2*R);
+    x.beginPath();x.arc(ix,iy,R*p,0,7);x.fillStyle='#000';x.fill();
+    x.beginPath();x.arc(ix-R*.15,iy-R*.17,R*.06,0,7);x.fillStyle='#e8e3da';x.fill();
+    const sy=cy-eh*1.2+((t*60)%(eh*2.4));x.fillStyle='#3FBF85';x.globalAlpha=.5;x.fillRect(cx-ew,sy,ew*2,1);x.globalAlpha=1;
+    x.restore();
+    if(!mob){x.strokeStyle='rgba(63,191,133,.6)';x.lineWidth=1;x.setLineDash([2,6]);x.beginPath();x.arc(cx,cy,ew*1.32,0,7);x.stroke();x.setLineDash([]);
+      x.strokeStyle='rgba(232,227,218,.18)';x.beginPath();x.arc(cx,cy,ew*1.6,0,7);x.stroke();
+      for(let a=0;a<72;a++){const an=a/72*Math.PI*2+t*.05,l=a%6===0?10:4;x.beginPath();x.moveTo(cx+Math.cos(an)*ew*1.6,cy+Math.sin(an)*ew*1.6);x.lineTo(cx+Math.cos(an)*(ew*1.6+l),cy+Math.sin(an)*(ew*1.6+l));x.stroke()}}
+  }
+  function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
+    if(phase===0){next-=dt;if(next<=0)phase=1}else if(phase===1){blink=Math.min(1,blink+dt*9);if(blink>=1)phase=2}else{blink=Math.max(0,blink-dt*7);if(blink<=0){phase=0;next=3+Math.random()*3}}
+    if(on){draw();requestAnimationFrame(loop)}}
+  new IntersectionObserver(([e])=>{const was=on;on=e.isIntersecting;if(on&&!was){last=performance.now();requestAnimationFrame(loop)}}).observe(home);
+})();
 }</script>
 
 <!-- scroll suau a tota la pàgina -->
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 <script>
 try{if(window.Lenis&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  const l=new Lenis({lerp:.085,anchors:true});window.lenis=l;
+  const l=new Lenis({lerp:.085});window.lenis=l;
   (function f(t){l.raf(t);requestAnimationFrame(f)})(0);
 }}catch(e){}
 </script>
