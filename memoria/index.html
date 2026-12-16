@@ -157,6 +157,54 @@ body.away .tab{transform:none}
 .btn.acc{background:var(--acc);color:var(--ink)}
 .btn.acc:hover{background:var(--ink);color:var(--bone)}
 
+/* resum gràfic de cada part + botó per llegir-ho tot */
+.sum{margin-top:clamp(50px,6vw,90px)}
+.say{font-weight:700;font-size:clamp(32px,4vw,70px);line-height:1.02;letter-spacing:-.045em;max-width:21ch}
+.say em{font-style:normal;color:var(--accD)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:clamp(50px,6vw,90px)}
+.kpis div{border-top:var(--rule);padding-top:14px}
+.kpis b{display:block;font-family:var(--title);font-weight:900;font-size:clamp(54px,5.6vw,104px);line-height:.85;white-space:nowrap}
+.kpis span{display:block;margin-top:12px;font-size:15px;line-height:1.4;opacity:.72;max-width:22ch}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(40px,5vw,70px)}
+.strip .ph{aspect-ratio:1;filter:grayscale(1) contrast(1.05)}
+.strip figcaption{margin-top:9px}
+.ups span{display:block;color:var(--accD)}
+.ups b{display:block;font-family:var(--title);font-weight:900;font-size:clamp(130px,24vw,420px);line-height:.78;margin-top:14px;letter-spacing:-.01em}
+.flow{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:clamp(40px,5vw,70px)}
+.flow li{border-top:var(--rule);padding-top:12px;font-weight:700;font-size:clamp(18px,1.5vw,23px);line-height:1.2;letter-spacing:-.02em}
+.flow b{display:block;font-family:var(--title);font-weight:900;font-size:clamp(46px,4vw,66px);line-height:.85;color:var(--accD);margin-bottom:14px;letter-spacing:0}
+.verd{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 44px;margin-top:clamp(40px,5vw,70px);border-top:var(--rule);padding-top:16px}
+.verd div{display:flex;align-items:flex-end;gap:12px}
+.verd b{font-family:var(--title);font-weight:900;font-size:clamp(70px,7vw,120px);line-height:.8}
+.verd p{font-size:15px;line-height:1.45;opacity:.72;max-width:26ch}
+.tlh{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.tlh li{border-top:var(--rule);padding-top:12px;position:relative}
+.tlh li::before{content:"";position:absolute;left:0;top:-6px;width:11px;height:11px;border-radius:50%;background:var(--accD)}
+.tlh b{display:block;font-family:var(--title);font-weight:900;font-size:clamp(50px,4.6vw,80px);line-height:.85;color:var(--accD);margin-top:10px}
+.tlh h4{margin-top:12px;font-weight:700;font-size:clamp(18px,1.5vw,24px);letter-spacing:-.02em}
+.tlh span{display:block;margin-top:6px}
+.wsum{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:start}
+.wsum .ph{aspect-ratio:4/5;filter:grayscale(1) contrast(1.05)}
+.bigspec{border-top:var(--rule)}
+.bigspec div{padding:12px 0 14px;border-bottom:var(--hair)}
+.bigspec dd{margin-top:6px;font-family:var(--title);font-weight:900;text-transform:uppercase;font-size:clamp(34px,3.4vw,60px);line-height:.88}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:34px;font-family:var(--title);font-weight:900;text-transform:uppercase;font-size:clamp(28px,2.6vw,44px);line-height:1}
+.chain i{font-style:normal;color:var(--accD)}
+.more{display:inline-flex;align-items:center;gap:18px;margin-top:clamp(44px,5vw,70px);background:none;border:1.5px solid currentColor;color:inherit;font:700 13px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:15px 18px 14px;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.more i{font-style:normal;font-size:20px;line-height:.6;transition:transform .35s var(--ease)}
+.more:hover{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+.dk .more:hover{background:var(--bone);color:var(--black);border-color:var(--bone)}
+.more[aria-expanded="true"] i{transform:rotate(45deg)}
+.intro .more{margin-top:28px}
+.full{animation:open .7s var(--ease)}
+@keyframes open{from{opacity:0;transform:translateY(20px)}}
+@media (max-width:860px){
+  .kpis,.strip,.flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpis b{font-size:11vw}
+  .tlh{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}
+  .wsum{grid-template-columns:minmax(0,1fr)}
+}
+
 /* reflexió i tancament (fosc) */
 .dk{background:var(--black);color:var(--bone);--rule:1.5px solid var(--bone);--hair:1px solid rgba(232,227,218,.16);--accD:var(--acc)}
 .dk .big em{color:var(--acc)}
@@ -373,6 +421,7 @@ html.lenis,html.lenis body{height:auto}
     <a href="#wearable"><span class="num">04</span><h2>Wearable</h2><p>Què és, com funciona i de què està fet.</p><i>→</i></a>
     <a href="#reflexio"><span class="num">05</span><h2>Reflexió</h2><p>Per què hem dissenyat un producte que qüestiona la seva pròpia existència.</p><i>→</i></a>
   </nav>
+  <button class="more all" type="button"><span>Obrir tota la memòria</span><i>+</i></button>
 </section>
 
 <!-- 01 · INVESTIGACIÓ -->
@@ -382,7 +431,23 @@ html.lenis,html.lenis body{height:auto}
     <div><h2 data-rv><span class="rv"><span>Investigació</span></span></h2>
     <p class="fade">Abans de dissenyar res, volíem entendre què es pot saber d'una persona només mirant-li els ulls, qui ho està fent ja i què en diu la llei.</p></div>
   </header>
-  <div class="layout">
+  <div class="sum">
+    <p class="say fade">Un ull diu qui ets, com estàs i què mires. I avui el pot llegir <em>qualsevol càmera.</em></p>
+    <div class="kpis fade">
+      <div><b>2.048</b><span>bits per identificar un iris</span></div>
+      <div><b>91 %</b><span>accepta condicions sense llegir-les</span></div>
+      <div><b>+1.000 M</b><span>iris registrats a l'Índia</span></div>
+      <div><b>2024</b><span>Espanya suspèn l'escaneig d'iris de World</span></div>
+    </div>
+    <div class="strip fade">
+      <figure><div class="ph" style="background-image:url(../web/img/ref-reflectacles.jpg)"></div><figcaption class="lab">Reflectacles</figcaption></figure>
+      <figure><div class="ph" style="background-image:url(../web/img/ref-privacy-visor.jpg)"></div><figcaption class="lab">Privacy Visor</figcaption></figure>
+      <figure><div class="ph" style="background-image:url(../web/img/ref-fws.jpg)"></div><figcaption class="lab">Facial Weaponization Suite</figcaption></figure>
+      <figure><div class="ph" style="background-image:url(../web/img/ref-caress.jpg)"></div><figcaption class="lab">Caress of the Gaze</figcaption></figure>
+    </div>
+  </div>
+    <button class="more" type="button" aria-expanded="false" aria-controls="full-investigacio"><span>Llegir-ho tot</span><i>+</i></button>
+    <div class="full" id="full-investigacio" hidden><div class="layout">
     <aside class="toc"><span class="lab mut">01 · Capítols</span><ol></ol></aside>
     <div class="body">
 
@@ -518,7 +583,7 @@ html.lenis,html.lenis body{height:auto}
         </ol>
       </section>
     </div>
-  </div>
+  </div></div>
 </section>
 
 <!-- 02 · TREBALL DE CAMP -->
@@ -528,7 +593,19 @@ html.lenis,html.lenis body{height:auto}
     <div><h2 data-rv><span class="rv"><span>Treball de camp</span></span></h2>
     <p class="fade">«Gràcies per regalar-nos el teu ull.» Una web amb aspecte de servei real per comprovar de prop fins on arriba la gent per un informe gratuït.</p></div>
   </header>
-  <div class="layout">
+  <div class="sum">
+    <div class="ups fade"><span class="lab">«Gràcies per regalar-nos el teu ull»</span><b>UPSSS</b></div>
+    <ol class="flow fade">
+      <li><b>01</b>Un cartell amb un QR</li><li><b>02</b>Un informe «gratis» de l'iris</li><li><b>03</b>Una foto i condicions abusives</li><li><b>04</b>L'ensurt i l'explicació</li>
+    </ol>
+    <div class="verd fade">
+      <div><b>2</b><span class="tag ok">Cert</span></div><div><b>3</b><span class="tag mid">Exagerat</span></div><div><b>1</b><span class="tag no">Fals</span></div>
+      <p>Les sis promeses de la web falsa, revisades una per una.</p>
+    </div>
+    <div class="btns fade"><a class="btn acc" href="../web/">Provar l'experiment <i>→</i></a></div>
+  </div>
+    <button class="more" type="button" aria-expanded="false" aria-controls="full-camp"><span>Llegir-ho tot</span><i>+</i></button>
+    <div class="full" id="full-camp" hidden><div class="layout">
     <aside class="toc"><span class="lab mut">02 · Apartats</span><ol></ol></aside>
     <div class="body">
       <section id="c-experiment" data-toc="L'experiment">
@@ -571,7 +648,7 @@ html.lenis,html.lenis body{height:auto}
         </table></div>
       </section>
     </div>
-  </div>
+  </div></div>
 </section>
 
 <!-- 03 · PROCÉS -->
@@ -581,7 +658,22 @@ html.lenis,html.lenis body{height:auto}
     <div><h2 data-rv><span class="rv"><span>Procés</span></span></h2>
     <p class="fade">Com hem arribat de la pregunta a l'objecte: cada fase amb les seves decisions.</p></div>
   </header>
-  <div class="layout">
+  <div class="sum">
+    <ol class="tlh fade">
+      <li><b>01</b><h4>Tema</h4><span class="lab mut">Setmanes 1–2</span></li>
+      <li><b>02</b><h4>Investigació</h4><span class="lab mut">Setmanes 3–5</span></li>
+      <li><b>03</b><h4>Concepte</h4><span class="lab mut">Setmanes 6–7</span></li>
+      <li><b>04</b><h4>Prototip</h4><span class="lab mut">Setmanes 8–10</span></li>
+      <li><b>05</b><h4>Presentació</h4><span class="lab mut">Entrega</span></li>
+    </ol>
+    <div class="views fade">
+      <figure><div><img src="img/front.jpg" alt="Vista frontal de la diadema" loading="lazy"></div><figcaption class="cp lab">Frontal</figcaption></figure>
+      <figure><div><img src="img/lateral.jpg" alt="Vista lateral de la diadema" loading="lazy"></div><figcaption class="cp lab">Lateral</figcaption></figure>
+      <figure><div><img src="img/top.jpg" alt="Vista superior de la diadema" loading="lazy"></div><figcaption class="cp lab">Superior</figcaption></figure>
+    </div>
+  </div>
+    <button class="more" type="button" aria-expanded="false" aria-controls="full-proces"><span>Llegir-ho tot</span><i>+</i></button>
+    <div class="full" id="full-proces" hidden><div class="layout">
     <aside class="toc"><span class="lab mut">03 · Apartats</span><ol></ol></aside>
     <div class="body">
       <section id="p-fases" data-toc="Fases">
@@ -604,7 +696,7 @@ html.lenis,html.lenis body{height:auto}
         </div>
       </section>
     </div>
-  </div>
+  </div></div>
 </section>
 
 <!-- 04 · WEARABLE -->
@@ -614,7 +706,21 @@ html.lenis,html.lenis body{height:auto}
     <div><h2 data-rv><span class="rv"><span>Wearable</span></span></h2>
     <p class="fade">L'objecte final: una diadema amb una càmera al front que llegeix els ulls de qui tens davant.</p></div>
   </header>
-  <div class="layout">
+  <div class="sum wsum">
+    <figure class="fade"><div class="ph" style="background-image:url(img/posada.jpg)"></div></figure>
+    <div>
+      <dl class="bigspec fade">
+        <div><dt class="lab mut">Mides</dt><dd>180 × 90 × 176 mm</dd></div>
+        <div><dt class="lab mut">Càmera</dt><dd>ESP32-CAM · 3 MP</dd></div>
+        <div><dt class="lab mut">Material</dt><dd>PLA gris imprès en 3D</dd></div>
+        <div><dt class="lab mut">Resultat</dt><dd>Un informe al mòbil</dd></div>
+      </dl>
+      <p class="chain fade"><span>Mira</span><i>→</i><span>Prem</span><i>→</i><span>Llegeix</span><i>→</i><span>Conclou</span></p>
+      <div class="btns fade"><a class="btn" href="../diadema3d/">Veure en 3D <i>→</i></a><a class="btn acc" href="../web/ull.html?img=img/mostra.jpg&amp;n=03">Veure un informe <i>→</i></a></div>
+    </div>
+  </div>
+    <button class="more" type="button" aria-expanded="false" aria-controls="full-wearable"><span>Llegir-ho tot</span><i>+</i></button>
+    <div class="full" id="full-wearable" hidden><div class="layout">
     <aside class="toc"><span class="lab mut">04 · Apartats</span><ol></ol></aside>
     <div class="body">
       <section id="w-concepte" data-toc="Concepte">
@@ -654,7 +760,7 @@ html.lenis,html.lenis body{height:auto}
         </div>
       </section>
     </div>
-  </div>
+  </div></div>
 </section>
 </div>
 
@@ -666,7 +772,11 @@ html.lenis,html.lenis body{height:auto}
       <div><h2 data-rv><span class="rv"><span>Reflexió</span></span></h2>
       <p class="fade">Dues preocupacions cada cop més relacionades: la facilitat amb què entreguem les dades i la confiança cega en la intel·ligència artificial.</p></div>
     </header>
-    <div class="layout">
+    <div class="sum">
+    <p class="say fade">Allò que semblava protegir-nos podria ser <em>el nostre propi diable.</em></p>
+  </div>
+    <button class="more" type="button" aria-expanded="false" aria-controls="full-reflexio"><span>Llegir-ho tot</span><i>+</i></button>
+    <div class="full" id="full-reflexio" hidden><div class="layout">
       <span></span>
       <div class="body">
         <div class="pr fade">
@@ -674,9 +784,8 @@ html.lenis,html.lenis body{height:auto}
           <p>El disseny de l'objecte també forma part del discurs. Les dues prolongacions punxegudes, que recorden unes banyes, introdueixen una ironia intencionada: presentem com una innovació beneficiosa allò que podria convertir-se en una amenaça.</p>
           <p>No estem en contra de la intel·ligència artificial ni del progrés tecnològic. Qüestionem la facilitat amb què cedim la nostra informació i l'autoritat que atorguem a sistemes les interpretacions dels quals poden tenir conseqüències reals sobre les persones.</p>
         </div>
-        <p class="big fade">Allò que semblava protegir-nos podria ser <em>el nostre propi diable.</em></p>
       </div>
-    </div>
+    </div></div>
   </div>
 
   <!-- TANCAMENT -->
@@ -724,6 +833,14 @@ function mark(){const y=innerHeight*.35;let cur=null;
   for(const [s,a] of tocs){const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y)cur=a}
   for(const [,a] of tocs)a.classList.toggle('on',a===cur)}
 addEventListener('scroll',mark,{passive:true});mark();
+
+/* botons «Llegir-ho tot» */
+const mores=[...document.querySelectorAll('.more:not(.all)')];
+function setOpen(b,open){const f=document.getElementById(b.getAttribute('aria-controls'));f.hidden=!open;b.setAttribute('aria-expanded',open);b.firstChild.textContent=open?'Amagar':'Llegir-ho tot'}
+const relayout=()=>{try{window.lenis&&window.lenis.resize()}catch(e){}mark()};
+mores.forEach(b=>b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')!=='true';setOpen(b,open);relayout()}));
+const all=document.querySelector('.more.all');
+all&&all.addEventListener('click',()=>{const open=all.getAttribute('aria-expanded')!=='true';mores.forEach(b=>setOpen(b,open));all.setAttribute('aria-expanded',open);all.firstChild.textContent=open?'Tancar tota la memòria':'Obrir tota la memòria';relayout()});
 }</script>
 
 <!-- scroll suau a tota la pàgina -->
