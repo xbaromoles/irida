@@ -334,6 +334,43 @@ figure[data-r].in img,.im[data-r].in img,.renders[data-r].in img{transform:none}
 .flow li{background:var(--card);border-radius:18px;padding:24px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;font-size:18px}
 .flow li b{font-weight:300;font-size:44px;letter-spacing:-.04em;line-height:1}
 .flow li:last-child{background:var(--red);color:#fff}
+.ex h3.st{font-weight:400;font-size:clamp(26px,2.4vw,36px);letter-spacing:-.025em;line-height:1.1;margin-top:clamp(70px,10vh,120px)}
+.ex .stl{margin-top:12px;max-width:58ch;font-size:17px;line-height:1.5;color:var(--mut)}
+.eyep{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.eyep>div{display:flex;flex-direction:column;gap:12px;min-height:250px;padding:26px;border-radius:20px;background:var(--card)}
+.eyep h4{font:12px var(--mono);color:var(--mut)}
+.eyep b{font-weight:300;font-size:clamp(26px,2.2vw,34px);letter-spacing:-.03em;line-height:1.05}
+.eyep p{font-size:15px;line-height:1.5;color:var(--mut)}
+.eyep small{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font:12px var(--mono);color:var(--mut)}
+.eyep small em{font-style:normal;color:var(--ink)}
+.uses{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:30px}
+.uses li{padding-top:16px;border-top:1px solid var(--line)}
+.uses b{display:block;font-weight:500;font-size:18px}
+.uses span{display:block;margin-top:8px;font-size:15px;line-height:1.5;color:var(--mut)}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:34px}
+.cases>div{padding:26px;border-radius:20px;border:1px solid var(--line)}
+.cases h4{font-weight:400;font-size:24px;letter-spacing:-.02em}
+.cases p{margin-top:10px;font-size:16px;line-height:1.55;color:var(--mut)}
+.law{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:end;margin-top:26px}
+.law p{font-size:17px;line-height:1.55;color:var(--mut)}
+.law p+p{margin-top:14px}
+.law blockquote{font-weight:300;font-size:clamp(32px,3.4vw,54px);letter-spacing:-.035em;line-height:1.05}
+.ex .refs{margin-top:30px}
+.concl{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:30px}
+.concl li{padding-top:16px;border-top:1px solid var(--line)}
+.concl b{font:12px var(--mono);color:var(--red)}
+.concl h4{margin-top:12px;font-weight:500;font-size:19px;line-height:1.25}
+.concl p{margin-top:8px;font-size:15px;line-height:1.5;color:var(--mut)}
+.claims{list-style:none;margin-top:26px;border-top:1px solid var(--line)}
+.claims li{display:grid;grid-template-columns:minmax(0,1.1fr) 110px minmax(0,1.6fr);gap:24px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.claims span{font-size:18px}
+.claims em{justify-self:start;font:12px var(--mono);font-style:normal;padding:5px 10px;border-radius:99px}
+.claims .v1{background:rgba(127,220,170,.14);color:#7fdcaa}
+.claims .v2{background:rgba(242,184,75,.14);color:#f2b84b}
+.claims .v3{background:rgba(255,59,48,.16);color:#ff6a5e}
+.claims small{font-size:15px;line-height:1.5;color:var(--mut)}
+@media (max-width:900px){.eyep,.uses,.concl{grid-template-columns:repeat(2,minmax(0,1fr))}.cases,.law{grid-template-columns:minmax(0,1fr)}.claims li{grid-template-columns:minmax(0,1fr) auto;gap:8px 14px}.claims small{grid-column:1/-1}}
+@media (max-width:520px){.eyep,.uses,.concl{grid-template-columns:minmax(0,1fr)}.eyep>div{min-height:0}}
 .res{display:flex;flex-wrap:wrap;gap:30px;margin-top:30px;align-items:baseline}
 .res b{font-weight:300;font-size:56px;letter-spacing:-.04em;margin-right:8px}
 .tl{list-style:none;margin-top:clamp(40px,6vh,70px);border-top:1px solid var(--line)}
@@ -753,14 +790,47 @@ html.hz-on .mtx>*{opacity:0}
 <section class="ex" id="investigacio">
   <div class="hdr">
     <div><h2 data-r>Un ull diu qui ets, com estàs i què mires.</h2>
-    <p class="lead" data-r style="--i:1">Abans de dissenyar res vam investigar què es pot saber d'una persona mirant-li els ulls, qui ho està fent ja i què en diu la llei.</p></div>
+    <p class="lead" data-r style="--i:1">Abans de dissenyar res vam investigar què es pot saber d'una persona mirant-li els ulls, qui ho fa ja avui i què en diu la llei. Aquí en tens el més important.</p></div>
   </div>
+
+  <h3 class="st" data-r>Què es pot llegir d'un ull</h3>
+  <p class="stl" data-r>Cada part de l'ull explica una cosa diferent. Algunes no canvien mai; d'altres canvien cada segon i no les podem controlar.</p>
+  <div class="eyep">
+    <div data-r><h4>Iris</h4><b>Qui ets</b><p>Les seves fibres es formen abans de néixer i són diferents a cada ull, fins i tot entre bessons. Es pot convertir en un codi de 2.048 bits.</p><small>Canvia: <em>mai</em></small></div>
+    <div data-r style="--i:1"><h4>Retina</h4><b>Edat i salut</b><p>Els seus vasos es poden fotografiar sense cirurgia i s'han fet servir per estimar l'edat o el risc cardiovascular.</p><small>Canvia: <em>poc</em></small></div>
+    <div data-r style="--i:2"><h4>Pupil·la</h4><b>Esforç i emoció</b><p>S'obre amb la llum, però també amb l'esforç mental i l'emoció. Des dels anys seixanta se sap que reacciona a la càrrega cognitiva.</p><small>Canvia: <em>cada segon</em></small></div>
+    <div data-r style="--i:3"><h4>Mirada</h4><b>Què t'interessa</b><p>On mires i quant temps t'hi atures revela interessos, com llegeixes i com decideixes.</p><small>Canvia: <em>cada segon</em></small></div>
+  </div>
+
   <div class="stats">
     <div data-r><b>2.048</b><span>bits per identificar un iris</span></div>
     <div data-r style="--i:1"><b>91 %</b><span>accepta condicions sense llegir-les</span></div>
     <div data-r style="--i:2"><b>+1.000 M</b><span>iris registrats a l'Índia</span></div>
     <div data-r style="--i:3"><b>2024</b><span>Espanya suspèn l'escaneig d'iris de World</span></div>
   </div>
+
+  <h3 class="st" data-r>On ja ens llegeixen els ulls</h3>
+  <p class="stl" data-r>Llegir un ull ja no demana un laboratori. Ho fem cada dia, gairebé sense adonar-nos-en.</p>
+  <ul class="uses">
+    <li data-r><b>Al mòbil</b><span>Desbloquegem el telèfon amb la cara desenes de vegades al dia.</span></li>
+    <li data-r style="--i:1"><b>A la realitat virtual</b><span>Visors com l'Apple Vision Pro segueixen la mirada i identifiquen l'usuari per l'iris.</span></li>
+    <li data-r style="--i:2"><b>A les fronteres</b><span>Aeroports i controls verifiquen la identitat amb l'iris i la cara.</span></li>
+    <li data-r style="--i:3"><b>A la publicitat</b><span>El seguiment ocular mesura què mirem d'un anunci o d'un aparador.</span></li>
+  </ul>
+  <div class="cases">
+    <div data-r><h4>World</h4><p>Escaneja l'iris amb una esfera, l'Orb, i dona criptomoneda a canvi. El 2024 l'Agència Espanyola de Protecció de Dades en va ordenar la suspensió cautelar. És el cas més proper al nostre: un de nosaltres s'hi havia deixat escanejar.</p></div>
+    <div data-r style="--i:1"><h4>Aadhaar, Índia</h4><p>El sistema d'identitat digital de l'Índia guarda les empremtes i l'iris de més de mil milions de persones. És el registre biomètric més gran del món.</p></div>
+  </div>
+
+  <h3 class="st" data-r>Què en diu la llei</h3>
+  <div class="law">
+    <div data-r><p>A Europa, el Reglament General de Protecció de Dades (article 9) considera les dades biomètriques una categoria especial: per norma no es poden tractar, llevat d'excepcions com el consentiment explícit.</p>
+    <p>La Llei d'Intel·ligència Artificial de la Unió Europea prohibeix reconèixer emocions a la feina i a les escoles, i limita que la policia identifiqui persones a distància i en temps real en espais públics. IRIDA imagina què passaria si aquests límits caiguessin.</p></div>
+    <blockquote data-r style="--i:1">Una contrasenya es canvia. Un iris, no.</blockquote>
+  </div>
+
+  <h3 class="st" data-r>Referents</h3>
+  <p class="stl" data-r>Artistes i dissenyadors que ja han convertit la crítica a la vigilància en un objecte que es porta posat.</p>
   <div class="refs">
     <figure data-r><img src="../web/img/worldcoin-orbs.jpg" alt="Els orbs de World que escanegen l'iris" loading="lazy"><figcaption>World<small>Iris a canvi de cripto</small></figcaption></figure>
     <figure data-r style="--i:1"><img src="../web/img/ref-reflectacles.jpg" alt="Ulleres Reflectacles" loading="lazy"><figcaption>Reflectacles<small>Ulleres contra càmeres</small></figcaption></figure>
@@ -768,21 +838,43 @@ html.hz-on .mtx>*{opacity:0}
     <figure data-r style="--i:3"><img src="../web/img/ref-fws.jpg" alt="Facial Weaponization Suite, de Zach Blas" loading="lazy"><figcaption>Facial Weaponization Suite<small>Zach Blas</small></figcaption></figure>
     <figure data-r style="--i:4"><img src="../web/img/ref-caress.jpg" alt="Caress of the Gaze, de Behnaz Farahi" loading="lazy"><figcaption>Caress of the Gaze<small>Behnaz Farahi</small></figcaption></figure>
   </div>
+
+  <h3 class="st" data-r>El que en vam treure</h3>
+  <ol class="concl">
+    <li data-r><b>01</b><h4>L'ull és una dada per sempre</h4><p>Una contrasenya es canvia; un iris, no. Entregar-lo té conseqüències per a tota la vida.</p></li>
+    <li data-r style="--i:1"><b>02</b><h4>La captura és invisible</h4><p>Llum infraroja, càmeres petites i pantalles que donen les gràcies. No sabem quan ens llegeixen.</p></li>
+    <li data-r style="--i:2"><b>03</b><h4>El consentiment és feble</h4><p>Acceptem sense llegir i a canvi de molt poc, com vam comprovar amb el nostre experiment.</p></li>
+    <li data-r style="--i:3"><b>04</b><h4>Confiem en la màquina</h4><p>Donem autoritat a sistemes que interpreten el cos, encara que no entenguin les nostres intencions.</p></li>
+  </ol>
 </section>
 
 <section class="ex" id="camp">
   <div class="hdr">
-    <div><h2 data-r>«Gràcies per regalar-nos el teu ull.»</h2>
-    <p class="lead" data-r style="--i:1">Una web amb aspecte de servei real per comprovar de prop fins on arriba la gent per un informe gratuït. El mateix gir que acabes de viure, però amb el teu iris.</p></div>
+    <div><h2 data-r>«Gràcies pel teu ull», el nostre experiment.</h2>
+    <p class="lead" data-r style="--i:1">Abans de la diadema vam voler comprovar una cosa de prop: si la gent entrega l'ull a canvi de molt poc. Vam fer una web que semblava un servei real i prometia un informe gratuït del teu iris.</p></div>
+  </div>
+  <div class="cols3">
+    <p data-r>Només calia fer una foto de l'ull i acceptar unes condicions. En gris i a 10 píxels, deien que cedies la imatge per sempre, a tercers i per entrenar intel·ligència artificial.</p>
+    <p data-r style="--i:1">En pujar la foto arribava l'ensurt: un «UPSSS», una simulació de robatori i, tot seguit, l'explicació. No hi havia cap informe, i la foto no havia sortit mai del mòbil.</p>
+    <p data-r style="--i:2">No volíem espantar per espantar. Volíem que, durant uns segons, la persona sentís què vol dir perdre el control d'una dada que no es pot canviar.</p>
   </div>
   <ol class="flow">
-    <li data-r><b>01</b>Un cartell amb un QR</li>
-    <li data-r style="--i:1"><b>02</b>Un informe «gratis» de l'iris</li>
-    <li data-r style="--i:2"><b>03</b>Una foto i condicions abusives</li>
+    <li data-r><b>01</b>Cartells amb un QR a la universitat</li>
+    <li data-r style="--i:1"><b>02</b>Una web promet un informe gratuït de l'iris</li>
+    <li data-r style="--i:2"><b>03</b>La persona fa la foto i accepta les condicions</li>
     <li data-r style="--i:3"><b>04</b>L'ensurt i l'explicació</li>
   </ol>
-  <div class="res" data-r><span><b>2</b>certes</span><span><b>3</b>exagerades</span><span><b>1</b>falsa</span><span class="eyebrow">Les sis promeses de la web, revisades una per una.</span></div>
-  <p style="margin-top:30px" data-r><a class="pill line" href="../web/">Provar l'experiment →</a></p>
+  <h3 class="st" data-r>Veritat o exageració</h3>
+  <p class="stl" data-r>La web barrejava dades reals amb promeses exagerades, com fan molts serveis. Després vam revisar cada frase.</p>
+  <ul class="claims">
+    <li data-r><span>L'iris t'identifica millor que l'empremta</span><em class="v1">Cert</em><small>És un dels mètodes biomètrics més precisos i el patró amb prou feines canvia.</small></li>
+    <li data-r><span>«Un entre 10⁷⁸»</span><em class="v2">Exagerat</em><small>Xifra sense font clara, però és cert que és gairebé impossible que dos iris coincideixin.</small></li>
+    <li data-r><span>La teva edat, amb ± 3 anys</span><em class="v2">Exagerat</em><small>Hi ha estudis que l'estimen a partir de la retina, però no amb una foto de mòbil.</small></li>
+    <li data-r><span>Diabetis o colesterol a l'iris</span><em class="v3">Fals</em><small>La iridologia no té base científica. Alguns indicadors sí que es veuen a la retina, amb una altra imatge.</small></li>
+    <li data-r><span>El teu estat emocional</span><em class="v2">Exagerat</em><small>La pupil·la reacciona a l'emoció, però cal mesurar-la en el temps: una foto no n'hi ha prou.</small></li>
+    <li data-r><span>Les dades del teu dispositiu</span><em class="v1">Cert</em><small>Qualsevol web pot llegir el model, la pantalla, l'idioma i la zona horària sense demanar permís.</small></li>
+  </ul>
+  <p style="margin-top:34px" data-r><a class="pill line" href="../web/">Provar l'experiment →</a></p>
 </section>
 
 <section class="ex" id="proces">
