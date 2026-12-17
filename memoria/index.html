@@ -1065,8 +1065,8 @@ const RISC=['Molt baix','Baix','Moderat','Elevat','Crític'],ACC=['#7fdcaa','#b6
 const SEQ=['cooperatiu','esgotat','nerviós','hipervigilant','amenaça potencial'];
 const LV={baix:1,'mitjà':2,alt:3,baixa:1,moderada:2,elevada:3};
 const meas=$('#mesura'),rall=$('#rall'),rnot=$('#rnot');
-Object.keys(ST).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.dataset.k=k;b.addEventListener('click',()=>{manual=Date.now();showState(k)});rall.append(b)});
-let curS=null,subj=7,manual=0;
+Object.keys(ST).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.dataset.k=k;b.addEventListener('click',()=>{manual=Date.now();showState(k);if(hzOn())chosen=scrollY});rall.append(b)});
+let curS=null,subj=7,manual=0,chosen=null,hzJump=false;
 function showState(k){if(k===curS)return;const first=curS==null;curS=k;
   const [pup,mir,cans,tens,risc,conf,concl]=ST[k],ri=RISC.indexOf(risc);
   meas.style.setProperty('--ac',ACC[ri]);window.HZRISK=ri;
@@ -1123,7 +1123,12 @@ function frame(){
     mt.forEach((el,i)=>{const f=eio(clamp((seg-.12-i*.014)/.22));el.style.opacity=f>0?1:0;el.style.transform=f<1?`translate3d(${((1-f)*W*(1+i*.05)).toFixed(1)}px,0,0)`:''});
     /* 4 · i, mentre baixes, van arribant lectures: d'un subjecte tranquil a una amenaça */
     const stg=Math.min(SEQ.length-1,Math.floor(clamp((seg-.4)/.52)*SEQ.length));
-    if(stg!==lastStage){lastStage=stg;manual=0;showState(SEQ[stg])}
+    if(stg!==lastStage){lastStage=stg;if(chosen==null){manual=0;showState(SEQ[stg])}}
+    /* si ja ha triat un estat, en seguir baixant salta directament a la pàgina següent */
+    if(chosen!=null&&!hzJump){
+      if(scrollY>chosen+14){hzJump=true;const y=Math.round($('#prova').getBoundingClientRect().top+scrollY),fin=()=>{hzJump=false;chosen=null};
+        if(lenis)lenis.scrollTo(y,{duration:1.3,onComplete:fin});else{scrollTo({top:y,behavior:'smooth'});setTimeout(fin,1400)}}
+      else if(scrollY<chosen-60)chosen=null}
   }
   const sr=steps.getBoundingClientRect(),sp=clamp(-sr.top/(sr.height-H));
   setStep(Math.min(2,Math.floor(sp*3)));sb.forEach((b,i)=>b.style.setProperty('--p',clamp(sp*3-i)));
