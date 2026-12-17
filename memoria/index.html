@@ -1095,7 +1095,10 @@ function prReset(){prT.forEach(clearTimeout);prT=[];pr.classList.remove('go','do
 bigbtn.addEventListener('pointerdown',()=>pr.classList.add('hit'));
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>bigbtn.addEventListener(ev,()=>pr.classList.remove('hit')));
 bigbtn.addEventListener('click',()=>{prReset();void pr.offsetWidth;pr.classList.add('go');try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}
-  prT.push(setTimeout(()=>pr.classList.add('done'),2500))});
+  const y0=scrollY;prT.push(setTimeout(()=>pr.classList.add('done'),2500));
+  /* si no ha fet scroll mentrestant, passa sol a «Decideix» */
+  prT.push(setTimeout(()=>{if(cur!==1||Math.abs(scrollY-y0)>40)return;const st=$('#steps'),y=Math.round(st.getBoundingClientRect().top+scrollY+(st.offsetHeight-innerHeight)*.74);
+    if(lenis)lenis.scrollTo(y,{duration:1.4});else scrollTo({top:y,behavior:RM?'auto':'smooth'})},2900))});
 sc.forEach((p,i)=>p.inert=i!==0);
 function frame(){
   const y=scrollY,H=innerHeight;
