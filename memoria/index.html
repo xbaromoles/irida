@@ -427,7 +427,8 @@ html.vt-fallback main{animation:fb-in .8s var(--ease) both}
 .rall button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 html.hz-on .hz{height:540vh}
 html.hz-on .hz .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:block}
-html.hz-on .m3d{position:absolute;inset:0;height:auto;min-height:0;opacity:0}
+html.hz-on .m3d{position:absolute;inset:0;height:auto;min-height:0}
+html.hz-on .mhint{opacity:0}
 html.hz-on .spec{position:absolute;inset:0;z-index:1;background:none;display:flex;flex-direction:column;justify-content:center;padding:84px var(--gut) 30px}
 html.hz-on .spec .hot{margin-top:clamp(18px,3vh,50px)}
 html.hz-on .spec .hot .im{width:min(100%,56svh);margin:0 auto}
@@ -811,7 +812,7 @@ const rim=new THREE.DirectionalLight(0x9fe8c6,.9);rim.position.set(260,80,-220);
 const cam=new THREE.PerspectiveCamera(28,1,1,10000);
 const pivot=new THREE.Group();sc.add(pivot);
 const spin=new THREE.Group();pivot.add(spin);
-let size=270;
+let size=270;const mats=[];
 
 /* tela: una cinta ampla de punts que s'ondula, es cargola i passa per darrere i per sota de la diadema */
 const COLS=360,ROWS=58,LEN=1500;
@@ -847,7 +848,7 @@ const clothG=new THREE.Group();clothG.add(cloth);clothG.rotation.set(.1,0,-.12);
 
 const buf=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
 const L=new GLTFLoader(),done=g=>{const m=g.scene;m.traverse(o=>{if(o.isMesh)o.material.side=THREE.DoubleSide});
-  const bb=new THREE.Box3().setFromObject(m),c=bb.getCenter(new THREE.Vector3());m.position.sub(c);size=bb.getSize(new THREE.Vector3()).length();spin.add(m);fit()};
+  const bb=new THREE.Box3().setFromObject(m),c=bb.getCenter(new THREE.Vector3());m.traverse(o=>{if(o.isMesh)mats.push(o.material)});m.position.sub(c);size=bb.getSize(new THREE.Vector3()).length();spin.add(m);fit()};
 window.DIADEMA_B64?L.parse(buf(window.DIADEMA_B64),'',done):L.load('../diadema3d/diadema.glb',done);
 let visW=600,d=1000;
 function fit(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;
@@ -885,6 +886,8 @@ let t0=performance.now(),tt=0;
   pivot.rotation.set(.1+(RM?0:Math.sin(tt*.6)*.06)+my*.35,mx*.5,(RM?0:Math.sin(tt*.5)*.05));
   spin.rotation.set(rx,seg*Math.PI*1.6+(RM?0:tt*.12)+ry,0);
   const s=window.HZS??1;spin.scale.setScalar(s);
+  const dv=window.HZD??1;spin.visible=dv>.01;
+  mats.forEach(m=>{const tr=dv<.999;if(m.transparent!==tr){m.transparent=tr;m.needsUpdate=true}m.opacity=dv});
   U.uT.value=tt;U.uO.value=window.HZC??1;U.uFR.value=window.HZX!=null&&window.HZX<.49?1:0;
   U.uP.value.set(pivot.position.x/(size/270),pivot.position.y/(size/270));
   U.uA.value.lerp(AC[window.HZRISK|0],.05);
@@ -956,13 +959,13 @@ film.addEventListener('click',()=>{ft.forEach(clearTimeout);ft=[];
 })();
 
 /* especificacions → què diu el mòbil: una sola escena (amb prou pantalla) */
-const hz=$('#hz'),m3d=$('#m3d'),specEl=$('#spec'),mtx=$('#mtx'),mt=[...mtx.children];
+const hz=$('#hz'),m3d=$('#m3d'),mhint=$('.mhint'),specEl=$('#spec'),mtx=$('#mtx'),mt=[...mtx.children];
 const spx=[[$('#spec h2'),.5,2.2],[$('#spec .sub'),.42,2.4],[$('#hot ul.l'),.6,1.6],[$('#hot ul.r'),.9,2.2],[$('#spec .more'),.3,2.4]],spIm=$('#stage');
 const hzMQ=matchMedia('(min-width:901px) and (min-height:700px)');
 const hzOn=()=>document.documentElement.classList.contains('hz-on');
 function hzMode(){const on=hzMQ.matches&&!RM;document.documentElement.classList.toggle('hz-on',on);
   if(!on){[m3d,spIm,...spx.map(x=>x[0]),...mt].forEach(el=>{el.style.transform='';el.style.opacity='';el.style.filter=''});specEl.style.pointerEvents='';
-    window.HZX=.5;window.HZO=1;window.HZC=1;window.HZS=1;window.HZK=0}}
+    window.HZX=.5;window.HZO=1;window.HZD=1;window.HZC=1;mhint.style.opacity='';window.HZS=1;window.HZK=0}}
 hzMode();hzMQ.addEventListener('change',hzMode);
 
 /* l'informe, tal com el dona l'aplicació (mateixos estats que wearable/informe.html) */
@@ -1024,7 +1027,7 @@ function frame(){
     /* 2 · la foto es converteix en el 3D al mateix lloc, i el 3D llisca a l'esquerra */
     const c=clamp(e*3.2),mv=eio(clamp((e-.18)/.82));
     spIm.style.opacity=e>0?1-c:'';spIm.style.filter=c>0?`blur(${(c*8).toFixed(1)}px)`:'';
-    m3d.style.opacity=c;window.HZO=c;window.HZC=clamp(e*1.6);window.HZX=.5-.24*mv;window.HZS=.9+.1*mv;window.HZK=clamp((seg-.2)/.8);
+    window.HZO=1;window.HZD=c;window.HZC=.7+.3*e;mhint.style.opacity=c;window.HZX=.5-.24*mv;window.HZS=.9+.1*mv;window.HZK=clamp((seg-.2)/.8);
     specEl.style.pointerEvents=e>.35?'none':'';
     /* 3 · a la dreta entra el que diu el mòbil */
     mt.forEach((el,i)=>{const f=eio(clamp((seg-.12-i*.025)/.13));el.style.opacity=f;el.style.transform=f<1?`translate3d(${((1-f)*(.16+i*.04)*W).toFixed(1)}px,0,0)`:''});
