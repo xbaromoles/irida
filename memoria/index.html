@@ -180,13 +180,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .spec .more{text-align:center;margin-top:clamp(40px,6vh,70px)}
 
 /* ---------- 7 · crida final ---------- */
-.final{padding:clamp(120px,18vh,200px) var(--gut);text-align:center}
+.final{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:100px var(--gut) 60px;text-align:center;transform-origin:50% 35%;will-change:transform,opacity}
+.gir,.ex,.fin{position:relative;z-index:2}
+.ex{background:var(--cream)}
 .final h2{font-size:clamp(46px,6.2vw,100px);max-width:14ch;margin:0 auto}
 .final .bt{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:40px}
 .final .fine{margin-top:22px;color:var(--mut);font-size:13px}
 
 /* ---------- 8 · el gir (fosc, paraula a paraula) ---------- */
-.gir{position:relative;height:260vh;background:var(--night);color:#fff}
+.gir{height:260vh;background:var(--night);color:#fff;border-radius:32px 32px 0 0;box-shadow:0 -40px 90px rgba(0,0,0,.7)}
 .gir .stk{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:0 var(--gut)}
 .gir .mono{color:var(--red);display:flex;align-items:center;gap:10px}
 .gir .mono::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
@@ -277,6 +279,56 @@ body.glitch main,body.glitch .nav{animation:jit .45s steps(2) both;filter:graysc
 .err .skip{position:fixed;top:24px;right:var(--gut);color:rgba(255,255,255,.55);font-size:14px}
 .err.s4 .skip{display:none}
 html.lock{overflow:hidden}
+
+
+/* ---------- cortina: anar directe a una part ---------- */
+.curtain{position:fixed;inset:0;z-index:110;background:var(--night);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .34s var(--ease)}
+.curtain.on{opacity:1;pointer-events:auto}
+.curtain svg{width:46px;height:28px;color:var(--ink);transform:scale(.8);transition:transform .5s var(--ease)}
+.curtain.on svg{transform:none}
+
+/* ---------- la «botiga»: photocall + configurador ---------- */
+.shop{position:fixed;inset:0;z-index:95;background:var(--cream);display:flex;flex-direction:column;transform:translateY(100%);transition:transform .85s var(--ease);overflow:auto;overscroll-behavior:contain}
+.shop.open{transform:none}
+.shop[hidden]{display:none}
+.shbar{flex:none;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--gut);border-bottom:1px solid var(--line)}
+.shbar .mono{color:var(--mut)}
+.shx{width:40px;height:40px;border-radius:50%;background:var(--grey);font-size:22px;line-height:1}
+.shg{flex:1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);min-height:0}
+.pc{position:relative;overflow:hidden;background:#1a1917;display:grid;place-items:center;min-height:440px}
+.pcw{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120'%3E%3Cg fill='none' stroke='%23d8d3c8' stroke-width='1.4'%3E%3Cpath d='M20 30c6-8 26-8 32 0c-6 8-26 8-32 0z'/%3E%3Cpath d='M140 90c6-8 26-8 32 0c-6 8-26 8-32 0z'/%3E%3C/g%3E%3Cg fill='%23d8d3c8'%3E%3Ccircle cx='36' cy='30' r='4'/%3E%3Ccircle cx='156' cy='90' r='4'/%3E%3Ctext x='60' y='35' font-family='Arial' font-size='14' letter-spacing='3'%3EIRIDA%3C/text%3E%3Ctext x='180' y='95' font-family='Arial' font-size='14' letter-spacing='3'%3EIRIDA%3C/text%3E%3C/g%3E%3C/svg%3E");background-size:240px 120px;opacity:.13}
+.pc::after{content:"";position:absolute;inset:0;background:radial-gradient(48% 46% at 50% 46%,rgba(255,250,240,.13),transparent 72%),radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.55));pointer-events:none}
+.pc .floor{position:absolute;left:22%;right:22%;bottom:16%;height:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);filter:blur(6px)}
+.pc>img{position:relative;z-index:2;width:min(66%,560px);filter:drop-shadow(0 40px 50px rgba(0,0,0,.55));animation:float 5s ease-in-out infinite;transition:opacity .35s}
+@keyframes float{50%{transform:translateY(-12px)}}
+.pc .flash{position:absolute;inset:0;z-index:3;background:#fff;opacity:0;pointer-events:none}
+.shop.open .pc .flash{animation:flash 1.6s .9s ease-out}
+@keyframes flash{0%,100%{opacity:0}4%{opacity:.55}20%{opacity:0}26%{opacity:.35}40%{opacity:0}}
+.th{position:absolute;z-index:4;left:20px;bottom:20px;display:flex;gap:8px}
+.th button{width:62px;height:62px;border-radius:12px;background:#24231f;padding:6px;border:1px solid transparent;transition:border-color .25s}
+.th button.on{border-color:var(--ink)}
+.th img{width:100%;height:100%;object-fit:contain}
+.pc .tagp{position:absolute;z-index:4;right:20px;top:20px;font-size:12px;color:rgba(236,232,223,.6)}
+.cfg{padding:clamp(26px,3.4vw,52px) var(--gut);display:flex;flex-direction:column;gap:22px}
+.cfg h2{font-weight:300;font-size:clamp(48px,5vw,80px);letter-spacing:-.045em;line-height:.95}
+.cfg .sub2{color:var(--mut);margin-top:-12px}
+.price{font-size:22px}.price small{color:var(--mut);font-size:15px}
+.opt h4{font-weight:400;font-size:13px;color:var(--mut);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font-size:14px;transition:border-color .25s,background .25s}
+.chips button.on{border-color:var(--ink);background:var(--grey)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;height:44px}
+.qty button{width:44px;height:44px;font-size:20px}
+.qty b{min-width:48px;text-align:center;font-weight:400;font-size:18px}
+.inc{list-style:none;border-top:1px solid var(--line)}
+.inc li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.inc li::before{content:"✓";color:#7fdcaa;margin-right:10px}
+.tot{display:flex;justify-content:space-between;align-items:baseline}
+.tot b{font-weight:300;font-size:34px;letter-spacing:-.03em}
+.pill.big{height:56px;justify-content:center;font-size:17px;width:100%}
+.fine2{font-size:13px;color:var(--mut);margin-top:-8px}
+.shop.glitch{animation:jit .45s steps(2) both;filter:grayscale(1) contrast(1.6)}
+@media (max-width:900px){.shg{grid-template-columns:minmax(0,1fr)}.pc{min-height:44vh}.shbar .mono{display:none}}
 
 /* ---------- mòbil ---------- */
 @media (max-width:900px){
@@ -555,6 +607,42 @@ html.lock{overflow:hidden}
 </section>
 </main>
 
+
+<!-- cortina per anar directe a una part -->
+<div class="curtain" id="curtain" aria-hidden="true"><svg viewBox="0 0 30 18"><path d="M1 9C6 2 24 2 29 9C24 16 6 16 1 9Z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="15" cy="9" r="3.6" fill="currentColor"/></svg></div>
+
+<!-- LA «BOTIGA»: photocall + configurador (i als pocs segons, l'error) -->
+<div class="shop" id="shop" hidden role="dialog" aria-modal="true" aria-label="Sol·licitud d'IRIDA">
+  <div class="shbar">
+    <span class="logo"><svg viewBox="0 0 30 18" aria-hidden="true"><path d="M1 9C6 2 24 2 29 9C24 16 6 16 1 9Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="15" cy="9" r="3.6" fill="currentColor"/></svg>IRIDA</span>
+    <span class="mono">Programa pilot 2027 · Sol·licitud</span>
+    <button class="shx" type="button" id="shopX" aria-label="Tancar">×</button>
+  </div>
+  <div class="shg">
+    <div class="pc">
+      <div class="pcw" aria-hidden="true"></div>
+      <div class="floor" aria-hidden="true"></div>
+      <img id="shopImg" src="img/producte-frontal.png" alt="La diadema IRIDA">
+      <div class="flash" aria-hidden="true"></div>
+      <span class="tagp mono">IRIDA® · Sistema de lectura ocular</span>
+      <div class="th"><button type="button" class="on" data-src="img/producte-frontal.png" aria-label="Vista frontal"><img src="img/producte-frontal.png" alt=""></button><button type="button" data-src="img/producte-lateral.png" aria-label="Vista lateral"><img src="img/producte-lateral.png" alt=""></button></div>
+    </div>
+    <div class="cfg">
+      <p class="eyebrow">Per a cossos de seguretat acreditats</p>
+      <h2>IRIDA</h2>
+      <p class="sub2">Sistema de lectura ocular</p>
+      <p class="price">Des de 2.490 € <small>/ unitat</small></p>
+      <div class="opt"><h4>Acabat</h4><div class="chips"><button type="button" class="on">Gris grafit</button><button type="button">Negre mat</button></div></div>
+      <div class="opt"><h4>Cos</h4><div class="chips"><button type="button" class="on">Policia local</button><button type="button">Policia autonòmica</button><button type="button">Policia estatal</button><button type="button">Seguretat privada</button></div></div>
+      <div class="opt"><h4>Unitats</h4><div class="qty"><button type="button" data-q="-5" aria-label="Menys">−</button><b id="qty">25</b><button type="button" data-q="5" aria-label="Més">+</button></div></div>
+      <ul class="inc"><li>Formació per a cada agent</li><li>App IRIDA per a iOS i Android</li><li>Actualitzacions del model d'anàlisi</li></ul>
+      <div class="tot"><span>Total estimat</span><b id="tot">62.250 €</b></div>
+      <button class="pill dark big" type="button" id="shopGo">Confirmar sol·licitud</button>
+      <p class="fine2">Lliurament previst: primavera 2027 · Pressupost sense compromís</p>
+    </div>
+  </div>
+</div>
+
 <!-- L'«ERROR»: qualsevol botó de demanar acaba aquí -->
 <div class="err" id="err" hidden role="dialog" aria-modal="true" aria-labelledby="errT">
   <button class="skip" type="button" id="errSkip">Saltar →</button>
@@ -579,8 +667,13 @@ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 /* scroll suau */
 let lenis=null;
 try{if(!RM&&window.Lenis){lenis=new Lenis({lerp:.09});(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(performance.now())}}catch(e){}
-function goTo(el){if(!el)return;const y=el.getBoundingClientRect().top+scrollY;lenis?lenis.scrollTo(y,{duration:1.4}):scrollTo({top:y,behavior:RM?'auto':'smooth'})}
-$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.getElementById(a.getAttribute('href').slice(1));if(t){e.preventDefault();goTo(t)}}));
+const curtain=$('#curtain');
+function place(el){const y=el.getBoundingClientRect().top+scrollY;if(lenis)lenis.scrollTo(y,{immediate:true,force:true});else scrollTo(0,y)}
+function jump(el,before){if(!el)return;
+  if(RM){before&&before();place(el);return}
+  curtain.classList.add('on');
+  setTimeout(()=>{before&&before();place(el);setTimeout(()=>curtain.classList.remove('on'),140)},380)}
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.getElementById(a.getAttribute('href').slice(1));if(t){e.preventDefault();jump(t)}}));
 
 /* entrada */
 requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('ready')));
@@ -603,7 +696,7 @@ film.addEventListener('click',()=>{ft.forEach(clearTimeout);ft=[];
   rd.forEach((d,i)=>ft.push(setTimeout(()=>d.classList.add('on'),1300+i*450)))});
 
 /* bucle d'scroll */
-const nav=$('#nav'),heroPh=$('#heroPh'),darkImg=$('#darkImg'),lines=$$('#lines p'),steps=$('#steps'),sw=$$('.sw span'),sd=$$('.sd p'),sc=$$('.sc'),sb=$$('.sbar b'),gir=$('#gir');
+const finalEl=$('#prova'),nav=$('#nav'),heroPh=$('#heroPh'),darkImg=$('#darkImg'),lines=$$('#lines p'),steps=$('#steps'),sw=$$('.sw span'),sd=$$('.sd p'),sc=$$('.sc'),sb=$$('.sbar b'),gir=$('#gir');
 let ly=0,cur=0;
 function setStep(n){if(n===cur)return;sw.forEach((s,i)=>{s.classList.toggle('on',i===n);s.classList.toggle('out',i<n)});sd.forEach((p,i)=>p.classList.toggle('on',i===n));sc.forEach((p,i)=>p.classList.toggle('on',i===n));cur=n}
 function frame(){
@@ -615,37 +708,51 @@ function frame(){
     const dr=darkImg.parentNode.getBoundingClientRect();if(dr.top<H&&dr.bottom>0)darkImg.style.transform=`translateY(${(dr.top/H)*-6}%) scale(1.05)`;
     const gr=gir.getBoundingClientRect(),gp=clamp(-gr.top/(gr.height-H)*1.15);const k=Math.floor(gp*gw.length);gw.forEach((w,i)=>w.classList.toggle('on',i<k));
   }
+  {const fr=gir.getBoundingClientRect(),q=clamp(1-fr.top/H);finalEl.style.transform=q>0?`scale(${1-q*.08})`:'';finalEl.style.opacity=1-q*.75;finalEl.style.filter=q>0?`blur(${q*3}px)`:'';gir.style.borderRadius=`${32*(1-q)}px ${32*(1-q)}px 0 0`}
   const sr=steps.getBoundingClientRect(),sp=clamp(-sr.top/(sr.height-H));
   setStep(Math.min(2,Math.floor(sp*3)));sb.forEach((b,i)=>b.style.setProperty('--p',clamp(sp*3-i)));
   requestAnimationFrame(frame)}
 frame();
 
-/* ---------- L'«ERROR» ---------- */
-const E=$('#err'),log=$('#errLog');let T=[],opener=null;
+/* ---------- LA «BOTIGA» I L'«ERROR» ---------- */
+const E=$('#err'),log=$('#errLog'),S=$('#shop');let T=[],opener=null,fired=false;
 const at=(f,ms)=>T.push(setTimeout(f,ms));
 function lock(on){document.documentElement.classList.toggle('lock',on);try{on?lenis&&lenis.stop():lenis&&lenis.start()}catch(e){}}
-function finish(){T.forEach(clearTimeout);T=[];log.textContent='Sol·licitud rebutjada · codi 451';E.classList.add('open','s2','s3','s4');$('#errGo').focus({preventScroll:true})}
-function open(btn){opener=btn;T.forEach(clearTimeout);T=[];
-  const label=btn.textContent;btn.classList.add('busy');btn.textContent='Enviant…';
-  const reset=()=>{btn.classList.remove('busy');btn.textContent=label};
-  if(RM){reset();E.hidden=false;lock(true);finish();return}
-  at(()=>document.body.classList.add('glitch'),1100);
-  at(()=>{document.body.classList.remove('glitch');reset();E.hidden=false;E.className='err';log.textContent='';lock(true);requestAnimationFrame(()=>requestAnimationFrame(()=>E.classList.add('open')));$('#errSkip').focus({preventScroll:true})},1550);
+function finish(){T.forEach(clearTimeout);T=[];E.hidden=false;log.textContent='Sol·licitud rebutjada · codi 451';E.classList.add('open','s2','s3','s4');$('#errGo').focus({preventScroll:true})}
+function openShop(btn){opener=btn;fired=false;T.forEach(clearTimeout);T=[];
+  S.hidden=false;S.scrollTop=0;S.className='shop';lock(true);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>S.classList.add('open')));$('#shopX').focus({preventScroll:true});
+  at(boom,RM?900:3400)}
+function boom(){if(fired)return;fired=true;T.forEach(clearTimeout);T=[];
+  if(RM){finish();return}
+  S.classList.add('glitch');
+  at(()=>{S.classList.remove('glitch');E.hidden=false;E.className='err';log.textContent='';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>E.classList.add('open')));$('#errSkip').focus({preventScroll:true})},450);
   const msg='Sol·licitud rebutjada · codi 451';
-  [...msg].forEach((c,i)=>at(()=>log.textContent+=c,2400+i*28));
-  at(()=>E.classList.add('s2'),3500);
-  at(()=>E.classList.add('s3'),4500);
-  at(()=>{E.classList.add('s4');$('#errGo').focus({preventScroll:true})},5600)}
-function close(go){T.forEach(clearTimeout);T=[];E.classList.remove('open');
-  setTimeout(()=>{E.hidden=true;E.className='err'},go?0:900);lock(false);
-  if(go)goTo($('#perque'));else opener&&opener.focus({preventScroll:true})}
-$$('.cta').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();if(!b.classList.contains('busy'))open(b)}));
+  [...msg].forEach((c,i)=>at(()=>log.textContent+=c,1250+i*28));
+  at(()=>E.classList.add('s2'),2300);
+  at(()=>E.classList.add('s3'),3300);
+  at(()=>{E.classList.add('s4');$('#errGo').focus({preventScroll:true})},4400)}
+function hideAll(){E.hidden=true;E.className='err';S.hidden=true;S.className='shop'}
+function closeAll(go){T.forEach(clearTimeout);T=[];fired=true;
+  if(go){jump($('#perque'),()=>{hideAll();lock(false)});return}
+  E.classList.remove('open');S.classList.remove('open');lock(false);
+  setTimeout(hideAll,900);opener&&opener.focus({preventScroll:true})}
+/* configurador: es pot tocar, però qualsevol toc acaba en l'error */
+const qty=$('#qty'),tot=$('#tot'),shopImg=$('#shopImg');
+S.addEventListener('click',e=>{
+  if(e.target.closest('#shopX')){closeAll(false);return}
+  const ch=e.target.closest('.chips button');if(ch){ch.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===ch))}
+  const th=e.target.closest('.th button');if(th){th.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===th));shopImg.src=th.dataset.src}
+  const q=e.target.closest('.qty button');if(q){const n=Math.max(5,+qty.textContent+ +q.dataset.q);qty.textContent=n;tot.textContent=(n*2490).toLocaleString('ca-ES')+' €'}
+  if(S.classList.contains('open')&&!fired)setTimeout(boom,(ch||th||q)?500:0)});
+$$('.cta').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openShop(b)}));
 $('#errSkip').addEventListener('click',finish);
-$('#errGo').addEventListener('click',()=>close(true));
-$('#errClose').addEventListener('click',()=>close(false));
-addEventListener('keydown',e=>{if(E.hidden)return;
-  if(e.key==='Escape')E.classList.contains('s4')?close(false):finish();
-  if(e.key==='Tab'){const f=[...E.querySelectorAll('button')].filter(b=>b.offsetParent);const i=f.indexOf(document.activeElement);
+$('#errGo').addEventListener('click',()=>closeAll(true));
+$('#errClose').addEventListener('click',()=>closeAll(false));
+addEventListener('keydown',e=>{const top=!E.hidden?E:!S.hidden?S:null;if(!top)return;
+  if(e.key==='Escape'){if(top===E&&!E.classList.contains('s4'))finish();else closeAll(false)}
+  if(e.key==='Tab'){const f=[...top.querySelectorAll('button')].filter(b=>b.offsetParent);const i=f.indexOf(document.activeElement);
     if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
 }
 </script>
