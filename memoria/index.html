@@ -369,6 +369,41 @@ html.vt-fallback main{animation:fb-in .8s var(--ease) both}
 .shop.glitch{animation:jit .45s steps(2) both;filter:grayscale(1) contrast(1.6)}
 @media (max-width:900px){.shg{grid-template-columns:minmax(0,1fr)}.pc{min-height:44vh}.shbar .shst{display:none}}
 
+
+/* ---------- especificacions → mesures: pista horitzontal ---------- */
+.meas{position:relative;background:radial-gradient(55% 65% at 26% 52%,#24231f,#0e0d0c 72%);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;overflow:hidden}
+.m3d{position:relative;height:100%;min-height:420px;cursor:grab;touch-action:pan-y}
+.m3d:active{cursor:grabbing}
+.m3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mring{position:absolute;left:50%;top:50%;width:min(64%,66svh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(236,232,223,.09);pointer-events:none}
+.mring::before,.mring::after{content:"";position:absolute;border-radius:50%;inset:-9%;border:1px dashed rgba(236,232,223,.07);animation:spin 40s linear infinite}
+.mring::after{inset:16%;border:1px solid rgba(127,220,170,.12);border-style:solid;animation:none}
+.mhint{position:absolute;left:var(--gut);bottom:28px;font-size:13px;color:var(--mut)}
+.mtx{padding:clamp(76px,9vh,110px) var(--gut) clamp(24px,4vh,50px) 0;max-width:620px}
+.mtx h2{font-weight:300;font-size:clamp(34px,3.2vw,54px);letter-spacing:-.035em;line-height:1.02}
+.mlead{margin-top:14px;font-size:clamp(16px,1.25vw,19px);color:var(--mut);max-width:40ch}
+.mlist{list-style:none;margin-top:clamp(16px,2.6vh,32px);border-top:1px solid var(--line)}
+.mlist li{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:clamp(5px,.85vh,11px) 0;border-bottom:1px solid var(--line);font-size:clamp(15px,1.05vw,17px);opacity:.12;transition:opacity .6s var(--ease)}
+.mlist li::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:#7fdcaa;transform:scaleX(0);transform-origin:left}
+.mlist li.in{opacity:1}
+.mlist li.in::after{animation:mscan 1.1s var(--ease) both}
+@keyframes mscan{0%{transform:scaleX(0);opacity:1}60%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+.mlist b{font-family:var(--mono);font-weight:400;font-size:.92em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.mlist li.in b{color:#7fdcaa;transition:color 1.2s .6s}
+.mlist li.in.done b{color:var(--ink)}
+.mres{opacity:0;transform:translateY(10px);filter:blur(6px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease);margin-top:clamp(18px,3vh,30px);font-size:clamp(18px,1.5vw,22px);letter-spacing:-.01em}
+.mlist:has(li:last-child.in)+.mres{opacity:1;transform:none;filter:none}
+.mres em{font-style:normal;color:var(--red)}
+html.hz-on .hz{height:430vh}
+html.hz-on .hz .pin{position:sticky;top:0;height:100svh;overflow:hidden}
+html.hz-on .hz .track{display:flex;width:200vw;height:100%;will-change:transform}
+html.hz-on .hz .track>section{flex:none;width:100vw;height:100%}
+html.hz-on .spec{display:flex;flex-direction:column;justify-content:center;padding:84px var(--gut) 30px;transform-origin:70% 50%;will-change:transform,opacity}
+html.hz-on .spec .hot{margin-top:clamp(18px,3vh,50px)}
+html.hz-on .spec .hot .im{width:min(100%,56svh);margin:0 auto}
+html.hz-on .spec .more{margin-top:clamp(14px,3vh,40px)}
+@media (max-width:900px){.meas{grid-template-columns:minmax(0,1fr);padding-bottom:70px}.m3d{height:62svh}.mtx{padding:10px var(--gut) 0}}
+
 /* ---------- mòbil ---------- */
 @media (max-width:900px){
   .news,.links>a:not(.pill),.pill.soft{display:none}
@@ -498,32 +533,62 @@ html.vt-fallback main{animation:fb-in .8s var(--ease) both}
 </section>
 
 <!-- 6 · ESPECIFICACIONS -->
-<section class="spec" id="spec">
-  <h2 data-r>Feta per no fallar</h2>
-  <p class="sub" data-r style="--i:1">Una sola peça. Tot el que necessites, al front.</p>
-  <div class="hot" id="hot">
-    <ul class="l">
-      <li data-k="1" style="--i:0" tabindex="0"><b>Botó lateral</b><span>Una pulsació fa la foto i comença la lectura.</span></li>
-      <li data-k="0" style="--i:2" tabindex="0"><b>Càmera frontal</b><span>ESP32-CAM de 3 MP, al centre del front, a l'alçada dels ulls.</span></li>
-    </ul>
-    <div class="im" id="stage">
-      <div class="tilt">
-        <div class="fl">
-          <img src="img/producte-frontal.png" alt="La diadema IRIDA de front: cos gris, càmera al centre i dues puntes" loading="lazy">
-          <i class="hs" data-k="0" style="--x:47.6%;--y:86.5%"></i>
-          <i class="hs" data-k="1" style="--x:6%;--y:56%"></i>
-          <i class="hs" data-k="2" style="--x:93%;--y:35.5%"></i>
-          <i class="hs" data-k="3" style="--x:66%;--y:73%"></i>
+<section class="hz" id="hz">
+  <div class="pin"><div class="track" id="track">
+    <section class="spec" id="spec">
+      <h2 data-r>Feta per no fallar</h2>
+      <p class="sub" data-r style="--i:1">Una sola peça. Tot el que necessites, al front.</p>
+      <div class="hot" id="hot">
+        <ul class="l">
+          <li data-k="1" style="--i:0" tabindex="0"><b>Botó lateral</b><span>Una pulsació fa la foto i comença la lectura.</span></li>
+          <li data-k="0" style="--i:2" tabindex="0"><b>Càmera frontal</b><span>ESP32-CAM de 3 MP, al centre del front, a l'alçada dels ulls.</span></li>
+        </ul>
+        <div class="im" id="stage">
+          <div class="tilt">
+            <div class="fl">
+              <img src="img/producte-frontal.png" alt="La diadema IRIDA de front: cos gris, càmera al centre i dues puntes" loading="lazy">
+              <i class="hs" data-k="0" style="--x:47.6%;--y:86.5%"></i>
+              <i class="hs" data-k="1" style="--x:6%;--y:56%"></i>
+              <i class="hs" data-k="2" style="--x:93%;--y:35.5%"></i>
+              <i class="hs" data-k="3" style="--x:66%;--y:73%"></i>
+            </div>
+          </div>
+          <span class="gnd" aria-hidden="true"></span>
         </div>
+        <ul class="r">
+          <li data-k="2" style="--i:1" tabindex="0"><b>Connexió Wi-Fi</b><span>L'informe arriba al mòbil de l'agent en menys de 10 segons.</span></li>
+          <li data-k="3" style="--i:3" tabindex="0"><b>Una sola peça</b><span>PLA gris imprès en 3D. 180 × 90 × 176 mm.</span></li>
+        </ul>
       </div>
-      <span class="gnd" aria-hidden="true"></span>
-    </div>
-    <ul class="r">
-      <li data-k="2" style="--i:1" tabindex="0"><b>Connexió Wi-Fi</b><span>L'informe arriba al mòbil de l'agent en menys de 10 segons.</span></li>
-      <li data-k="3" style="--i:3" tabindex="0"><b>Una sola peça</b><span>PLA gris imprès en 3D. 180 × 90 × 176 mm.</span></li>
-    </ul>
-  </div>
-  <p class="more" data-r><a class="pill line" href="../diadema3d/">Veure-la en 3D →</a></p>
+      <p class="more" data-r><a class="pill line" href="../diadema3d/">Veure-la en 3D →</a></p>
+    </section>
+    <section class="meas" id="mesura" aria-label="Què mesura IRIDA">
+      <div class="m3d" id="m3d">
+        <canvas id="m3c" aria-label="La diadema IRIDA en 3D. Arrossega per girar-la." role="img"></canvas>
+        <span class="mring" aria-hidden="true"></span>
+        <p class="mhint">Arrossega per girar-la</p>
+      </div>
+      <div class="mtx">
+        <h2 data-r>Tot el que llegeix en una mirada.</h2>
+        <p class="mlead" data-r style="--i:1">Dotze mesures en menys de deu segons. Cap d'elles es pot fingir.</p>
+        <ol class="mlist" id="mlist">
+          <li><span>Diàmetre de la pupil·la</span><b data-v="4.1" data-j=".35" data-f="1" data-u=" mm">4,1 mm</b></li>
+          <li><span>Velocitat de dilatació</span><b data-v="0.8" data-j=".15" data-f="1" data-u=" mm/s">0,8 mm/s</b></li>
+          <li><span>Freqüència de parpelleig</span><b data-v="22" data-j="4" data-f="0" data-u=" /min">22 /min</b></li>
+          <li><span>Direcció de la mirada</span><b data-v="12" data-j="7" data-f="0" data-u="°">12°</b></li>
+          <li><span>Microsacades</span><b data-v="3.4" data-j=".6" data-f="1" data-u=" /s">3,4 /s</b></li>
+          <li><span>Temps de fixació</span><b data-v="240" data-j="45" data-f="0" data-u=" ms">240 ms</b></li>
+          <li><span>Obertura de les parpelles</span><b data-v="78" data-j="6" data-f="0" data-u=" %">78 %</b></li>
+          <li><span>Vermellor de l'ull</span><b data-v="0.31" data-j=".05" data-f="2" data-u="">0,31</b></li>
+          <li><span>Humitat de la còrnia</span><b data-v="64" data-j="5" data-f="0" data-u=" %">64 %</b></li>
+          <li><span>Tensió al voltant de l'ull</span><b data-t="baixa|mitjana|alta|alta">alta</b></li>
+          <li><span>Patró de l'iris</span><b>2.048 bits</b></li>
+          <li><span>Coincidència amb la base de dades</span><b data-v="97" data-j="2" data-f="0" data-u=" %">97 %</b></li>
+        </ol>
+        <p class="mres">I d'aquí en surt la resta: <em>cansament, nervis, por, intenció.</em></p>
+      </div>
+    </section>
+  </div></div>
 </section>
 
 <!-- 7 · CRIDA FINAL -->
@@ -695,6 +760,48 @@ html.vt-fallback main{animation:fb-in .8s var(--ease) both}
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const cv=document.getElementById('m3c'),box=document.getElementById('m3d');
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.82;
+const sc=new THREE.Scene();
+sc.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const key=new THREE.DirectionalLight(0xfff4e6,1.5);key.position.set(-200,300,260);sc.add(key);
+const rim=new THREE.DirectionalLight(0x9fe8c6,.9);rim.position.set(260,80,-220);sc.add(rim);
+const cam=new THREE.PerspectiveCamera(28,1,1,8000);
+const pivot=new THREE.Group();sc.add(pivot);
+let size=200;
+const buf=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
+const L=new GLTFLoader(),done=g=>{const m=g.scene;m.traverse(o=>{if(o.isMesh)o.material.side=THREE.DoubleSide});
+  const bb=new THREE.Box3().setFromObject(m),c=bb.getCenter(new THREE.Vector3());m.position.sub(c);size=bb.getSize(new THREE.Vector3()).length();pivot.add(m);fit()};
+window.DIADEMA_B64?L.parse(buf(window.DIADEMA_B64),'',done):L.load('../diadema3d/diadema.glb',done);
+function fit(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;
+  const d=size*.5/Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*(cam.aspect<1?1.25/cam.aspect:1.12);
+  cam.position.set(0,d*.28,d);cam.lookAt(0,0,0);cam.updateProjectionMatrix()}
+new ResizeObserver(fit).observe(box);
+/* arrossegar per girar, amb inèrcia */
+let drag=0,vel=0,down=null;
+box.addEventListener('pointerdown',e=>{down=e.clientX;vel=0;box.setPointerCapture(e.pointerId)});
+box.addEventListener('pointermove',e=>{if(down==null)return;const dx=e.clientX-down;down=e.clientX;drag+=dx*.012;vel=dx*.012});
+const up=()=>{down=null};box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+let vis=false;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:0}).observe(box);
+let t0=performance.now();
+(function loop(t){requestAnimationFrame(loop);if(!vis)return;
+  const dt=Math.min(.05,(t-t0)/1000);t0=t;
+  if(down==null){drag+=vel;vel*=.94}
+  const seg=window.HZ||0;
+  const idle=RM?0:t*.00018;
+  pivot.rotation.y=-.6+seg*Math.PI*1.4+idle+drag;
+  pivot.rotation.x=.12+Math.sin(t*.0006)*(RM?0:.04);
+  pivot.position.y=RM?0:Math.sin(t*.0011)*size*.015;
+  R.render(sc,cam)})(t0);
+</script>
+
 <script>
 {
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -704,7 +811,7 @@ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 /* scroll suau */
 let lenis=null;
 try{if(!RM&&window.Lenis){lenis=new Lenis({lerp:.09});(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(performance.now())}}catch(e){}
-function place(el){const y=Math.round(el.getBoundingClientRect().top+scrollY);scrollTo(0,y);if(lenis)lenis.scrollTo(y,{immediate:true,force:true})}
+function place(el){el=el.closest('.hz')||el;const y=Math.round(el.getBoundingClientRect().top+scrollY);scrollTo(0,y);if(lenis)lenis.scrollTo(y,{immediate:true,force:true})}
 let jumping=false;
 function jump(el,before){if(!el||jumping)return;
   const go=()=>{before&&before();place(el);$$('[data-r]').forEach(x=>{const r=x.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)x.classList.add('in')})};
@@ -759,6 +866,18 @@ film.addEventListener('click',()=>{ft.forEach(clearTimeout);ft=[];
     stage.addEventListener('pointerleave',()=>{stage.style.setProperty('--ry','0deg');stage.style.setProperty('--rx','0deg')})}
 })();
 
+/* pista horitzontal: només amb prou pantalla */
+const hz=$('#hz'),track=$('#track'),specEl=$('#spec'),mrows=$$('#mlist li');
+const hzMQ=matchMedia('(min-width:901px) and (min-height:640px)');
+function hzMode(){document.documentElement.classList.toggle('hz-on',hzMQ.matches&&!RM);if(!hzMQ.matches||RM){track.style.transform='';specEl.style.transform='';specEl.style.opacity=''}}
+hzMode();hzMQ.addEventListener('change',hzMode);
+/* fora de la pista (mòbil), les files s'encenen en entrar a la pantalla */
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!document.documentElement.classList.contains('hz-on')){mrows.forEach((li,i)=>setTimeout(()=>li.classList.add('in'),i*140))}}),{threshold:.2}).observe($('#mlist'));
+/* valors en directe */
+setInterval(()=>{mrows.forEach(li=>{if(!li.classList.contains('in'))return;const b=li.querySelector('b');
+  if(b.dataset.t){const o=b.dataset.t.split('|');b.textContent=o[Math.floor(Math.random()*o.length)];return}
+  if(!b.dataset.v)return;const v=+b.dataset.v+(Math.random()*2-1)*+b.dataset.j;b.textContent=v.toFixed(+b.dataset.f).replace('.',',')+b.dataset.u})},RM?4000:900);
+
 /* bucle d'scroll */
 const finalEl=$('#prova'),nav=$('#nav'),heroPh=$('#heroPh'),darkImg=$('#darkImg'),lines=$$('#lines p'),steps=$('#steps'),sw=$$('.sw span'),sd=$$('.sd p'),sc=$$('.sc'),sb=$$('.sbar b'),gir=$('#gir');
 let ly=0,cur=0;
@@ -773,6 +892,12 @@ function frame(){
     const gr=gir.getBoundingClientRect(),gp=clamp(-gr.top/(gr.height-H)*1.15);const k=Math.floor(gp*gw.length);gw.forEach((w,i)=>w.classList.toggle('on',i<k));
   }
   {const fr=gir.getBoundingClientRect(),q=clamp(1-fr.top/H);finalEl.style.transform=q>0?`scale(${1-q*.08})`:'';finalEl.style.opacity=1-q*.75;finalEl.style.filter=q>0?`blur(${q*3}px)`:'';gir.style.borderRadius=`${32*(1-q)}px ${32*(1-q)}px 0 0`}
+  if(document.documentElement.classList.contains('hz-on')){
+    const r=hz.getBoundingClientRect(),seg=clamp(-r.top/(r.height-H)),m=clamp((seg-.06)/.3),e=m<.5?4*m*m*m:1-Math.pow(-2*m+2,3)/2;
+    track.style.transform=`translate3d(${(-e*innerWidth).toFixed(1)}px,0,0)`;
+    specEl.style.transform=e>0?`scale(${1-e*.08})`:'';specEl.style.opacity=1-e*.6;
+    window.HZ=seg;const n=Math.floor(clamp((seg-.36)/.42)*mrows.length+.001);mrows.forEach((li,i)=>li.classList.toggle('in',i<n))
+  }
   const sr=steps.getBoundingClientRect(),sp=clamp(-sr.top/(sr.height-H));
   setStep(Math.min(2,Math.floor(sp*3)));sb.forEach((b,i)=>b.style.setProperty('--p',clamp(sp*3-i)));
   requestAnimationFrame(frame)}
