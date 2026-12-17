@@ -370,39 +370,74 @@ html.vt-fallback main{animation:fb-in .8s var(--ease) both}
 @media (max-width:900px){.shg{grid-template-columns:minmax(0,1fr)}.pc{min-height:44vh}.shbar .shst{display:none}}
 
 
-/* ---------- especificacions → mesures: pista horitzontal ---------- */
-.meas{position:relative;background:radial-gradient(55% 65% at 26% 52%,#24231f,#0e0d0c 72%);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;overflow:hidden}
-.m3d{position:relative;height:100%;min-height:420px;cursor:grab;touch-action:pan-y}
+/* ---------- especificacions → què diu el mòbil: una sola escena que avança amb l'scroll ---------- */
+.hz{position:relative;background:radial-gradient(60% 55% at 50% 55%,#2a2926,#121110 70%)}
+.hz .pin{position:relative;display:flex;flex-direction:column}
+.hz .spec{order:0}
+.m3d{order:1;position:relative;height:66svh;min-height:380px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .m3d:active{cursor:grabbing}
 .m3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.mring{position:absolute;left:50%;top:50%;width:min(64%,66svh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(236,232,223,.09);pointer-events:none}
-.mring::before,.mring::after{content:"";position:absolute;border-radius:50%;inset:-9%;border:1px dashed rgba(236,232,223,.07);animation:spin 40s linear infinite}
-.mring::after{inset:16%;border:1px solid rgba(127,220,170,.12);border-style:solid;animation:none}
-.mhint{position:absolute;left:var(--gut);bottom:28px;font-size:13px;color:var(--mut)}
-.mtx{padding:clamp(76px,9vh,110px) var(--gut) clamp(24px,4vh,50px) 0;max-width:620px}
-.mtx h2{font-weight:300;font-size:clamp(34px,3.2vw,54px);letter-spacing:-.035em;line-height:1.02}
-.mlead{margin-top:14px;font-size:clamp(16px,1.25vw,19px);color:var(--mut);max-width:40ch}
-.mlist{list-style:none;margin-top:clamp(16px,2.6vh,32px);border-top:1px solid var(--line)}
-.mlist li{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:clamp(5px,.85vh,11px) 0;border-bottom:1px solid var(--line);font-size:clamp(15px,1.05vw,17px);opacity:.12;transition:opacity .6s var(--ease)}
-.mlist li::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:#7fdcaa;transform:scaleX(0);transform-origin:left}
-.mlist li.in{opacity:1}
-.mlist li.in::after{animation:mscan 1.1s var(--ease) both}
-@keyframes mscan{0%{transform:scaleX(0);opacity:1}60%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
-.mlist b{font-family:var(--mono);font-weight:400;font-size:.92em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
-.mlist li.in b{color:#7fdcaa;transition:color 1.2s .6s}
-.mlist li.in.done b{color:var(--ink)}
-.mres{opacity:0;transform:translateY(10px);filter:blur(6px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease);margin-top:clamp(18px,3vh,30px);font-size:clamp(18px,1.5vw,22px);letter-spacing:-.01em}
-.mlist:has(li:last-child.in)+.mres{opacity:1;transform:none;filter:none}
-.mres em{font-style:normal;color:var(--red)}
-html.hz-on .hz{height:430vh}
-html.hz-on .hz .pin{position:sticky;top:0;height:100svh;overflow:hidden}
-html.hz-on .hz .track{display:flex;width:200vw;height:100%;will-change:transform}
-html.hz-on .hz .track>section{flex:none;width:100vw;height:100%}
-html.hz-on .spec{display:flex;flex-direction:column;justify-content:center;padding:84px var(--gut) 30px;transform-origin:70% 50%;will-change:transform,opacity}
+.mhint{position:absolute;left:var(--gut);bottom:26px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut);pointer-events:none}
+.mhint i{width:26px;height:26px;border-radius:50%;border:1px solid rgba(236,232,223,.28);position:relative}
+.mhint i::after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--ink);animation:mdrag 2.6s var(--ease-io) infinite}
+@keyframes mdrag{0%,100%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+.meas{order:2;position:relative;padding:0 var(--gut) 90px;--ac:#7fdcaa}
+.mtx{max-width:560px}
+.mtx h2{font-weight:300;font-size:clamp(34px,3vw,50px);letter-spacing:-.035em;line-height:1.02}
+.mlead{margin-top:12px;font-size:clamp(16px,1.15vw,18px);line-height:1.45;color:var(--mut);max-width:42ch}
+.rnot{display:flex;align-items:center;gap:12px;margin-top:clamp(16px,2.6vh,28px);padding:10px 14px 10px 10px;border-radius:16px;background:rgba(236,232,223,.07);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);max-width:440px}
+.rnot .ic{flex:none;width:34px;height:34px;border-radius:9px;background:#ece8df;display:grid;place-items:center}
+.rnot .ic svg{width:20px;height:20px}
+.rnot div{flex:1;min-width:0;font-size:14px;line-height:1.3}
+.rnot b{display:flex;justify-content:space-between;font-weight:500}
+.rnot b i,.rnot b em{font-style:normal}
+.rnot b small{font-weight:400;color:var(--mut);font-size:12px}
+.rnot span{color:var(--mut)}
+.rnot.ping{animation:rping .7s var(--ease)}
+@keyframes rping{0%{transform:translateY(-10px) scale(.97);opacity:0}100%{transform:none;opacity:1}}
+.rep{margin-top:10px;border:1px solid var(--line);border-radius:20px;background:rgba(17,16,15,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:clamp(14px,2vh,22px) clamp(16px,1.6vw,24px)}
+.rtop{display:flex;justify-content:space-between;gap:12px;font:11.5px/1.4 var(--mono);color:var(--mut)}
+.rtop em{font-style:normal;color:var(--ac);transition:color .6s}
+.rst{margin-top:8px;font-weight:500;font-size:clamp(34px,3.5vw,58px);line-height:1;letter-spacing:-.045em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.rst.sw{animation:rsw .7s var(--ease)}
+@keyframes rsw{0%{opacity:0;filter:blur(10px);transform:translateY(14px)}100%{opacity:1;filter:none;transform:none}}
+.rcf{display:flex;align-items:center;gap:12px;margin-top:12px;font:11.5px var(--mono);color:var(--mut)}
+.rcf .bar{flex:1;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.rcf .bar i{display:block;height:100%;width:var(--c,0%);background:var(--ac);transition:width 1s var(--ease),background .6s}
+.rcf b{min-width:4.5ch;text-align:right;font-weight:400;color:var(--ink);font-variant-numeric:tabular-nums}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:14px 0 0;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.rg div{background:#161514;padding:clamp(7px,1.1vh,11px) 13px}
+.rg dt{font:11px var(--mono);color:var(--mut)}
+.rg dd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:2px;font-size:clamp(16px,1.2vw,19px)}
+.rg dd span{transition:opacity .3s}
+.lv{display:flex;gap:3px}
+.lv i{width:13px;height:4px;border-radius:2px;background:rgba(236,232,223,.14);transition:background .5s}
+.lv i.on{background:var(--ac)}
+.rrk{margin-top:14px;font:11px var(--mono);color:var(--mut)}
+.rrk ol{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:6px}
+.rrk li{padding-top:7px;border-top:3px solid rgba(236,232,223,.12);white-space:nowrap;transition:border-color .5s,color .5s}
+.rrk li.pas{border-color:rgba(236,232,223,.32)}
+.rrk li.on{border-color:var(--ac);color:var(--ink)}
+.rq{margin-top:14px;font-size:clamp(15px,1.1vw,17px);line-height:1.42;min-height:2.84em}
+.rq small{display:block;font:11px var(--mono);color:var(--mut);margin-bottom:3px}
+.rall{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.rall button{font:11.5px var(--mono);color:var(--mut);background:none;border:1px solid var(--line);border-radius:999px;padding:5px 10px;cursor:pointer;transition:color .3s,background .3s,border-color .3s}
+.rall button:hover{color:var(--ink);border-color:rgba(236,232,223,.4)}
+.rall button.on{color:#0a0a09;background:var(--ac);border-color:var(--ac)}
+.rall button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+html.hz-on .hz{height:540vh}
+html.hz-on .hz .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:block}
+html.hz-on .m3d{position:absolute;inset:0;height:auto;min-height:0;opacity:0}
+html.hz-on .spec{position:absolute;inset:0;z-index:1;background:none;display:flex;flex-direction:column;justify-content:center;padding:84px var(--gut) 30px}
 html.hz-on .spec .hot{margin-top:clamp(18px,3vh,50px)}
 html.hz-on .spec .hot .im{width:min(100%,56svh);margin:0 auto}
 html.hz-on .spec .more{margin-top:clamp(14px,3vh,40px)}
-@media (max-width:900px){.meas{grid-template-columns:minmax(0,1fr);padding-bottom:70px}.m3d{height:62svh}.mtx{padding:10px var(--gut) 0}}
+html.hz-on .spec h2,html.hz-on .spec .sub,html.hz-on .hot ul,html.hz-on .hot .im,html.hz-on .spec .more{will-change:transform,opacity}
+html.hz-on .meas{position:absolute;top:0;bottom:0;right:0;width:50%;z-index:2;display:flex;align-items:center;padding:76px var(--gut) 20px 0;pointer-events:none}
+html.hz-on .mtx{pointer-events:auto}
+html.hz-on .mtx>*{opacity:0}
+@media (max-height:820px){html.hz-on .mlead{display:none}}
+@media (max-width:900px){.rst{font-size:clamp(30px,10vw,44px)}.rrk li{font-size:9.5px}}
 
 /* ---------- mòbil ---------- */
 @media (max-width:900px){
@@ -534,7 +569,7 @@ html.hz-on .spec .more{margin-top:clamp(14px,3vh,40px)}
 
 <!-- 6 · ESPECIFICACIONS -->
 <section class="hz" id="hz">
-  <div class="pin"><div class="track" id="track">
+  <div class="pin">
     <section class="spec" id="spec">
       <h2 data-r>Feta per no fallar</h2>
       <p class="sub" data-r style="--i:1">Una sola peça. Tot el que necessites, al front.</p>
@@ -562,33 +597,32 @@ html.hz-on .spec .more{margin-top:clamp(14px,3vh,40px)}
       </div>
       <p class="more" data-r><a class="pill line" href="../diadema3d/">Veure-la en 3D →</a></p>
     </section>
-    <section class="meas" id="mesura" aria-label="Què mesura IRIDA">
-      <div class="m3d" id="m3d">
-        <canvas id="m3c" aria-label="La diadema IRIDA en 3D. Arrossega per girar-la." role="img"></canvas>
-        <span class="mring" aria-hidden="true"></span>
-        <p class="mhint">Arrossega per girar-la</p>
-      </div>
-      <div class="mtx">
-        <h2 data-r>Tot el que llegeix en una mirada.</h2>
-        <p class="mlead" data-r style="--i:1">Dotze mesures en menys de deu segons. Cap d'elles es pot fingir.</p>
-        <ol class="mlist" id="mlist">
-          <li><span>Diàmetre de la pupil·la</span><b data-v="4.1" data-j=".35" data-f="1" data-u=" mm">4,1 mm</b></li>
-          <li><span>Velocitat de dilatació</span><b data-v="0.8" data-j=".15" data-f="1" data-u=" mm/s">0,8 mm/s</b></li>
-          <li><span>Freqüència de parpelleig</span><b data-v="22" data-j="4" data-f="0" data-u=" /min">22 /min</b></li>
-          <li><span>Direcció de la mirada</span><b data-v="12" data-j="7" data-f="0" data-u="°">12°</b></li>
-          <li><span>Microsacades</span><b data-v="3.4" data-j=".6" data-f="1" data-u=" /s">3,4 /s</b></li>
-          <li><span>Temps de fixació</span><b data-v="240" data-j="45" data-f="0" data-u=" ms">240 ms</b></li>
-          <li><span>Obertura de les parpelles</span><b data-v="78" data-j="6" data-f="0" data-u=" %">78 %</b></li>
-          <li><span>Vermellor de l'ull</span><b data-v="0.31" data-j=".05" data-f="2" data-u="">0,31</b></li>
-          <li><span>Humitat de la còrnia</span><b data-v="64" data-j="5" data-f="0" data-u=" %">64 %</b></li>
-          <li><span>Tensió al voltant de l'ull</span><b data-t="baixa|mitjana|alta|alta">alta</b></li>
-          <li><span>Patró de l'iris</span><b>2.048 bits</b></li>
-          <li><span>Coincidència amb la base de dades</span><b data-v="97" data-j="2" data-f="0" data-u=" %">97 %</b></li>
-        </ol>
-        <p class="mres">I d'aquí en surt la resta: <em>cansament, nervis, por, intenció.</em></p>
+    <div class="m3d" id="m3d">
+      <canvas id="m3c" aria-label="La diadema IRIDA en 3D, flotant dins una tela de punts. Arrossega per girar-la." role="img"></canvas>
+      <p class="mhint"><i aria-hidden="true"></i>Arrossega-la per girar-la</p>
+    </div>
+    <section class="meas" id="mesura" aria-label="Què diu l'aplicació">
+      <div class="mtx" id="mtx">
+        <h2>No et dona dades. Et dona un veredicte.</h2>
+        <p class="mlead">Deu segons després de prémer el botó, el mòbil vibra. L'aplicació ho resumeix tot en una paraula.</p>
+        <div class="rnot" id="rnot" aria-hidden="true"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#131211" stroke-width="1.6"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="#131211"/></svg></span><div><b><i>IRIDA · Subjecte #<em id="rN">07</em></i><small>ara</small></b><span>Lectura completada. Toca per veure l'anàlisi.</span></div></div>
+        <div class="rep" id="rep" aria-live="polite">
+          <div class="rtop"><span>Anàlisi · Estat detectat</span><em>● Risc <span id="rRt">molt baix</span></em></div>
+          <div class="rst" id="rS">cooperatiu</div>
+          <div class="rcf"><span>Confiança</span><span class="bar"><i id="rCb"></i></span><b id="rC">87 %</b></div>
+          <dl class="rg">
+            <div><dt>Pupil·les</dt><dd><span id="rP">normals</span></dd></div>
+            <div><dt>Mirada</dt><dd><span id="rM">directa</span></dd></div>
+            <div><dt>Cansament</dt><dd><span id="rK">baix</span><span class="lv" id="rKl"><i></i><i></i><i></i></span></dd></div>
+            <div><dt>Tensió facial</dt><dd><span id="rT">baixa</span><span class="lv" id="rTl"><i></i><i></i><i></i></span></dd></div>
+          </dl>
+          <div class="rrk">Risc atribuït<ol id="rR"><li>Molt baix</li><li>Baix</li><li>Moderat</li><li>Elevat</li><li>Crític</li></ol></div>
+          <p class="rq"><small>Conclusió operativa</small><span id="rQ">Actitud aparentment receptiva. No es detecten indicis de resistència.</span></p>
+        </div>
+        <div class="rall" id="rall" role="group" aria-label="Els deu estats que pot donar"></div>
       </div>
     </section>
-  </div></div>
+  </div>
 </section>
 
 <!-- 7 · CRIDA FINAL -->
@@ -765,7 +799,8 @@ html.hz-on .spec .more{margin-top:clamp(14px,3vh,40px)}
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-const cv=document.getElementById('m3c'),box=document.getElementById('m3d');
+/* la diadema flota dins una tela de punts que flueix; l'scroll la porta a l'esquerra */
+const cv=document.getElementById('m3c'),box=document.getElementById('m3d'),pinEl=box.parentNode;
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
 R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.82;
@@ -773,32 +808,86 @@ const sc=new THREE.Scene();
 sc.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
 const key=new THREE.DirectionalLight(0xfff4e6,1.5);key.position.set(-200,300,260);sc.add(key);
 const rim=new THREE.DirectionalLight(0x9fe8c6,.9);rim.position.set(260,80,-220);sc.add(rim);
-const cam=new THREE.PerspectiveCamera(28,1,1,8000);
+const cam=new THREE.PerspectiveCamera(28,1,1,10000);
 const pivot=new THREE.Group();sc.add(pivot);
-let size=200;
+const spin=new THREE.Group();pivot.add(spin);
+let size=270;
+
+/* tela: una cinta ampla de punts que s'ondula, es cargola i passa per darrere i per sota de la diadema */
+const COLS=360,ROWS=58,LEN=1500;
+const pos=new Float32Array(COLS*ROWS*3);let k=0;
+for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){pos[k++]=-LEN+2*LEN*i/(COLS-1);pos[k++]=-1+2*j/(ROWS-1);pos[k++]=0}
+const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+geo.boundingSphere=new THREE.Sphere(new THREE.Vector3(),LEN*2);
+const U={uT:{value:0},uS:{value:1},uO:{value:0},uFR:{value:0},uRes:{value:new THREE.Vector2(1,1)},uP:{value:new THREE.Vector2(0,0)},
+  uC:{value:new THREE.Color(0xf2eee6)},uA:{value:new THREE.Color(0x7fdcaa)}};
+const cloth=new THREE.Points(geo,new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,
+vertexShader:`
+uniform float uT,uS;uniform vec2 uP;varying float vA,vG;
+void main(){
+  float x=position.x,v=position.y,t=uT;
+  float dx=x-uP.x;vG=exp(-dx*dx/60000.);
+  float cy=-55.+70.*sin(x*.0031-t*.42)+22.*sin(x*.0085+t*.55)+uP.y*.6*vG;
+  float cz=-70.+80.*cos(x*.0024+t*.3);
+  float ph=.9+x*.0036+1.3*sin(x*.0019-t*.36);
+  float w=175.+45.*sin(x*.0037+t*.5);
+  vec3 n=vec3(0.,cos(ph),sin(ph)),b=vec3(0.,-sin(ph),cos(ph));
+  vec3 p=vec3(x,cy,cz)+n*v*w;
+  p+=b*(10.*sin(x*.019-t*1.5+v*3.)+5.*sin(v*8.+t*1.2+x*.007));
+  vec4 mv=modelViewMatrix*vec4(p,1.);
+  gl_PointSize=min(8.,uS*3.*(1100./-mv.z));
+  vA=smoothstep(1.,.7,abs(v))*smoothstep(${LEN.toFixed(1)},${(LEN*.5).toFixed(1)},abs(x))*(.3+.7*abs(b.z));
+  gl_Position=projectionMatrix*mv;}`,
+fragmentShader:`
+uniform vec3 uC,uA;uniform float uO,uFR;uniform vec2 uRes;varying float vA,vG;
+void main(){float r=length(gl_PointCoord-.5);if(r>.5)discard;
+  float f=mix(1.,.12,uFR*smoothstep(.38,.62,gl_FragCoord.x/uRes.x));
+  gl_FragColor=vec4(mix(uC,uA,vG*.9),vA*.95*f*uO*smoothstep(.5,.1,r));}`}));
+const clothG=new THREE.Group();clothG.add(cloth);clothG.rotation.set(.1,0,-.12);sc.add(clothG);
+
 const buf=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
 const L=new GLTFLoader(),done=g=>{const m=g.scene;m.traverse(o=>{if(o.isMesh)o.material.side=THREE.DoubleSide});
-  const bb=new THREE.Box3().setFromObject(m),c=bb.getCenter(new THREE.Vector3());m.position.sub(c);size=bb.getSize(new THREE.Vector3()).length();pivot.add(m);fit()};
+  const bb=new THREE.Box3().setFromObject(m),c=bb.getCenter(new THREE.Vector3());m.position.sub(c);size=bb.getSize(new THREE.Vector3()).length();spin.add(m);fit()};
 window.DIADEMA_B64?L.parse(buf(window.DIADEMA_B64),'',done):L.load('../diadema3d/diadema.glb',done);
+let visW=600,d=1000;
 function fit(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;
-  const d=size*.5/Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*(cam.aspect<1?1.25/cam.aspect:1.12);
-  cam.position.set(0,d*.28,d);cam.lookAt(0,0,0);cam.updateProjectionMatrix()}
+  const tf=Math.tan(THREE.MathUtils.degToRad(cam.fov/2));
+  d=cam.aspect<1?size*1.2/2/tf/cam.aspect:size*1.6/2/tf;
+  cam.position.set(0,d*.2,d);cam.lookAt(0,0,0);cam.updateProjectionMatrix();
+  visW=2*d*Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*cam.aspect;
+  clothG.scale.setScalar(size/270);
+  const v=R.getDrawingBufferSize(new THREE.Vector2());U.uRes.value.copy(v);U.uS.value=Math.min(devicePixelRatio,2)*(size/270)}
 new ResizeObserver(fit).observe(box);
-/* arrossegar per girar, amb inèrcia */
-let drag=0,vel=0,down=null;
-box.addEventListener('pointerdown',e=>{down=e.clientX;vel=0;box.setPointerCapture(e.pointerId)});
-box.addEventListener('pointermove',e=>{if(down==null)return;const dx=e.clientX-down;down=e.clientX;drag+=dx*.012;vel=dx*.012});
+
+/* arrossegar: gira en totes direccions, amb inèrcia */
+let rx=0,ry=0,vx=0,vy=0,down=null;
+box.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];vx=vy=0;box.setPointerCapture(e.pointerId)});
+box.addEventListener('pointermove',e=>{if(down==null)return;const dx=e.clientX-down[0],dy=e.clientY-down[1];down=[e.clientX,e.clientY];
+  ry+=dx*.011;vy=dx*.011;if(e.pointerType!=='touch'){rx+=dy*.009;vx=dy*.009}});
 const up=()=>{down=null};box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+/* el punter l'atreu una mica */
+let mx=0,my=0,tx=0,ty=0;
+pinEl.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=pinEl.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5});
+pinEl.addEventListener('pointerleave',()=>{tx=ty=0});
+
 let vis=false;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:0}).observe(box);
-let t0=performance.now();
-(function loop(t){requestAnimationFrame(loop);if(!vis)return;
+const AC=[0x7fdcaa,0xb6d98a,0xf2b84b,0xff8a3d,0xff3b30].map(c=>new THREE.Color(c));
+let t0=performance.now(),tt=0;
+(function loop(t){requestAnimationFrame(loop);
   const dt=Math.min(.05,(t-t0)/1000);t0=t;
-  if(down==null){drag+=vel;vel*=.94}
-  const seg=window.HZ||0;
-  const idle=RM?0:t*.00018;
-  pivot.rotation.y=-.6+seg*Math.PI*1.4+idle+drag;
-  pivot.rotation.x=.12+Math.sin(t*.0006)*(RM?0:.04);
-  pivot.position.y=RM?0:Math.sin(t*.0011)*size*.015;
+  if(!vis||(window.HZO??1)<.01)return;
+  if(!RM)tt+=dt;
+  if(down==null){ry+=vy;rx+=vx;vy*=.94;vx*=.94;rx*=.985}
+  mx+=(tx-mx)*.04;my+=(ty-my)*.04;
+  const seg=window.HZK||0,xf=window.HZX??.5;
+  const bx=(xf-.5)*visW;
+  pivot.position.set(bx+(RM?0:Math.sin(tt*.43)*size*.05)+mx*size*.22,(RM?0:Math.sin(tt*.9)*size*.035)-my*size*.16,RM?0:Math.sin(tt*.31)*size*.08);
+  pivot.rotation.set(.1+(RM?0:Math.sin(tt*.6)*.06)+my*.35,mx*.5,(RM?0:Math.sin(tt*.5)*.05));
+  spin.rotation.set(rx,seg*Math.PI*1.6+(RM?0:tt*.12)+ry,0);
+  const s=window.HZS??1;spin.scale.setScalar(s);
+  U.uT.value=tt;U.uO.value=window.HZC??1;U.uFR.value=window.HZX!=null&&window.HZX<.49?1:0;
+  U.uP.value.set(pivot.position.x/(size/270),pivot.position.y/(size/270));
+  U.uA.value.lerp(AC[window.HZRISK|0],.05);
   R.render(sc,cam)})(t0);
 </script>
 
@@ -866,17 +955,52 @@ film.addEventListener('click',()=>{ft.forEach(clearTimeout);ft=[];
     stage.addEventListener('pointerleave',()=>{stage.style.setProperty('--ry','0deg');stage.style.setProperty('--rx','0deg')})}
 })();
 
-/* pista horitzontal: només amb prou pantalla */
-const hz=$('#hz'),track=$('#track'),specEl=$('#spec'),mrows=$$('#mlist li');
-const hzMQ=matchMedia('(min-width:901px) and (min-height:640px)');
-function hzMode(){document.documentElement.classList.toggle('hz-on',hzMQ.matches&&!RM);if(!hzMQ.matches||RM){track.style.transform='';specEl.style.transform='';specEl.style.opacity=''}}
+/* especificacions → què diu el mòbil: una sola escena (amb prou pantalla) */
+const hz=$('#hz'),m3d=$('#m3d'),specEl=$('#spec'),mtx=$('#mtx'),mt=[...mtx.children];
+const spx=[[$('#spec h2'),.5,2.2],[$('#spec .sub'),.42,2.4],[$('#hot ul.l'),.6,1.6],[$('#hot ul.r'),.9,2.2],[$('#spec .more'),.3,2.4]],spIm=$('#stage');
+const hzMQ=matchMedia('(min-width:901px) and (min-height:700px)');
+const hzOn=()=>document.documentElement.classList.contains('hz-on');
+function hzMode(){const on=hzMQ.matches&&!RM;document.documentElement.classList.toggle('hz-on',on);
+  if(!on){[m3d,spIm,...spx.map(x=>x[0]),...mt].forEach(el=>{el.style.transform='';el.style.opacity='';el.style.filter=''});specEl.style.pointerEvents='';
+    window.HZX=.5;window.HZO=1;window.HZC=1;window.HZS=1;window.HZK=0}}
 hzMode();hzMQ.addEventListener('change',hzMode);
-/* fora de la pista (mòbil), les files s'encenen en entrar a la pantalla */
-new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!document.documentElement.classList.contains('hz-on')){mrows.forEach((li,i)=>setTimeout(()=>li.classList.add('in'),i*140))}}),{threshold:.2}).observe($('#mlist'));
-/* valors en directe */
-setInterval(()=>{mrows.forEach(li=>{if(!li.classList.contains('in'))return;const b=li.querySelector('b');
-  if(b.dataset.t){const o=b.dataset.t.split('|');b.textContent=o[Math.floor(Math.random()*o.length)];return}
-  if(!b.dataset.v)return;const v=+b.dataset.v+(Math.random()*2-1)*+b.dataset.j;b.textContent=v.toFixed(+b.dataset.f).replace('.',',')+b.dataset.u})},RM?4000:900);
+
+/* l'informe, tal com el dona l'aplicació (mateixos estats que wearable/informe.html) */
+// estat: [pupil·les, mirada, cansament, tensió facial, risc atribuït, confiança, conclusió]
+const ST={
+  'cooperatiu':['normals','directa','baix','baixa','Molt baix',87,"Actitud aparentment receptiva. No es detecten indicis de resistència."],
+  'distret':['normals','perduda','mitjà','baixa','Baix',82,"Atenció aparentment dispersa. Baixa consciència de l'entorn."],
+  'esgotat':['contretes','perduda','alt','baixa','Baix',85,"Signes visuals compatibles amb fatiga. Possible disminució de la capacitat de resposta."],
+  'desconfiat':['contretes','esquiva','baix','moderada','Moderat',70,"Actitud reservada. Possible resistència a facilitar informació."],
+  'nerviós':['dilatades','esquiva','mitjà','elevada','Moderat',76,"Signes aparents de tensió. Possible inquietud davant la presència policial."],
+  'evasiu':['normals','esquiva','mitjà','moderada','Moderat',67,"Contacte visual reduït. Possible voluntat d'evitar la interacció."],
+  'desorientat':['dilatades','perduda','alt','moderada','Elevat',61,"Comportament visual aparentment irregular. Resposta considerada imprevisible."],
+  'hipervigilant':['dilatades','inestable','baix','elevada','Elevat',59,"Atenció aparentment dirigida a diferents punts de l'entorn. Possible conducta defensiva."],
+  'irritat':['contretes','directa','mitjà','elevada','Elevat',72,"Expressió facial de tensió. Possible escalada del conflicte."],
+  'amenaça potencial':['dilatades','fixa','baix','elevada','Crític',41,"El sistema atribueix un possible risc d'agressivitat. Recomana supervisió."]};
+const RISC=['Molt baix','Baix','Moderat','Elevat','Crític'],ACC=['#7fdcaa','#b6d98a','#f2b84b','#ff8a3d','#ff3b30'];
+const SEQ=['cooperatiu','esgotat','nerviós','hipervigilant','amenaça potencial'];
+const LV={baix:1,'mitjà':2,alt:3,baixa:1,moderada:2,elevada:3};
+const meas=$('#mesura'),rall=$('#rall'),rnot=$('#rnot');
+Object.keys(ST).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.dataset.k=k;b.addEventListener('click',()=>{manual=Date.now();showState(k)});rall.append(b)});
+let curS=null,subj=7,manual=0;
+function showState(k){if(k===curS)return;const first=curS==null;curS=k;
+  const [pup,mir,cans,tens,risc,conf,concl]=ST[k],ri=RISC.indexOf(risc);
+  meas.style.setProperty('--ac',ACC[ri]);window.HZRISK=ri;
+  const st=$('#rS');st.textContent=k;st.classList.remove('sw');void st.offsetWidth;st.classList.add('sw');
+  $('#rC').textContent=conf+' %';$('#rCb').style.setProperty('--c',conf+'%');$('#rRt').textContent=risc.toLowerCase();
+  $('#rP').textContent=pup;$('#rM').textContent=mir;$('#rK').textContent=cans;$('#rT').textContent=tens;
+  [['#rKl',cans],['#rTl',tens]].forEach(([id,v])=>[...$(id).children].forEach((x,i)=>x.classList.toggle('on',i<LV[v])));
+  [...$('#rR').children].forEach((li,i)=>{li.classList.toggle('on',i===ri);li.classList.toggle('pas',i<ri)});
+  $('#rQ').textContent=concl;
+  [...rall.children].forEach(b=>{b.classList.toggle('on',b.dataset.k===k);b.setAttribute('aria-pressed',b.dataset.k===k)});
+  if(!first){subj++;$('#rN').textContent=String(subj).padStart(2,'0');rnot.classList.remove('ping');void rnot.offsetWidth;rnot.classList.add('ping')}}
+showState(SEQ[0]);
+/* fora de l'escena fixa (mòbil), els estats van passant sols mentre es veu l'informe */
+let repVis=false,seqI=0;new IntersectionObserver(es=>{repVis=es[0].isIntersecting},{threshold:.4}).observe($('#rep'));
+setInterval(()=>{if(hzOn()||!repVis||Date.now()-manual<9000)return;seqI=(seqI+1)%SEQ.length;showState(SEQ[seqI])},RM?6000:3400);
+let lastStage=-1;
+const eio=m=>m<.5?4*m*m*m:1-Math.pow(-2*m+2,3)/2;
 
 /* bucle d'scroll */
 const finalEl=$('#prova'),nav=$('#nav'),heroPh=$('#heroPh'),darkImg=$('#darkImg'),lines=$$('#lines p'),steps=$('#steps'),sw=$$('.sw span'),sd=$$('.sd p'),sc=$$('.sc'),sb=$$('.sbar b'),gir=$('#gir');
@@ -892,11 +1016,21 @@ function frame(){
     const gr=gir.getBoundingClientRect(),gp=clamp(-gr.top/(gr.height-H)*1.15);const k=Math.floor(gp*gw.length);gw.forEach((w,i)=>w.classList.toggle('on',i<k));
   }
   {const fr=gir.getBoundingClientRect(),q=clamp(1-fr.top/H);finalEl.style.transform=q>0?`scale(${1-q*.08})`:'';finalEl.style.opacity=1-q*.75;finalEl.style.filter=q>0?`blur(${q*3}px)`:'';gir.style.borderRadius=`${32*(1-q)}px ${32*(1-q)}px 0 0`}
-  if(document.documentElement.classList.contains('hz-on')){
-    const r=hz.getBoundingClientRect(),seg=clamp(-r.top/(r.height-H)),m=clamp((seg-.06)/.3),e=m<.5?4*m*m*m:1-Math.pow(-2*m+2,3)/2;
-    track.style.transform=`translate3d(${(-e*innerWidth).toFixed(1)}px,0,0)`;
-    specEl.style.transform=e>0?`scale(${1-e*.08})`:'';specEl.style.opacity=1-e*.6;
-    window.HZ=seg;const n=Math.floor(clamp((seg-.36)/.42)*mrows.length+.001);mrows.forEach((li,i)=>li.classList.toggle('in',i<n))
+  if(hzOn()){
+    const r=hz.getBoundingClientRect(),seg=clamp(-r.top/(r.height-H)),W=innerWidth;
+    /* 1 · l'especificació marxa cap a l'esquerra, cada peça al seu ritme */
+    const e=eio(clamp((seg-.03)/.2));
+    spx.forEach(([el,dx,fo])=>{el.style.transform=e>0?`translate3d(${(-e*dx*W).toFixed(1)}px,0,0)`:'';el.style.opacity=e>0?clamp(1-e*fo):''});
+    /* 2 · la foto es converteix en el 3D al mateix lloc, i el 3D llisca a l'esquerra */
+    const c=clamp(e*3.2),mv=eio(clamp((e-.18)/.82));
+    spIm.style.opacity=e>0?1-c:'';spIm.style.filter=c>0?`blur(${(c*8).toFixed(1)}px)`:'';
+    m3d.style.opacity=c;window.HZO=c;window.HZC=clamp(e*1.6);window.HZX=.5-.24*mv;window.HZS=.9+.1*mv;window.HZK=clamp((seg-.2)/.8);
+    specEl.style.pointerEvents=e>.35?'none':'';
+    /* 3 · a la dreta entra el que diu el mòbil */
+    mt.forEach((el,i)=>{const f=eio(clamp((seg-.12-i*.025)/.13));el.style.opacity=f;el.style.transform=f<1?`translate3d(${((1-f)*(.16+i*.04)*W).toFixed(1)}px,0,0)`:''});
+    /* 4 · i, mentre baixes, van arribant lectures: d'un subjecte tranquil a una amenaça */
+    const stg=Math.min(SEQ.length-1,Math.floor(clamp((seg-.32)/.6)*SEQ.length));
+    if(stg!==lastStage){lastStage=stg;manual=0;showState(SEQ[stg])}
   }
   const sr=steps.getBoundingClientRect(),sp=clamp(-sr.top/(sr.height-H));
   setStep(Math.min(2,Math.floor(sp*3)));sb.forEach((b,i)=>b.style.setProperty('--p',clamp(sp*3-i)));
