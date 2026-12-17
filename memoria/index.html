@@ -679,7 +679,6 @@ html.hz-on .mtx>*{opacity:0}
           <li data-k="3" style="--i:3" tabindex="0"><b>Una sola peça</b><span>PLA gris imprès en 3D. 180 × 90 × 176 mm.</span></li>
         </ul>
       </div>
-      <p class="more" data-r><a class="pill line" href="../diadema3d/">Veure-la en 3D →</a></p>
     </section>
     <div class="m3d" id="m3d">
       <canvas id="m3c" aria-label="La diadema IRIDA en 3D, flotant dins una tela de punts. Arrossega per girar-la." role="img"></canvas>
@@ -1047,7 +1046,7 @@ film.addEventListener('click',()=>{ft.forEach(clearTimeout);ft=[];
 
 /* especificacions → què diu el mòbil: una sola escena (amb prou pantalla) */
 const hz=$('#hz'),m3d=$('#m3d'),mhint=$('.mhint'),specEl=$('#spec'),mtx=$('#mtx'),mt=[...mtx.children];
-const spx=[[$('#spec h2'),1,.5],[$('#spec .sub'),1,.5],[$('#hot ul.l'),1.06,.6],[$('#hot ul.r'),.97,.6],[$('#spec .more'),1,.5]],spIm=$('#stage');
+const spx=[[$('#spec h2'),1,.5],[$('#spec .sub'),1,.5],[$('#hot ul.l'),1.06,.6],[$('#hot ul.r'),.97,.6]],spIm=$('#stage');
 const hzMQ=matchMedia('(min-width:901px) and (min-height:700px)');
 const hzOn=()=>document.documentElement.classList.contains('hz-on');
 function hzMode(){const on=hzMQ.matches&&!RM;document.documentElement.classList.toggle('hz-on',on);
