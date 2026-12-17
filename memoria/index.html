@@ -261,10 +261,12 @@ figure[data-r].in img,.im[data-r].in img,.renders[data-r].in img{transform:none}
 @keyframes hgnd{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.82);opacity:.55}}
 /* punts a la peça */
 .hs{position:absolute;z-index:2;left:var(--x);top:var(--y);width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px rgba(19,18,17,.55);transform:scale(0);transition:transform .6s var(--ease),background .3s;transition-delay:calc(.9s + var(--d,0s));cursor:pointer}
-.hs::before{content:"";position:absolute;inset:-16px;border-radius:50%}
+.hs::before{content:"";position:absolute;inset:-22px;border-radius:50%}
 .hs::after{pointer-events:none;content:"";position:absolute;inset:-10px;border-radius:50%;border:1px solid rgba(236,232,223,.6);opacity:0;transform:scale(.4)}
 .hot.in .hs{transform:scale(1)}
-.hot.in .hs.on{transition-delay:0s;background:#7fdcaa}
+.hot.in .hs.on{transition-delay:0s;background:#7fdcaa;transform:scale(1.45)}
+.hot.in .hs{transition-delay:0s}
+.hot:not(.in) .hs{transition-delay:calc(.9s + var(--d,0s))}
 .hs.on::after{animation:ring 1.6s var(--ease) infinite}
 @keyframes ring{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.8)}}
 .hot ul{list-style:none;display:flex;flex-direction:column;gap:clamp(48px,11vh,110px)}
@@ -506,7 +508,8 @@ html.hz-on .spec .hot .im{width:min(100%,56svh);margin:0 auto}
 html.hz-on .spec .more{margin-top:clamp(14px,3vh,40px)}
 html.hz-on .spec h2,html.hz-on .spec .sub,html.hz-on .hot ul,html.hz-on .hot .im,html.hz-on .spec .more{will-change:transform,opacity}
 html.hz-on .meas{position:absolute;top:0;bottom:0;right:0;width:50%;z-index:2;display:flex;align-items:center;padding:76px var(--gut) 20px 0;pointer-events:none}
-html.hz-on .mtx{pointer-events:auto}
+html.hz-on .mtx{pointer-events:none}
+html.hz-on .mtx.live{pointer-events:auto}
 html.hz-on .mtx>*{opacity:0}
 @media (max-height:820px){html.hz-on .mlead{display:none}}
 @media (max-width:900px){.rst{font-size:clamp(30px,10vw,44px)}.rrk li{font-size:9.5px}}
@@ -1031,10 +1034,14 @@ film.addEventListener('click',()=>{ft.forEach(clearTimeout);ft=[];
     el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')leave()});
     el.addEventListener('click',()=>{clearTimeout(out);user=true;set(el.dataset.k)})});
   lis.forEach(l=>{l.addEventListener('focus',()=>enter(l.dataset.k));l.addEventListener('blur',leave)});
+  /* sobre un punt, la peça es congela on és: així el punt no s'escapa de sota el ratolí */
+  const tilt=stage.querySelector('.tilt');
+  hs.forEach(h=>{h.addEventListener('pointerenter',()=>{const m=getComputedStyle(tilt).transform;tilt.style.transition='none';tilt.style.transform=m==='none'?'':m});
+    h.addEventListener('pointerleave',()=>{tilt.style.transition='';tilt.style.transform=''})});
   /* inclinació: només amb el ratolí sobre la peça */
   if(!RM&&matchMedia('(hover:hover)').matches){
     stage.addEventListener('pointermove',e=>{if(e.target.closest('.hs'))return;const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-      stage.style.setProperty('--ry',(x*12).toFixed(2)+'deg');stage.style.setProperty('--rx',(-y*8).toFixed(2)+'deg')});
+      stage.style.setProperty('--ry',(x*7).toFixed(2)+'deg');stage.style.setProperty('--rx',(-y*4).toFixed(2)+'deg')});
     stage.addEventListener('pointerleave',()=>{stage.style.setProperty('--ry','0deg');stage.style.setProperty('--rx','0deg')})}
 })();
 
@@ -1067,6 +1074,14 @@ const LV={baix:1,'mitjà':2,alt:3,baixa:1,moderada:2,elevada:3};
 const meas=$('#mesura'),rall=$('#rall'),rnot=$('#rnot');
 Object.keys(ST).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.dataset.k=k;b.addEventListener('click',()=>{manual=Date.now();showState(k);if(hzOn())chosen=scrollY});rall.append(b)});
 let curS=null,subj=7,manual=0,chosen=null,hzJump=false;
+/* després de triar un estat, el primer gest cap avall porta directament a la pàgina següent */
+function hzGo(){if(hzJump)return;hzJump=true;const y=Math.round($('#prova').getBoundingClientRect().top+scrollY),fin=()=>{hzJump=false;chosen=null};
+  if(lenis)lenis.scrollTo(y,{duration:.75,easing:t=>1-Math.pow(1-t,3),lock:true,force:true,onComplete:fin});else{scrollTo({top:y,behavior:'smooth'});setTimeout(fin,900)}}
+let tY=0;
+addEventListener('wheel',e=>{if(chosen!=null&&e.deltaY>0){e.preventDefault();hzGo()}},{passive:false,capture:true});
+addEventListener('touchstart',e=>{tY=e.touches[0].clientY},{passive:true});
+addEventListener('touchmove',e=>{if(chosen!=null&&tY-e.touches[0].clientY>6){e.preventDefault();hzGo()}},{passive:false});
+addEventListener('keydown',e=>{if(chosen!=null&&['ArrowDown','PageDown',' ','Space'].includes(e.key)){e.preventDefault();hzGo()}});
 function showState(k){if(k===curS)return;const first=curS==null;curS=k;
   const [pup,mir,cans,tens,risc,conf,concl]=ST[k],ri=RISC.indexOf(risc);
   meas.style.setProperty('--ac',ACC[ri]);window.HZRISK=ri;
@@ -1118,17 +1133,14 @@ function frame(){
     spIm.style.transform=e>0?`translate3d(${(-e*W).toFixed(1)}px,0,0)`:'';spIm.style.opacity='';spIm.style.filter='';
     /* 2 · darrere seu, per la dreta, entra la diadema 3D: la mateixa tira, una pantalla més enllà */
     window.HZO=1;window.HZD=e>0?1:0;window.HZC=.75+.25*e;mhint.style.opacity=e;window.HZX=.26+(1-e);window.HZS=1;window.HZK=clamp((seg-.12)/.88);
-    specEl.style.pointerEvents=e>.3?'none':'';
+    specEl.style.pointerEvents=e>.3?'none':'';mtx.classList.toggle('live',e>.7);
     /* 3 · i, al costat, el que diu el mòbil */
     mt.forEach((el,i)=>{const f=eio(clamp((seg-.12-i*.014)/.22));el.style.opacity=f>0?1:0;el.style.transform=f<1?`translate3d(${((1-f)*W*(1+i*.05)).toFixed(1)}px,0,0)`:''});
     /* 4 · i, mentre baixes, van arribant lectures: d'un subjecte tranquil a una amenaça */
     const stg=Math.min(SEQ.length-1,Math.floor(clamp((seg-.4)/.52)*SEQ.length));
     if(stg!==lastStage){lastStage=stg;if(chosen==null){manual=0;showState(SEQ[stg])}}
     /* si ja ha triat un estat, en seguir baixant salta directament a la pàgina següent */
-    if(chosen!=null&&!hzJump){
-      if(scrollY>chosen+14){hzJump=true;const y=Math.round($('#prova').getBoundingClientRect().top+scrollY),fin=()=>{hzJump=false;chosen=null};
-        if(lenis)lenis.scrollTo(y,{duration:1.3,onComplete:fin});else{scrollTo({top:y,behavior:'smooth'});setTimeout(fin,1400)}}
-      else if(scrollY<chosen-60)chosen=null}
+    if(chosen!=null&&!hzJump){if(scrollY>chosen+4)hzGo();else if(scrollY<chosen-60)chosen=null}
   }
   const sr=steps.getBoundingClientRect(),sp=clamp(-sr.top/(sr.height-H));
   setStep(Math.min(2,Math.floor(sp*3)));sb.forEach((b,i)=>b.style.setProperty('--p',clamp(sp*3-i)));
