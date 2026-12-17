@@ -17,7 +17,7 @@
   --f:"Inter Tight",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;background:var(--cream)}
+html{overflow-anchor:none;-webkit-text-size-adjust:100%;background:var(--cream)}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 body{background:var(--cream);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -1051,7 +1051,7 @@ const spx=[[$('#spec h2'),1,.5],[$('#spec .sub'),1,.5],[$('#hot ul.l'),1.06,.6],
 const hzMQ=matchMedia('(min-width:901px) and (min-height:700px)');
 const hzOn=()=>document.documentElement.classList.contains('hz-on');
 function hzMode(){const on=hzMQ.matches&&!RM;document.documentElement.classList.toggle('hz-on',on);
-  if(!on){[m3d,spIm,mhint,...spx.map(x=>x[0]),...mt].forEach(el=>{el.style.transform='';el.style.opacity='';el.style.filter=''});specEl.style.pointerEvents='';
+  if(!on){hz.style.height='';hzCol=false;[m3d,spIm,mhint,...spx.map(x=>x[0]),...mt].forEach(el=>{el.style.transform='';el.style.opacity='';el.style.filter=''});specEl.style.pointerEvents='';
     window.HZX=.5;window.HZO=1;window.HZD=1;window.HZC=1;mhint.style.opacity='';window.HZS=1;window.HZK=0}}
 hzMode();hzMQ.addEventListener('change',hzMode);
 
@@ -1072,16 +1072,13 @@ const RISC=['Molt baix','Baix','Moderat','Elevat','Crític'],ACC=['#7fdcaa','#b6
 const SEQ=['cooperatiu','esgotat','nerviós','hipervigilant','amenaça potencial'];
 const LV={baix:1,'mitjà':2,alt:3,baixa:1,moderada:2,elevada:3};
 const meas=$('#mesura'),rall=$('#rall'),rnot=$('#rnot');
-Object.keys(ST).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.dataset.k=k;b.addEventListener('click',()=>{manual=Date.now();showState(k);if(hzOn())chosen=scrollY});rall.append(b)});
-let curS=null,subj=7,manual=0,chosen=null,hzJump=false;
-/* després de triar un estat, el primer gest cap avall porta directament a la pàgina següent */
-function hzGo(){if(hzJump)return;hzJump=true;const y=Math.round($('#prova').getBoundingClientRect().top+scrollY),fin=()=>{hzJump=false;chosen=null};
-  if(lenis)lenis.scrollTo(y,{duration:1.5,easing:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,lock:true,force:true,onComplete:fin});else{scrollTo({top:y,behavior:'smooth'});setTimeout(fin,1600)}}
-let tY=0;
-addEventListener('wheel',e=>{if(chosen!=null&&e.deltaY>0){e.preventDefault();hzGo()}},{passive:false,capture:true});
-addEventListener('touchstart',e=>{tY=e.touches[0].clientY},{passive:true});
-addEventListener('touchmove',e=>{if(chosen!=null&&tY-e.touches[0].clientY>6){e.preventDefault();hzGo()}},{passive:false});
-addEventListener('keydown',e=>{if(chosen!=null&&['ArrowDown','PageDown',' ','Space'].includes(e.key)){e.preventDefault();hzGo()}});
+Object.keys(ST).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.dataset.k=k;b.addEventListener('click',()=>{manual=Date.now();showState(k);if(hzOn())hzCollapse(Math.max(-hz.getBoundingClientRect().top/innerHeight,1.8)+.04,false)});rall.append(b)});
+let curS=null,subj=7,manual=0;
+/* escena plegada: un cop triat un estat, o un cop passada, els estats ja no s'han de tornar a recórrer */
+var hzCol=false;
+function hzCollapse(L,comp){const H=innerHeight,old=hz.offsetHeight,nh=Math.round((L+1)*H);if(nh>=old)return;
+  hz.style.height=nh+'px';hzCol=true;
+  if(comp){const y=scrollY-(old-nh);scrollTo(0,y);if(lenis)lenis.scrollTo(y,{immediate:true,force:true})}}
 function showState(k){if(k===curS)return;const first=curS==null;curS=k;
   const [pup,mir,cans,tens,risc,conf,concl]=ST[k],ri=RISC.indexOf(risc);
   meas.style.setProperty('--ac',ACC[ri]);window.HZRISK=ri;
@@ -1126,7 +1123,7 @@ function frame(){
   }
   {const fr=gir.getBoundingClientRect(),q=clamp(1-fr.top/H);finalEl.style.transform=q>0?`scale(${1-q*.08})`:'';finalEl.style.opacity=1-q*.75;finalEl.style.filter=q>0?`blur(${q*3}px)`:'';gir.style.borderRadius=`${32*(1-q)}px ${32*(1-q)}px 0 0`}
   if(hzOn()){
-    const r=hz.getBoundingClientRect(),seg=clamp(-r.top/(r.height-H)),W=innerWidth;
+    const r=hz.getBoundingClientRect(),seg=clamp(-r.top/H/5.2),W=innerWidth;
     /* 1 · uns instants quiet; després tota l'especificació llisca cap a l'esquerra, com una tira */
     const e=eio(clamp((seg-.12)/.22));
     spx.forEach(([el,dx,fo])=>{el.style.transform=e>0?`translate3d(${(-e*dx*W).toFixed(1)}px,0,0)`:'';el.style.opacity=e>0?clamp(1-e*fo):''});
@@ -1138,9 +1135,10 @@ function frame(){
     mt.forEach((el,i)=>{const f=eio(clamp((seg-.12-i*.014)/.22));el.style.opacity=f>0?1:0;el.style.transform=f<1?`translate3d(${((1-f)*W*(1+i*.05)).toFixed(1)}px,0,0)`:''});
     /* 4 · i, mentre baixes, van arribant lectures: d'un subjecte tranquil a una amenaça */
     const stg=Math.min(SEQ.length-1,Math.floor(clamp((seg-.4)/.52)*SEQ.length));
-    if(stg!==lastStage){lastStage=stg;if(chosen==null){manual=0;showState(SEQ[stg])}}
-    /* si ja ha triat un estat, en seguir baixant salta directament a la pàgina següent */
-    if(chosen!=null&&!hzJump){if(scrollY>chosen+4)hzGo();else if(scrollY<chosen-60)chosen=null}
+    if(stg!==lastStage){lastStage=stg;if(!hzCol){manual=0;showState(SEQ[stg])}}
+    /* un cop passada, l'escena es plega: tornant amunt no cal recórrer els estats */
+    if(!hzCol&&r.bottom<-H)hzCollapse(2.3,true);
+    else if(hzCol&&r.top>H*.5){hzCol=false;hz.style.height=''}
   }
   const sr=steps.getBoundingClientRect(),sp=clamp(-sr.top/(sr.height-H));
   setStep(Math.min(2,Math.floor(sp*3)));sb.forEach((b,i)=>b.style.setProperty('--p',clamp(sp*3-i)));
