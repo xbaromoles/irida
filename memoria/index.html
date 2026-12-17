@@ -13,7 +13,7 @@
 <style>
 :root{
   --cream:#131211;--ink:#ece8df;--mut:#8f8a81;--line:rgba(236,232,223,.14);--grey:#242320;--red:#ff3b30;--night:#0a0a09;--card:#1d1c1a;
-  --ease:cubic-bezier(.2,.7,.1,1);--gut:clamp(20px,3.4vw,48px);
+  --ease:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.65,0,.35,1);--gut:clamp(20px,3.4vw,48px);
   --f:"Inter Tight",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -28,6 +28,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .eyebrow{font-size:13px;letter-spacing:.02em;color:var(--mut)}
 .mono{font-family:var(--mono);font-size:12px;letter-spacing:.02em}
 ::selection{background:var(--ink);color:#131211}
+html{scrollbar-color:#3a3834 var(--cream);caret-color:var(--ink);color-scheme:dark}
+h1,h2,h3,h4,.big,.quote{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+.stats b,.res b,.tot b,#qty,.read,.flow li b,.tl li b,.obj dd{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+.pill:focus-visible{border-radius:999px}
 
 /* ---------- barra superior ---------- */
 .nav{position:fixed;z-index:50;top:0;left:0;right:0;height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 var(--gut);background:rgba(19,18,17,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .5s var(--ease),background .4s}
@@ -61,7 +67,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ready .hero .ph img{transform:scale(1.02);filter:blur(0) saturate(.85)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.45))}
 .htxt{position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:clamp(36px,6vh,64px)}
-.htxt h1{font-weight:300;font-size:clamp(64px,8.4vw,132px);line-height:.95;letter-spacing:-.045em}
+.htxt h1{font-weight:300;font-size:clamp(60px,7.6vw,96px);line-height:.95;letter-spacing:-.04em}
 .htxt p{margin-top:18px;font-size:clamp(17px,1.5vw,22px);max-width:34ch}
 .ln{display:block;overflow:hidden}
 .ln>span{display:block;transform:translateY(105%);transition:transform 1.2s var(--ease);transition-delay:var(--d,0s)}
@@ -70,8 +76,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ready .htxt p{opacity:1;transform:none}
 
 /* ---------- reveal genèric ---------- */
-[data-r]{opacity:0;transform:translateY(22px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--i,0)*90ms)}
-[data-r].in{opacity:1;transform:none}
+[data-r]{opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),filter 1.1s var(--ease);transition-delay:calc(var(--i,0)*80ms)}
+[data-r].in{opacity:1;transform:none;filter:none}
+h2[data-r]{opacity:1;filter:none;transform:translateY(.35em);clip-path:inset(0 0 100% 0);transition:clip-path 1.2s var(--ease),transform 1.2s var(--ease)}
+h2[data-r].in{clip-path:inset(0 0 -.25em 0);transform:none}
+figure[data-r],.im[data-r],.renders[data-r]{opacity:1;filter:none;transform:none;clip-path:inset(14% 0 0 0 round 18px);transition:clip-path 1.4s var(--ease)}
+figure[data-r] img,.im[data-r] img,.renders[data-r] img{transform:scale(1.08);transition:transform 1.8s var(--ease),filter .6s}
+figure[data-r].in,.im[data-r].in,.renders[data-r].in{clip-path:inset(0 0 0 0 round 18px)}
+figure[data-r].in img,.im[data-r].in img,.renders[data-r].in img{transform:none}
 
 /* ---------- 2 · intro + vídeo ---------- */
 .intro{padding:clamp(110px,16vh,180px) 0 clamp(70px,10vh,120px);text-align:center}
@@ -110,13 +122,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .noct .ph img{position:absolute;right:0;top:-8%;height:116%;width:auto;max-width:none;filter:grayscale(1) contrast(1.15) brightness(.8);will-change:transform}
 .noct .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--night) 30%,rgba(12,11,11,.2) 70%,rgba(12,11,11,.4)),linear-gradient(0deg,var(--night),transparent 40%)}
 .noct .t{position:relative;z-index:2;padding:0 var(--gut) clamp(60px,12vh,120px)}
-.noct h2{font-weight:300;font-size:clamp(52px,6.6vw,104px);line-height:.98;letter-spacing:-.04em}
+.noct h2{font-weight:300;font-size:clamp(52px,6.4vw,96px);line-height:.98;letter-spacing:-.04em}
 .noct p{margin-top:22px;font-size:clamp(17px,1.5vw,21px);line-height:1.5;color:rgba(255,255,255,.82)}
 
 /* ---------- 5 · mira, prem, decideix (fix amb mòbil) ---------- */
 .steps{position:relative;height:340vh}
 .steps .stk{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(24px,5vw,80px);padding:70px var(--gut) 20px;overflow:hidden}
-.sw{position:relative;height:1.1em;font-weight:300;font-size:clamp(56px,7vw,112px);letter-spacing:-.045em;line-height:1}
+.sw{position:relative;height:1.1em;font-weight:300;font-size:clamp(56px,6.4vw,96px);letter-spacing:-.04em;line-height:1}
 .sw span{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;transform:translateY(40%);filter:blur(8px);transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s var(--ease)}
 .sw span.on{opacity:1;transform:none;filter:none}
 .sw span.out{transform:translateY(-40%)}
@@ -183,23 +195,22 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .final{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:100px var(--gut) 60px;text-align:center;transform-origin:50% 35%;will-change:transform,opacity}
 .gir,.ex,.fin{position:relative;z-index:2}
 .ex{background:var(--cream)}
-.final h2{font-size:clamp(46px,6.2vw,100px);max-width:14ch;margin:0 auto}
+.final h2{font-size:clamp(46px,6.2vw,96px);max-width:14ch;margin:0 auto}
 .final .bt{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:40px}
 .final .fine{margin-top:22px;color:var(--mut);font-size:13px}
 
 /* ---------- 8 · el gir (fosc, paraula a paraula) ---------- */
 .gir{height:260vh;background:var(--night);color:#fff;border-radius:32px 32px 0 0;box-shadow:0 -40px 90px rgba(0,0,0,.7)}
 .gir .stk{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:0 var(--gut)}
-.gir .mono{color:var(--red);display:flex;align-items:center;gap:10px}
-.gir .mono::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
-.gir .big{margin-top:28px;font-weight:300;font-size:clamp(34px,4.6vw,76px);line-height:1.08;letter-spacing:-.035em;max-width:22ch}
+.gir .big .r{color:var(--red)}
+.gir .big{font-weight:300;font-size:clamp(34px,4.6vw,76px);line-height:1.08;letter-spacing:-.035em;max-width:22ch}
 .gir .big .w{opacity:.13;transition:opacity .25s linear}
 .gir .big .w.on{opacity:1}
 .gir .big .g{color:#7fdcaa}
 
 /* ---------- 9 · l'explicació ---------- */
 .ex{padding:clamp(100px,15vh,170px) var(--gut);border-top:1px solid var(--line)}
-.ex .hdr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:clamp(20px,4vw,60px);align-items:start}
+.ex .hdr{max-width:980px}
 .ex h2{font-size:clamp(36px,4.4vw,70px)}
 .ex .lead{font-size:clamp(19px,1.6vw,24px);line-height:1.4;max-width:40ch;margin-top:26px}
 .cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:clamp(50px,7vh,80px)}
@@ -216,7 +227,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .note{margin-top:28px;font-size:17px;max-width:62ch;color:#c9c4ba}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-top:clamp(40px,6vh,70px)}
 .stats div{padding:24px 20px 0 0}
-.stats b{display:block;font-weight:300;font-size:clamp(40px,4.4vw,72px);letter-spacing:-.045em;line-height:1}
+.stats b{white-space:nowrap;display:block;font-weight:300;font-size:clamp(40px,4.4vw,72px);letter-spacing:-.04em;line-height:1}
 .stats span{display:block;margin-top:10px;font-size:14px;color:var(--mut);max-width:22ch}
 .refs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:clamp(50px,7vh,80px)}
 .refs figure{overflow:hidden}
@@ -248,7 +259,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------- 10 · final ---------- */
 .fin{background:var(--night);color:#fff;padding:clamp(120px,20vh,220px) var(--gut) 40px}
-.fin h2{font-weight:300;font-size:clamp(56px,9vw,150px);letter-spacing:-.05em;line-height:.92}
+.fin h2{font-weight:300;font-size:clamp(56px,7.4vw,96px);letter-spacing:-.04em;line-height:.92}
 .fin p{margin-top:30px;font-size:clamp(18px,1.6vw,23px);max-width:44ch;color:rgba(255,255,255,.8)}
 .foot{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:24px;margin-top:clamp(100px,16vh,180px);padding-top:30px;border-top:1px solid rgba(255,255,255,.15);font-size:14px}
 .foot h5{font-weight:400;color:rgba(255,255,255,.5);font-size:14px;margin-bottom:10px}
@@ -264,7 +275,7 @@ body.glitch main,body.glitch .nav{animation:jit .45s steps(2) both;filter:graysc
 .err[hidden]{display:none}
 .err .in{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:90px var(--gut) 60px}
 .err .mono{color:var(--red);min-height:1.6em}
-.err h2{margin-top:26px;font-weight:300;font-size:clamp(46px,7vw,120px);letter-spacing:-.045em;line-height:.98}
+.err h2{margin-top:26px;font-weight:300;font-size:clamp(44px,6.4vw,96px);letter-spacing:-.04em;line-height:.98}
 .err h2 .ln>span{transform:translateY(105%);transition:transform 1.1s var(--ease)}
 .err h2 .l2{color:#7fdcaa}
 .err.s2 h2 .l1>span{transform:none}
@@ -281,19 +292,24 @@ body.glitch main,body.glitch .nav{animation:jit .45s steps(2) both;filter:graysc
 html.lock{overflow:hidden}
 
 
-/* ---------- cortina: anar directe a una part ---------- */
-.curtain{position:fixed;inset:0;z-index:110;background:var(--night);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .34s var(--ease)}
-.curtain.on{opacity:1;pointer-events:auto}
-.curtain svg{width:46px;height:28px;color:var(--ink);transform:scale(.8);transition:transform .5s var(--ease)}
-.curtain.on svg{transform:none}
+/* ---------- canvi de secció: l'actual s'enretira, la nova puja des de baix ---------- */
+.nav{view-transition-name:nav}
+::view-transition-old(root){animation:vt-out .9s var(--ease-io) both;transform-origin:50% 0}
+::view-transition-new(root){animation:vt-in .9s var(--ease) both}
+@keyframes vt-out{to{transform:scale(.93) translateY(-2%);opacity:.25;filter:blur(4px)}}
+@keyframes vt-in{from{transform:translateY(100%);clip-path:inset(0 round 28px 28px 0 0)}to{transform:none;clip-path:inset(0 round 0)}}
+::view-transition-group(nav){animation-duration:.5s}
+html.vt-fallback main{animation:fb-in .8s var(--ease) both}
+@keyframes fb-in{from{transform:translateY(60px);opacity:0}}
 
 /* ---------- la «botiga»: photocall + configurador ---------- */
 .shop{position:fixed;inset:0;z-index:95;background:var(--cream);display:flex;flex-direction:column;transform:translateY(100%);transition:transform .85s var(--ease);overflow:auto;overscroll-behavior:contain}
 .shop.open{transform:none}
 .shop[hidden]{display:none}
 .shbar{flex:none;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--gut);border-bottom:1px solid var(--line)}
-.shbar .mono{color:var(--mut)}
-.shx{width:40px;height:40px;border-radius:50%;background:var(--grey);font-size:22px;line-height:1}
+.shbar .shst{color:var(--mut);font-size:14px}
+.shx{width:40px;height:40px;border-radius:50%;background:var(--grey);display:grid;place-items:center;transition:background .25s,transform .35s var(--ease)}
+.shx:hover{background:#34322f;transform:rotate(90deg)}
 .shg{flex:1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);min-height:0}
 .pc{position:relative;overflow:hidden;background:#1a1917;display:grid;place-items:center;min-height:440px}
 .pcw{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120'%3E%3Cg fill='none' stroke='%23d8d3c8' stroke-width='1.4'%3E%3Cpath d='M20 30c6-8 26-8 32 0c-6 8-26 8-32 0z'/%3E%3Cpath d='M140 90c6-8 26-8 32 0c-6 8-26 8-32 0z'/%3E%3C/g%3E%3Cg fill='%23d8d3c8'%3E%3Ccircle cx='36' cy='30' r='4'/%3E%3Ccircle cx='156' cy='90' r='4'/%3E%3Ctext x='60' y='35' font-family='Arial' font-size='14' letter-spacing='3'%3EIRIDA%3C/text%3E%3Ctext x='180' y='95' font-family='Arial' font-size='14' letter-spacing='3'%3EIRIDA%3C/text%3E%3C/g%3E%3C/svg%3E");background-size:240px 120px;opacity:.13}
@@ -308,9 +324,9 @@ html.lock{overflow:hidden}
 .th button{width:62px;height:62px;border-radius:12px;background:#24231f;padding:6px;border:1px solid transparent;transition:border-color .25s}
 .th button.on{border-color:var(--ink)}
 .th img{width:100%;height:100%;object-fit:contain}
-.pc .tagp{position:absolute;z-index:4;right:20px;top:20px;font-size:12px;color:rgba(236,232,223,.6)}
+.pc .tagp{position:absolute;z-index:4;right:20px;top:20px;font-size:13px;letter-spacing:.02em;color:rgba(236,232,223,.6)}
 .cfg{padding:clamp(26px,3.4vw,52px) var(--gut);display:flex;flex-direction:column;gap:22px}
-.cfg h2{font-weight:300;font-size:clamp(48px,5vw,80px);letter-spacing:-.045em;line-height:.95}
+.cfg h2{font-weight:300;font-size:clamp(48px,5vw,80px);letter-spacing:-.04em;line-height:.95}
 .cfg .sub2{color:var(--mut);margin-top:-12px}
 .price{font-size:22px}.price small{color:var(--mut);font-size:15px}
 .opt h4{font-weight:400;font-size:13px;color:var(--mut);margin-bottom:10px}
@@ -322,13 +338,14 @@ html.lock{overflow:hidden}
 .qty b{min-width:48px;text-align:center;font-weight:400;font-size:18px}
 .inc{list-style:none;border-top:1px solid var(--line)}
 .inc li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
-.inc li::before{content:"✓";color:#7fdcaa;margin-right:10px}
+.inc li{display:flex;align-items:center;gap:12px}
+.inc li::before{content:"";flex:none;width:14px;height:14px;background:#7fdcaa;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5l3.5 3.5 7.5-8' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5l3.5 3.5 7.5-8' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 .tot{display:flex;justify-content:space-between;align-items:baseline}
 .tot b{font-weight:300;font-size:34px;letter-spacing:-.03em}
 .pill.big{height:56px;justify-content:center;font-size:17px;width:100%}
 .fine2{font-size:13px;color:var(--mut);margin-top:-8px}
 .shop.glitch{animation:jit .45s steps(2) both;filter:grayscale(1) contrast(1.6)}
-@media (max-width:900px){.shg{grid-template-columns:minmax(0,1fr)}.pc{min-height:44vh}.shbar .mono{display:none}}
+@media (max-width:900px){.shg{grid-template-columns:minmax(0,1fr)}.pc{min-height:44vh}.shbar .shst{display:none}}
 
 /* ---------- mòbil ---------- */
 @media (max-width:900px){
@@ -345,7 +362,7 @@ html.lock{overflow:hidden}
   .hot ul,.hot ul.l{text-align:left;gap:22px}
   .hot li::after{display:none}
   .ex .hdr,.cols3,.two,.obj{grid-template-columns:minmax(0,1fr)}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats b{font-size:34px}
   .refs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tl li{grid-template-columns:44px minmax(0,1fr)}.tl li p{grid-column:2}
@@ -479,7 +496,6 @@ html.lock{overflow:hidden}
 
 <!-- 7 · CRIDA FINAL -->
 <section class="final" id="prova">
-  <p class="eyebrow" data-r>Programa pilot 2027</p>
   <h2 data-r style="--i:1">La seguretat del futur es porta al front.</h2>
   <div class="bt" data-r style="--i:2"><button class="pill dark cta" type="button">Sol·licitar una prova</button><button class="pill line cta" type="button">Demanar pressupost</button></div>
   <p class="fine" data-r style="--i:3">Només per a cossos de seguretat acreditats · Formació inclosa</p>
@@ -488,15 +504,13 @@ html.lock{overflow:hidden}
 <!-- ======================= EL GIR ======================= -->
 <section class="gir" id="gir">
   <div class="stk">
-    <p class="mono">Fi de l'anunci</p>
-    <p class="big" id="girTxt">Durant uns minuts t'hem venut una diadema que llegeix els ulls de les persones i decideix si són perilloses. <span class="g">IRIDA no existeix. I esperem que no existeixi mai.</span></p>
+    <p class="big" id="girTxt"><span class="r">Fi de l'anunci.</span> Durant uns minuts t'hem venut una diadema que llegeix els ulls de les persones i decideix si són perilloses. <span class="g">IRIDA no existeix. I esperem que no existeixi mai.</span></p>
   </div>
 </section>
 
 <!-- ======================= L'EXPLICACIÓ ======================= -->
 <section class="ex" id="perque">
   <div class="hdr">
-    <p class="eyebrow" data-r>01 · La pregunta</p>
     <div>
       <h2 data-r>I si la tecnologia deixés de ser una ajuda per ser qui decideix?</h2>
       <p class="lead" data-r style="--i:1">IRIDA és un projecte de disseny especulatiu: un producte fet per qüestionar la seva pròpia existència. L'anunci que acabes de veure n'és la primera part.</p>
@@ -512,7 +526,6 @@ html.lock{overflow:hidden}
 
 <section class="ex" id="real">
   <div class="hdr">
-    <p class="eyebrow" data-r>02 · Què és real</p>
     <div><h2 data-r>Una càmera de debò. Un veredicte inventat.</h2>
     <p class="lead" data-r style="--i:1">Vam construir la diadema perquè funcionés prou per fer-se creïble. La resta és ficció, i aquest és el perill: no cal que funcioni per fer-nos confiar.</p></div>
   </div>
@@ -525,7 +538,6 @@ html.lock{overflow:hidden}
 
 <section class="ex" id="investigacio">
   <div class="hdr">
-    <p class="eyebrow" data-r>03 · No és ciència-ficció</p>
     <div><h2 data-r>Un ull diu qui ets, com estàs i què mires.</h2>
     <p class="lead" data-r style="--i:1">Abans de dissenyar res vam investigar què es pot saber d'una persona mirant-li els ulls, qui ho està fent ja i què en diu la llei.</p></div>
   </div>
@@ -546,7 +558,6 @@ html.lock{overflow:hidden}
 
 <section class="ex" id="camp">
   <div class="hdr">
-    <p class="eyebrow" data-r>04 · Treball de camp</p>
     <div><h2 data-r>«Gràcies per regalar-nos el teu ull.»</h2>
     <p class="lead" data-r style="--i:1">Una web amb aspecte de servei real per comprovar de prop fins on arriba la gent per un informe gratuït. El mateix gir que acabes de viure, però amb el teu iris.</p></div>
   </div>
@@ -562,7 +573,6 @@ html.lock{overflow:hidden}
 
 <section class="ex" id="proces">
   <div class="hdr">
-    <p class="eyebrow" data-r>05 · Procés</p>
     <div><h2 data-r>De la pregunta a l'objecte.</h2></div>
   </div>
   <ol class="tl">
@@ -577,7 +587,6 @@ html.lock{overflow:hidden}
 
 <section class="ex" id="objecte">
   <div class="hdr">
-    <p class="eyebrow" data-r>06 · L'objecte</p>
     <div><h2 data-r>Una diadema amb una càmera al front.</h2></div>
   </div>
   <div class="obj">
@@ -608,15 +617,12 @@ html.lock{overflow:hidden}
 </main>
 
 
-<!-- cortina per anar directe a una part -->
-<div class="curtain" id="curtain" aria-hidden="true"><svg viewBox="0 0 30 18"><path d="M1 9C6 2 24 2 29 9C24 16 6 16 1 9Z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="15" cy="9" r="3.6" fill="currentColor"/></svg></div>
-
 <!-- LA «BOTIGA»: photocall + configurador (i als pocs segons, l'error) -->
 <div class="shop" id="shop" hidden role="dialog" aria-modal="true" aria-label="Sol·licitud d'IRIDA">
   <div class="shbar">
     <span class="logo"><svg viewBox="0 0 30 18" aria-hidden="true"><path d="M1 9C6 2 24 2 29 9C24 16 6 16 1 9Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="15" cy="9" r="3.6" fill="currentColor"/></svg>IRIDA</span>
-    <span class="mono">Programa pilot 2027 · Sol·licitud</span>
-    <button class="shx" type="button" id="shopX" aria-label="Tancar">×</button>
+    <span class="shst">Programa pilot 2027 · Sol·licitud</span>
+    <button class="shx" type="button" id="shopX" aria-label="Tancar"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
   <div class="shg">
     <div class="pc">
@@ -624,11 +630,10 @@ html.lock{overflow:hidden}
       <div class="floor" aria-hidden="true"></div>
       <img id="shopImg" src="img/producte-frontal.png" alt="La diadema IRIDA">
       <div class="flash" aria-hidden="true"></div>
-      <span class="tagp mono">IRIDA® · Sistema de lectura ocular</span>
+      <span class="tagp">IRIDA® · Sistema de lectura ocular</span>
       <div class="th"><button type="button" class="on" data-src="img/producte-frontal.png" aria-label="Vista frontal"><img src="img/producte-frontal.png" alt=""></button><button type="button" data-src="img/producte-lateral.png" aria-label="Vista lateral"><img src="img/producte-lateral.png" alt=""></button></div>
     </div>
     <div class="cfg">
-      <p class="eyebrow">Per a cossos de seguretat acreditats</p>
       <h2>IRIDA</h2>
       <p class="sub2">Sistema de lectura ocular</p>
       <p class="price">Des de 2.490 € <small>/ unitat</small></p>
@@ -638,7 +643,7 @@ html.lock{overflow:hidden}
       <ul class="inc"><li>Formació per a cada agent</li><li>App IRIDA per a iOS i Android</li><li>Actualitzacions del model d'anàlisi</li></ul>
       <div class="tot"><span>Total estimat</span><b id="tot">62.250 €</b></div>
       <button class="pill dark big" type="button" id="shopGo">Confirmar sol·licitud</button>
-      <p class="fine2">Lliurament previst: primavera 2027 · Pressupost sense compromís</p>
+      <p class="fine2">Només per a cossos de seguretat acreditats · Lliurament previst: primavera 2027</p>
     </div>
   </div>
 </div>
@@ -667,20 +672,24 @@ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 /* scroll suau */
 let lenis=null;
 try{if(!RM&&window.Lenis){lenis=new Lenis({lerp:.09});(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(performance.now())}}catch(e){}
-const curtain=$('#curtain');
-function place(el){const y=el.getBoundingClientRect().top+scrollY;if(lenis)lenis.scrollTo(y,{immediate:true,force:true});else scrollTo(0,y)}
-function jump(el,before){if(!el)return;
-  if(RM){before&&before();place(el);return}
-  curtain.classList.add('on');
-  setTimeout(()=>{before&&before();place(el);setTimeout(()=>curtain.classList.remove('on'),140)},380)}
+function place(el){const y=Math.round(el.getBoundingClientRect().top+scrollY);scrollTo(0,y);if(lenis)lenis.scrollTo(y,{immediate:true,force:true})}
+let jumping=false;
+function jump(el,before){if(!el||jumping)return;
+  const go=()=>{before&&before();place(el);$$('[data-r]').forEach(x=>{const r=x.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)x.classList.add('in')})};
+  if(RM){go();return}
+  if(document.startViewTransition){jumping=true;const vt=document.startViewTransition(go);vt.finished.finally(()=>jumping=false);return}
+  go();const h=document.documentElement;h.classList.remove('vt-fallback');void h.offsetWidth;h.classList.add('vt-fallback');setTimeout(()=>h.classList.remove('vt-fallback'),900)}
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.getElementById(a.getAttribute('href').slice(1));if(t){e.preventDefault();jump(t)}}));
 
 /* entrada */
 requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('ready')));
 
 /* reveal */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2,rootMargin:'0px 0px -6% 0px'});
-$$('[data-r],#hot').forEach(el=>io.observe(el));
+/* un element retallat (clip-path) no compta com a visible: es vigila el seu contenidor, que no ho està */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){(e.target._rv||[e.target]).forEach(x=>x.classList.add('in'));io.unobserve(e.target)}}),{threshold:.01,rootMargin:'0px 0px -12% 0px'});
+$$('[data-r],#hot').forEach(el=>{
+  if(getComputedStyle(el).clipPath==='none'){io.observe(el);return}
+  const p=el.parentNode;if(!p._rv){p._rv=[];io.observe(p)}p._rv.push(el)});
 
 /* el text del gir, paraula a paraula */
 const gt=$('#girTxt');
