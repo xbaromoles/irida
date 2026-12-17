@@ -425,7 +425,7 @@ html.vt-fallback main{animation:fb-in .8s var(--ease) both}
 .rall button:hover{color:var(--ink);border-color:rgba(236,232,223,.4)}
 .rall button.on{color:#0a0a09;background:var(--ac);border-color:var(--ac)}
 .rall button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-html.hz-on .hz{height:540vh}
+html.hz-on .hz{height:620vh}
 html.hz-on .hz .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:block}
 html.hz-on .m3d{position:absolute;inset:0;height:auto;min-height:0}
 html.hz-on .mhint{opacity:0}
@@ -888,7 +888,7 @@ let t0=performance.now(),tt=0;
   const s=window.HZS??1;spin.scale.setScalar(s);
   const dv=window.HZD??1;spin.visible=dv>.01;
   mats.forEach(m=>{const tr=dv<.999;if(m.transparent!==tr){m.transparent=tr;m.needsUpdate=true}m.opacity=dv});
-  U.uT.value=tt;U.uO.value=window.HZC??1;U.uFR.value=window.HZX!=null&&window.HZX<.49?1:0;
+  U.uT.value=tt;U.uO.value=window.HZC??1;U.uFR.value=Math.min(1,Math.max(0,(.5-(window.HZX??.5))/.24));
   U.uP.value.set(pivot.position.x/(size/270),pivot.position.y/(size/270));
   U.uA.value.lerp(AC[window.HZRISK|0],.05);
   R.render(sc,cam)})(t0);
@@ -960,11 +960,11 @@ film.addEventListener('click',()=>{ft.forEach(clearTimeout);ft=[];
 
 /* especificacions → què diu el mòbil: una sola escena (amb prou pantalla) */
 const hz=$('#hz'),m3d=$('#m3d'),mhint=$('.mhint'),specEl=$('#spec'),mtx=$('#mtx'),mt=[...mtx.children];
-const spx=[[$('#spec h2'),.5,2.2],[$('#spec .sub'),.42,2.4],[$('#hot ul.l'),.6,1.6],[$('#hot ul.r'),.9,2.2],[$('#spec .more'),.3,2.4]],spIm=$('#stage');
+const spx=[[$('#spec h2'),1,.5],[$('#spec .sub'),1,.5],[$('#hot ul.l'),1.06,.6],[$('#hot ul.r'),.97,.6],[$('#spec .more'),1,.5]],spIm=$('#stage');
 const hzMQ=matchMedia('(min-width:901px) and (min-height:700px)');
 const hzOn=()=>document.documentElement.classList.contains('hz-on');
 function hzMode(){const on=hzMQ.matches&&!RM;document.documentElement.classList.toggle('hz-on',on);
-  if(!on){[m3d,spIm,...spx.map(x=>x[0]),...mt].forEach(el=>{el.style.transform='';el.style.opacity='';el.style.filter=''});specEl.style.pointerEvents='';
+  if(!on){[m3d,spIm,mhint,...spx.map(x=>x[0]),...mt].forEach(el=>{el.style.transform='';el.style.opacity='';el.style.filter=''});specEl.style.pointerEvents='';
     window.HZX=.5;window.HZO=1;window.HZD=1;window.HZC=1;mhint.style.opacity='';window.HZS=1;window.HZK=0}}
 hzMode();hzMQ.addEventListener('change',hzMode);
 
@@ -1021,18 +1021,17 @@ function frame(){
   {const fr=gir.getBoundingClientRect(),q=clamp(1-fr.top/H);finalEl.style.transform=q>0?`scale(${1-q*.08})`:'';finalEl.style.opacity=1-q*.75;finalEl.style.filter=q>0?`blur(${q*3}px)`:'';gir.style.borderRadius=`${32*(1-q)}px ${32*(1-q)}px 0 0`}
   if(hzOn()){
     const r=hz.getBoundingClientRect(),seg=clamp(-r.top/(r.height-H)),W=innerWidth;
-    /* 1 · l'especificació marxa cap a l'esquerra, cada peça al seu ritme */
-    const e=eio(clamp((seg-.03)/.2));
+    /* 1 · uns instants quiet; després tota l'especificació llisca cap a l'esquerra, com una tira */
+    const e=eio(clamp((seg-.12)/.22));
     spx.forEach(([el,dx,fo])=>{el.style.transform=e>0?`translate3d(${(-e*dx*W).toFixed(1)}px,0,0)`:'';el.style.opacity=e>0?clamp(1-e*fo):''});
-    /* 2 · la foto es converteix en el 3D al mateix lloc, i el 3D llisca a l'esquerra */
-    const c=clamp(e*3.2),mv=eio(clamp((e-.18)/.82));
-    spIm.style.opacity=e>0?1-c:'';spIm.style.filter=c>0?`blur(${(c*8).toFixed(1)}px)`:'';
-    window.HZO=1;window.HZD=c;window.HZC=.7+.3*e;mhint.style.opacity=c;window.HZX=.5-.24*mv;window.HZS=.9+.1*mv;window.HZK=clamp((seg-.2)/.8);
-    specEl.style.pointerEvents=e>.35?'none':'';
-    /* 3 · a la dreta entra el que diu el mòbil */
-    mt.forEach((el,i)=>{const f=eio(clamp((seg-.12-i*.025)/.13));el.style.opacity=f;el.style.transform=f<1?`translate3d(${((1-f)*(.16+i*.04)*W).toFixed(1)}px,0,0)`:''});
+    spIm.style.transform=e>0?`translate3d(${(-e*W).toFixed(1)}px,0,0)`:'';spIm.style.opacity='';spIm.style.filter='';
+    /* 2 · darrere seu, per la dreta, entra la diadema 3D: la mateixa tira, una pantalla més enllà */
+    window.HZO=1;window.HZD=e>0?1:0;window.HZC=.75+.25*e;mhint.style.opacity=e;window.HZX=.26+(1-e);window.HZS=1;window.HZK=clamp((seg-.12)/.88);
+    specEl.style.pointerEvents=e>.3?'none':'';
+    /* 3 · i, al costat, el que diu el mòbil */
+    mt.forEach((el,i)=>{const f=eio(clamp((seg-.12-i*.014)/.22));el.style.opacity=f>0?1:0;el.style.transform=f<1?`translate3d(${((1-f)*W*(1+i*.05)).toFixed(1)}px,0,0)`:''});
     /* 4 · i, mentre baixes, van arribant lectures: d'un subjecte tranquil a una amenaça */
-    const stg=Math.min(SEQ.length-1,Math.floor(clamp((seg-.32)/.6)*SEQ.length));
+    const stg=Math.min(SEQ.length-1,Math.floor(clamp((seg-.4)/.52)*SEQ.length));
     if(stg!==lastStage){lastStage=stg;manual=0;showState(SEQ[stg])}
   }
   const sr=steps.getBoundingClientRect(),sp=clamp(-sr.top/(sr.height-H));
