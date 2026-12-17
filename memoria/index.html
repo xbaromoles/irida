@@ -1076,7 +1076,7 @@ Object.keys(ST).forEach(k=>{const b=document.createElement('button');b.type='but
 let curS=null,subj=7,manual=0,chosen=null,hzJump=false;
 /* després de triar un estat, el primer gest cap avall porta directament a la pàgina següent */
 function hzGo(){if(hzJump)return;hzJump=true;const y=Math.round($('#prova').getBoundingClientRect().top+scrollY),fin=()=>{hzJump=false;chosen=null};
-  if(lenis)lenis.scrollTo(y,{duration:.75,easing:t=>1-Math.pow(1-t,3),lock:true,force:true,onComplete:fin});else{scrollTo({top:y,behavior:'smooth'});setTimeout(fin,900)}}
+  if(lenis)lenis.scrollTo(y,{duration:1.5,easing:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,lock:true,force:true,onComplete:fin});else{scrollTo({top:y,behavior:'smooth'});setTimeout(fin,1600)}}
 let tY=0;
 addEventListener('wheel',e=>{if(chosen!=null&&e.deltaY>0){e.preventDefault();hzGo()}},{passive:false,capture:true});
 addEventListener('touchstart',e=>{tY=e.touches[0].clientY},{passive:true});
