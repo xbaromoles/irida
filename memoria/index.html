@@ -2,6 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
+<script>(function(h){if(!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches){h.classList.add("intro");setTimeout(function(){h.classList.remove("intro")},8000)}})(document.documentElement)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>IRIDA · Mira clar</title>
 <meta name="theme-color" content="#131211">
@@ -37,7 +38,6 @@ p,li,dd{text-wrap:pretty}
 
 /* ---------- barra superior ---------- */
 .nav{position:fixed;z-index:50;top:0;left:0;right:0;height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 var(--gut);background:rgba(19,18,17,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .5s var(--ease),background .4s}
-.nav.hide{transform:translateY(-100%)}
 .logo{display:flex;align-items:center;gap:10px;font-weight:500;font-size:17px;letter-spacing:.14em}
 .logo svg{width:30px;height:18px}
 .news{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500}
@@ -60,21 +60,21 @@ p,li,dd{text-wrap:pretty}
 .pill.busy::before{content:"";width:12px;height:12px;border-radius:50%;border:1.5px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* ---------- 1 · portada ---------- */
-.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#45423f;color:#fff}
-.hero .ph{position:absolute;inset:-6% 0 0;will-change:transform,filter}
-.hero .ph picture{display:contents}
-.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;transform:scale(1.14);filter:blur(26px) saturate(.6);transition:transform 2.8s var(--ease),filter 2.4s var(--ease)}
-.ready .hero .ph img{transform:scale(1.02);filter:blur(0) saturate(.85)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.45))}
-.htxt{position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:clamp(36px,6vh,64px)}
-.htxt h1{font-weight:300;font-size:clamp(60px,7.6vw,96px);line-height:.95;letter-spacing:-.04em}
-.htxt p{margin-top:18px;font-size:clamp(17px,1.5vw,22px);max-width:34ch}
+/* ---------- entrada: IRIDA, amb la foto dins les lletres ---------- */
+.ido{display:none}
+html.intro .ido{display:grid;place-items:center;position:fixed;inset:0;z-index:300;background:var(--night);cursor:pointer}
+.ido b{display:block;margin-bottom:2vh;padding:0 .03em;font-family:"Archivo",var(--f);font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:800;font-size:clamp(80px,21vw,360px);letter-spacing:-.03em;line-height:1;color:transparent;background:url(img/foto-tresquarts.jpg) 42% 62%/cover;-webkit-background-clip:text;background-clip:text;filter:brightness(1.9) contrast(1.05);opacity:0;transform:scale(1.12);user-select:none}
+html.ido-in .ido b{opacity:1;transform:scale(1);transition:opacity 1.2s var(--ease),transform 2.4s var(--ease)}
+html.ido-out .ido{opacity:0;transition:opacity 1.1s var(--ease) .2s}
+html.ido-out .ido b{opacity:0;transform:scale(1.35);filter:brightness(1.9) blur(6px);transition:opacity .9s var(--ease),transform 1.4s var(--ease),filter 1s}
+.noct .t{transition:opacity 1.1s var(--ease),transform 1.3s var(--ease)}
+html.intro .noct .t{opacity:0;transform:translateY(34px)}
+html.intro .noct .ph img{opacity:.0}
+.noct .ph img{transition:opacity 1.2s var(--ease)}
+
+/* text que puja des d'una màscara (també a l'error) */
 .ln{display:block;overflow:hidden}
 .ln>span{display:block;transform:translateY(105%);transition:transform 1.2s var(--ease);transition-delay:var(--d,0s)}
-.ready .htxt .ln>span{transform:none}
-.htxt p{opacity:0;transform:translateY(10px);transition:opacity 1s var(--ease) 1s,transform 1s var(--ease) 1s}
-.ready .htxt p{opacity:1;transform:none}
 
 /* ---------- reveal genèric ---------- */
 [data-r]{opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),filter 1.1s var(--ease);transition-delay:calc(var(--i,0)*80ms)}
@@ -659,7 +659,6 @@ html.hz-on .mtx>*{opacity:0}
   .renders{grid-template-columns:1fr 1fr}.renders img:first-child{grid-column:1/-1}
   .foot{grid-template-columns:1fr 1fr}
   .noct .ph img{object-position:58% 30%}
-  .hero .ph img{object-position:50% 50%}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}
@@ -673,7 +672,7 @@ html.hz-on .mtx>*{opacity:0}
   <a class="logo" href="#top" aria-label="IRIDA, inici"><svg viewBox="0 0 30 18" aria-hidden="true"><path d="M1 9C6 2 24 2 29 9C24 16 6 16 1 9Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="15" cy="9" r="3.6" fill="currentColor"/></svg>IRIDA</a>
   <p class="news"><i class="dot" aria-hidden="true"></i>Programa pilot 2027 <a href="#prova">Sol·licitar →</a></p>
   <div class="links">
-    <a href="#com">Com funciona</a>
+    <a href="#steps">Com funciona</a>
     <a href="#spec">Especificacions</a>
     <a href="#estudi">Estudi</a>
     <a href="#proc">Procés</a>
@@ -681,21 +680,13 @@ html.hz-on .mtx>*{opacity:0}
   </div>
 </nav>
 
+<div class="ido" id="ido" aria-hidden="true"><b>IRIDA</b></div>
 <main>
 <!-- ======================= ANUNCI ======================= -->
 
-<!-- 1 · PORTADA -->
-<header class="hero" id="top">
-  <div class="ph" id="heroPh"><picture><source media="(max-width:700px) and (orientation:portrait)" srcset="img/foto-planta.jpg"><img src="img/foto-asfalt.jpg" alt="La diadema IRIDA a terra, sobre l'asfalt, de nit" fetchpriority="high"></picture></div>
-  <div class="htxt">
-    <h1><span class="ln"><span>Mira clar</span></span></h1>
-    <p>IRIDA, la diadema que llegeix la mirada perquè actuïs amb certesa.</p>
-  </div>
-</header>
-
-<!-- 4 · LECTURA OCULAR -->
-<section class="noct" id="com">
-  <div class="ph"><img id="darkImg" src="img/foto-tresquarts.jpg" alt="" loading="lazy"></div>
+<!-- 1 · PORTADA: LECTURA OCULAR -->
+<section class="noct" id="top">
+  <div class="ph"><img id="darkImg" src="img/foto-tresquarts.jpg" alt="La diadema IRIDA en tres quarts, sobre fons fosc" fetchpriority="high"></div>
   <div class="t">
     <h2 data-r>Lectura ocular</h2>
     <p data-r style="--i:1">Deu estats emocionals en menys de deu segons.<br>Mans lliures, a l'alçada de la mirada.<br>El veredicte, directe al mòbil.</p>
@@ -1174,6 +1165,17 @@ function jump(el,before){if(!el||jumping)return;
   go();const h=document.documentElement;h.classList.remove('vt-fallback');void h.offsetWidth;h.classList.add('vt-fallback');setTimeout(()=>h.classList.remove('vt-fallback'),900)}
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.getElementById(a.getAttribute('href').slice(1));if(t){e.preventDefault();jump(t)}}));
 
+/* entrada: IRIDA amb la foto dins les lletres, i després la portada */
+(()=>{const h=document.documentElement,ido=$('#ido');if(!h.classList.contains('intro')||!ido){ido&&ido.remove();return}
+  h.style.overflow='hidden';lenis&&lenis.stop();let t=[],done=false;
+  const end=()=>{if(done)return;done=true;t.forEach(clearTimeout);h.classList.add('ido-out');
+    setTimeout(()=>{h.classList.remove('intro');h.style.overflow='';lenis&&lenis.start()},150);
+    setTimeout(()=>{ido.remove();h.classList.remove('ido-in','ido-out')},1500)};
+  const start=()=>{h.classList.add('ido-in');t.push(setTimeout(end,2300))};
+  const im=new Image();im.src='img/foto-tresquarts.jpg';
+  Promise.race([Promise.all([im.decode().catch(()=>{}),document.fonts?document.fonts.ready:0]),new Promise(r=>setTimeout(r,1500))]).then(()=>requestAnimationFrame(start));
+  ido.addEventListener('click',end);addEventListener('keydown',end,{once:true});addEventListener('wheel',end,{once:true,passive:true});addEventListener('touchmove',end,{once:true,passive:true})})();
+
 /* entrada */
 requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('ready')));
 
@@ -1279,7 +1281,7 @@ let lastStage=-1;
 const eio=m=>m<.5?4*m*m*m:1-Math.pow(-2*m+2,3)/2;
 
 /* bucle d'scroll */
-const finalEl=$('#prova'),nav=$('#nav'),heroPh=$('#heroPh'),darkImg=$('#darkImg'),steps=$('#steps'),sw=$$('.sw span'),sd=$$('.sd p'),sc=$$('.sc'),sb=$$('.sbar b'),gir=$('#gir');
+const finalEl=$('#prova'),nav=$('#nav'),darkImg=$('#darkImg'),steps=$('#steps'),sw=$$('.sw span'),sd=$$('.sd p'),sc=$$('.sc'),sb=$$('.sbar b'),gir=$('#gir');
 let ly=0,cur=0;
 function setStep(n){if(n===cur)return;sw.forEach((s,i)=>{s.classList.toggle('on',i===n);s.classList.toggle('out',i<n)});sd.forEach((p,i)=>p.classList.toggle('on',i===n));sc.forEach((p,i)=>{p.classList.toggle('on',i===n);p.inert=i!==n});if(n!==1)prReset();cur=n}
 /* prem: el botó del mig fa la lectura */
@@ -1295,8 +1297,7 @@ bigbtn.addEventListener('click',()=>{prReset();void pr.offsetWidth;pr.classList.
 sc.forEach((p,i)=>p.inert=i!==0);
 function frame(){
   const y=scrollY,H=innerHeight;
-  nav.classList.toggle('hide',y>H*.6&&y>ly+2&&!document.documentElement.classList.contains('lock'));if(y<ly-2)nav.classList.remove('hide');ly=y;
-  if(y<H*1.2){const p=clamp(y/H);heroPh.style.transform=`translateY(${p*14}%)`;heroPh.style.filter=p>.02?`blur(${p*10}px)`:''}
+  ly=y;
   if(!RM){
     const dr=darkImg.parentNode.getBoundingClientRect();if(dr.top<H&&dr.bottom>0)darkImg.style.transform=`translateY(${(dr.top/H)*-6}%) scale(1.05)`;
     const gr=gir.getBoundingClientRect(),gp=clamp(-gr.top/(gr.height-H)*1.15);const k=Math.floor(gp*gw.length);gw.forEach((w,i)=>w.classList.toggle('on',i<k));
