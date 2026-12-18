@@ -86,42 +86,12 @@ figure[data-r] img,.im[data-r] img,.renders[data-r] img{transform:scale(1.08);tr
 figure[data-r].in,.im[data-r].in,.renders[data-r].in{clip-path:inset(0 0 0 0 round 18px)}
 figure[data-r].in img,.im[data-r].in img,.renders[data-r].in img{transform:none}
 
-/* ---------- 2 · intro + vídeo ---------- */
-.intro{padding:clamp(110px,16vh,180px) 0 clamp(70px,10vh,120px);text-align:center}
-.intro .q{font-size:clamp(20px,1.7vw,26px)}
-.film{position:relative;margin:clamp(70px,10vh,120px) auto 0;width:min(820px,calc(100% - 2*var(--gut)));aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:#222;color:#fff;cursor:pointer;text-align:left}
-.film img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:scale(1.02);transform-origin:45% 56%;transition:transform 1.6s var(--ease),filter 1.2s}
-.film:hover img{transform:scale(1.07)}
-.film .cap{position:absolute;left:28px;bottom:24px;z-index:3;font-size:clamp(18px,1.6vw,24px);transition:opacity .5s}
-.film .play{position:absolute;z-index:3;left:50%;top:50%;width:64px;height:64px;margin:-32px;border-radius:50%;background:rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;transition:transform .4s var(--ease),opacity .4s}
-.film:hover .play{transform:scale(1.1)}
-.film .play::before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
-.film::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.5));z-index:2}
-.film .hud{position:absolute;inset:0;z-index:3;opacity:0;pointer-events:none;transition:opacity .6s}
-.film.on .hud{opacity:1}.film.on .play,.film.on .cap{opacity:0}
-.film.on img{filter:grayscale(1) contrast(1.15)}
-.ret{position:absolute;left:var(--x,46%);top:var(--y,40%);width:23%;aspect-ratio:1;transform:translate(-50%,-50%);transition:left 1.4s var(--ease),top 1.4s var(--ease),width 1.4s var(--ease)}
-.ret i{position:absolute;width:18%;height:18%;border:1.5px solid #fff}
-.ret i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.ret i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
-.ret i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.ret i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
-.ret b{position:absolute;left:0;right:0;height:1px;background:rgba(255,255,255,.9);box-shadow:0 0 12px #fff;top:0;animation:sweep 1.6s ease-in-out infinite alternate}
-@keyframes sweep{to{top:100%}}
-.read{position:absolute;right:22px;top:22px;width:min(250px,44%);font-family:var(--mono);font-size:11.5px;line-height:1.8;background:rgba(12,11,11,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:14px 16px;border-radius:12px}
-.read div{display:flex;justify-content:space-between;gap:10px;opacity:0;transition:opacity .4s}
-.read div.on{opacity:1}
-.read .v{color:#fff;font-size:15px;margin-top:6px;font-family:var(--f);font-weight:500}
-.read em{font-style:normal;color:#ff6a5e}
-
-/* ---------- 3 · frases que s'encenen ---------- */
-.lines{padding:clamp(90px,14vh,170px) var(--gut);text-align:center;font-size:clamp(22px,2.2vw,34px);line-height:1.35;letter-spacing:-.01em}
-.lines p{opacity:.14;transition:opacity .2s linear}
-.lines p+p{margin-top:.5em}
-
 /* ---------- 4 · lectura ocular (fosc) ---------- */
 .noct{position:relative;min-height:100svh;background:var(--night);color:#fff;overflow:hidden;display:flex;align-items:flex-end}
 .noct .ph{position:absolute;inset:0}
-.noct .ph img{position:absolute;right:0;top:-8%;height:116%;width:auto;max-width:none;filter:grayscale(1) contrast(1.1) brightness(.95);will-change:transform}
-.noct .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--night) 30%,rgba(12,11,11,.2) 70%,rgba(12,11,11,.4)),linear-gradient(0deg,var(--night),transparent 40%)}
+.noct .ph img{position:absolute;left:0;top:-8%;height:116%;width:100%;object-fit:cover;object-position:62% 42%;filter:grayscale(.3) contrast(1.05);will-change:transform}
+.noct .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--night) 4%,rgba(10,10,9,.55) 30%,transparent 55%)}
+@media (min-width:901px){.noct .ph img{left:auto;right:0;width:64%;object-position:38% 50%}.noct .ph::after{background:linear-gradient(90deg,var(--night) 36%,rgba(10,10,9,.6) 46%,transparent 62%),linear-gradient(0deg,var(--night) 2%,transparent 30%)}}
 .noct .t{position:relative;z-index:2;padding:0 var(--gut) clamp(60px,12vh,120px)}
 .noct h2{font-weight:300;font-size:clamp(52px,6.4vw,96px);line-height:.98;letter-spacing:-.04em}
 .noct p{margin-top:22px;font-size:clamp(17px,1.5vw,21px);line-height:1.5;color:rgba(255,255,255,.82)}
@@ -688,14 +658,12 @@ html.hz-on .mtx>*{opacity:0}
   .tl li{grid-template-columns:44px minmax(0,1fr)}.tl li p{grid-column:2}
   .renders{grid-template-columns:1fr 1fr}.renders img:first-child{grid-column:1/-1}
   .foot{grid-template-columns:1fr 1fr}
-  .noct .ph img{right:-58%;opacity:.9}
-  .noct .ph::after{background:linear-gradient(0deg,var(--night) 12%,rgba(12,11,11,.35) 55%,rgba(12,11,11,.2))}
-  .hero .ph img{object-position:50% 30%}
-  .read{font-size:10px;padding:10px 12px;right:12px;top:12px}
+  .noct .ph img{object-position:58% 30%}
+  .hero .ph img{object-position:50% 50%}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}
-  .lines p,.gir .big .w{opacity:1}
+  .gir .big .w{opacity:1}
 }
 </style>
 </head>
@@ -718,43 +686,16 @@ html.hz-on .mtx>*{opacity:0}
 
 <!-- 1 · PORTADA -->
 <header class="hero" id="top">
-  <div class="ph" id="heroPh"><picture><source media="(max-width:700px) and (orientation:portrait)" srcset="img/foto-cara.jpg"><img src="img/foto-asfalt.jpg" alt="La diadema IRIDA a terra, sobre l'asfalt, de nit" fetchpriority="high"></picture></div>
+  <div class="ph" id="heroPh"><picture><source media="(max-width:700px) and (orientation:portrait)" srcset="img/foto-planta.jpg"><img src="img/foto-asfalt.jpg" alt="La diadema IRIDA a terra, sobre l'asfalt, de nit" fetchpriority="high"></picture></div>
   <div class="htxt">
     <h1><span class="ln"><span>Mira clar</span></span></h1>
     <p>IRIDA, la diadema que llegeix la mirada perquè actuïs amb certesa.</p>
   </div>
 </header>
 
-<!-- 2 · INTRO + «VÍDEO» -->
-<section class="intro">
-  <p class="q" data-r>Una mirada dura mig segon. A IRIDA li'n sobra.</p>
-  <button class="film" id="film" type="button" data-r aria-label="Veure IRIDA en acció">
-    <img src="img/foto-mirada.jpg" alt="" loading="lazy">
-    <span class="play" aria-hidden="true"></span>
-    <span class="cap">Presentem: un torn amb IRIDA</span>
-    <span class="hud" aria-hidden="true">
-      <span class="ret" id="ret"><i></i><i></i><i></i><i></i><b></b></span>
-      <span class="read" id="read">
-        <div><span>Pupil·la</span><span>4,1 mm</span></div>
-        <div><span>Parpelleig</span><span>22 / min</span></div>
-        <div><span>Mirada</span><span>evasiva</span></div>
-        <div><span>Tensió</span><em>alta</em></div>
-        <div class="v"><span>Nerviós</span><span>76 %</span></div>
-      </span>
-    </span>
-  </button>
-</section>
-
-<!-- 3 · FRASES -->
-<section class="lines" id="lines" aria-label="Què és IRIDA">
-  <p>IRIDA és la teva segona mirada —</p>
-  <p>un instint, una memòria —</p>
-  <p>per a qui no es pot permetre dubtar.</p>
-</section>
-
 <!-- 4 · LECTURA OCULAR -->
 <section class="noct" id="com">
-  <div class="ph"><img id="darkImg" src="img/foto-perfil.jpg" alt="" loading="lazy"></div>
+  <div class="ph"><img id="darkImg" src="img/foto-tresquarts.jpg" alt="" loading="lazy"></div>
   <div class="t">
     <h2 data-r>Lectura ocular</h2>
     <p data-r style="--i:1">Deu estats emocionals en menys de deu segons.<br>Mans lliures, a l'alçada de la mirada.<br>El veredicte, directe al mòbil.</p>
@@ -1248,14 +1189,6 @@ const gt=$('#girTxt');
 (function split(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))f.append(t);else{const s=document.createElement('span');s.className='w';s.textContent=t;f.append(s)}});c.replaceWith(f)}else split(c)})})(gt);
 const gw=[...gt.querySelectorAll('.w')];
 
-/* «vídeo»: lectura simulada */
-const film=$('#film'),ret=$('#ret'),rd=[...$('#read').children];let ft=[];
-film.addEventListener('click',()=>{ft.forEach(clearTimeout);ft=[];
-  if(film.classList.contains('on')){film.classList.remove('on');rd.forEach(d=>d.classList.remove('on'));return}
-  film.classList.add('on');ret.style.cssText='--x:52%;--y:48%;width:42%';
-  ft.push(setTimeout(()=>ret.style.cssText='--x:44.7%;--y:56%;width:12%',500));
-  rd.forEach((d,i)=>ft.push(setTimeout(()=>d.classList.add('on'),1300+i*450)))});
-
 /* mini demo de «Gràcies pel teu ull»: passa sola mentre es veu */
 (()=>{const scr=$('#xscr');if(!scr)return;const xs=[...scr.children],cap=$('#xcap'),dw=$('#xdots');
   const C=["Un cartell amb un QR","La web promet un informe gratis","Fas una foto de l'ull","Acceptes sense llegir","«Analitzant» el teu iris","L'ensurt","I l'explicació"];
@@ -1346,7 +1279,7 @@ let lastStage=-1;
 const eio=m=>m<.5?4*m*m*m:1-Math.pow(-2*m+2,3)/2;
 
 /* bucle d'scroll */
-const finalEl=$('#prova'),nav=$('#nav'),heroPh=$('#heroPh'),darkImg=$('#darkImg'),lines=$$('#lines p'),steps=$('#steps'),sw=$$('.sw span'),sd=$$('.sd p'),sc=$$('.sc'),sb=$$('.sbar b'),gir=$('#gir');
+const finalEl=$('#prova'),nav=$('#nav'),heroPh=$('#heroPh'),darkImg=$('#darkImg'),steps=$('#steps'),sw=$$('.sw span'),sd=$$('.sd p'),sc=$$('.sc'),sb=$$('.sbar b'),gir=$('#gir');
 let ly=0,cur=0;
 function setStep(n){if(n===cur)return;sw.forEach((s,i)=>{s.classList.toggle('on',i===n);s.classList.toggle('out',i<n)});sd.forEach((p,i)=>p.classList.toggle('on',i===n));sc.forEach((p,i)=>{p.classList.toggle('on',i===n);p.inert=i!==n});if(n!==1)prReset();cur=n}
 /* prem: el botó del mig fa la lectura */
@@ -1365,7 +1298,6 @@ function frame(){
   nav.classList.toggle('hide',y>H*.6&&y>ly+2&&!document.documentElement.classList.contains('lock'));if(y<ly-2)nav.classList.remove('hide');ly=y;
   if(y<H*1.2){const p=clamp(y/H);heroPh.style.transform=`translateY(${p*14}%)`;heroPh.style.filter=p>.02?`blur(${p*10}px)`:''}
   if(!RM){
-    const lr=$('#lines').getBoundingClientRect();lines.forEach((l,i)=>{const p=clamp((H*.78-lr.top-i*H*.09)/(H*.25));l.style.opacity=.14+.86*p});
     const dr=darkImg.parentNode.getBoundingClientRect();if(dr.top<H&&dr.bottom>0)darkImg.style.transform=`translateY(${(dr.top/H)*-6}%) scale(1.05)`;
     const gr=gir.getBoundingClientRect(),gp=clamp(-gr.top/(gr.height-H)*1.15);const k=Math.floor(gp*gw.length);gw.forEach((w,i)=>w.classList.toggle('on',i<k));
   }
