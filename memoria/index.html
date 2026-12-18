@@ -56,17 +56,47 @@ p,li,dd{text-wrap:pretty}
 .pill.busy::before{content:"";width:12px;height:12px;border-radius:50%;border:1.5px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* ---------- entrada: IRIDA, amb la foto dins les lletres ---------- */
+/* ---------- entrada: IRIDA es dibuixa, l'escàner l'omple amb la foto i entrem per la «I» ---------- */
 .ido{display:none}
-html.intro .ido{display:grid;place-items:center;position:fixed;inset:0;z-index:300;background:var(--night);cursor:pointer}
-.ido b{display:block;margin-bottom:2vh;padding:0 .03em;font-family:"Archivo",var(--f);font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:800;font-size:clamp(80px,21vw,360px);letter-spacing:-.03em;line-height:1;color:transparent;background:url(img/foto-tresquarts.jpg) 42% 62%/cover;-webkit-background-clip:text;background-clip:text;filter:brightness(1.9) contrast(1.05);opacity:0;transform:scale(1.12);user-select:none}
-html.ido-in .ido b{opacity:1;transform:scale(1);transition:opacity 1.2s var(--ease),transform 2.4s var(--ease)}
-html.ido-out .ido{opacity:0;transition:opacity 1.1s var(--ease) .2s}
-html.ido-out .ido b{opacity:0;transform:scale(1.35);filter:brightness(1.9) blur(6px);transition:opacity .9s var(--ease),transform 1.4s var(--ease),filter 1s}
-.noct .t{transition:opacity 1.1s var(--ease),transform 1.3s var(--ease)}
-html.intro .noct .t{opacity:0;transform:translateY(34px)}
-html.intro .noct .ph img{opacity:.0}
-.noct .ph img{transition:opacity 1.2s var(--ease)}
+.ido{--fs:clamp(84px,21vw,360px)}
+@media (max-width:600px){.ido{--fs:25vw}}
+html.intro .ido{display:grid;place-items:center;position:fixed;inset:0;z-index:300;background:var(--night);cursor:pointer;overflow:hidden}
+.ido::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 48%,rgba(127,220,170,.07),transparent 70%);opacity:0;transition:opacity 1.2s var(--ease)}
+.idw{position:relative;display:inline-block;margin-bottom:4vh;font-family:"Archivo",var(--f);font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:800;font-kerning:none;font-size:var(--fs);letter-spacing:-.03em;line-height:.86;white-space:nowrap;will-change:transform}
+.ido-o{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(236,232,223,.55)}
+.ido-o>span{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em 0}
+.ido-o i{display:inline-block;font-style:normal;transform:translateY(112%);will-change:transform}
+.ido-f{position:absolute;inset:0;display:block;padding:.04em 0;color:transparent;background:url(img/foto-tresquarts.jpg) 42% 60%/cover;-webkit-background-clip:text;background-clip:text;filter:brightness(1.85) contrast(1.06);clip-path:inset(0 100% 0 0);will-change:clip-path}
+.ido-f i{font-style:normal}
+.ido-s{position:absolute;top:-6%;bottom:-6%;left:0;width:2px;background:#3FBF85;box-shadow:0 0 18px 3px rgba(63,191,133,.65),0 0 60px 10px rgba(63,191,133,.18);opacity:0;transform:translateX(0);will-change:transform}
+.idc{position:absolute;left:0;right:0;bottom:calc(50% - var(--fs)*.62);display:flex;justify-content:center;gap:clamp(14px,2.4vw,34px);font:clamp(10px,.9vw,13px) var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#8d8a82}
+.idc span{opacity:0;transform:translateY(8px)}
+.idc b{font-weight:400;color:#ece8df;font-variant-numeric:tabular-nums}
+/* 1 · les lletres pugen, cadascuna una mica després (cada cop menys) */
+html.ido-in .ido::before{opacity:1}
+html.ido-in .ido-o i{transform:none;transition:transform .9s var(--ease)}
+html.ido-in .ido-o>span:nth-child(2) i{transition-delay:.07s}
+html.ido-in .ido-o>span:nth-child(3) i{transition-delay:.13s}
+html.ido-in .ido-o>span:nth-child(4) i{transition-delay:.18s}
+html.ido-in .ido-o>span:nth-child(5) i{transition-delay:.22s}
+html.ido-in .idc span{opacity:1;transform:none;transition:opacity .7s var(--ease) .55s,transform .7s var(--ease) .55s}
+html.ido-in .idc span+span{transition-delay:.65s}
+/* 2 · l'escàner passa i omple les lletres amb la foto */
+html.ido-fill .ido-f{clip-path:inset(0 0 0 0);transition:clip-path 1.05s var(--ease-io)}
+html.ido-fill .ido-s{opacity:1;transform:translateX(var(--sw,600px));transition:transform 1.05s var(--ease-io),opacity .2s}
+html.ido-fill .ido-o{-webkit-text-stroke-color:rgba(236,232,223,.18);transition:-webkit-text-stroke-color .8s .4s}
+html.ido-done .ido-s{opacity:0;transition:opacity .3s}
+/* 3 · entrem dins la primera «I» i apareix la portada */
+html.ido-out .idw{transform:scale(var(--zs,24));transition:transform 1.15s cubic-bezier(.77,0,.175,1)}
+html.ido-out .ido{opacity:0;transition:opacity .55s var(--ease) .6s}
+html.ido-out .idc{opacity:0;transition:opacity .25s}
+.noct .ph{transition:transform 2s var(--ease)}
+html.intro .noct .ph{transform:scale(1.14)}
+.noct .t>*{transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
+.noct .t>*+*{transition-delay:.12s}
+html.intro .noct .t>*{opacity:0;transform:translateY(40px)}
+html.intro .noct .ph img{opacity:0}
+.noct .ph img{transition:opacity 1s var(--ease)}
 
 /* text que puja des d'una màscara (també a l'error) */
 .ln{display:block;overflow:hidden}
@@ -705,7 +735,7 @@ html.hz-on .mtx>*{opacity:0}
   </div>
 </nav>
 
-<div class="ido" id="ido" aria-hidden="true"><b>IRIDA</b></div>
+<div class="ido" id="ido" aria-hidden="true"><div class="idw" id="idw"><span class="ido-o"><span><i>I</i></span><span><i>R</i></span><span><i>I</i></span><span><i>D</i></span><span><i>A</i></span></span><b class="ido-f">IRIDA</b><span class="ido-s"></span></div><p class="idc"><span>Lectura ocular</span><span><b id="idn">000</b> punts de l'iris</span></p></div>
 <main>
 <!-- ======================= ANUNCI ======================= -->
 
@@ -733,7 +763,7 @@ html.hz-on .mtx>*{opacity:0}
       </div>
       <div class="sc pr" id="scPr">
         <div class="hd">IRIDA <small>Lectura</small></div>
-        <div class="ntf" aria-live="polite"><span class="ni"></span><div><b>IRIDA · Subjecte #07<small>ara</small></b><span class="n1">Imatge capturada. Analitzant 2.048 punts de l'iris…</span><span class="n2">Lectura completada. Toca per veure l'anàlisi.</span><span class="np"><i></i></span></div></div>
+        <div class="ntf" aria-live="polite"><span class="ni"></span><div><b>IRIDA · Subjecte #07<small>ara</small></b><span class="n1">Imatge capturada. Analitzant 240 punts de l'iris…</span><span class="n2">Lectura completada. Toca per veure l'anàlisi.</span><span class="np"><i></i></span></div></div>
         <button class="bigbtn" id="bigbtn" type="button" aria-label="Prem el botó per fer una lectura"><span></span></button>
         <p class="bhint"><span class="h1">Prem el botó</span><span class="h2">Llegint l'ull…</span><span class="h3">Torna'l a prémer</span></p>
         <span class="flash" aria-hidden="true"></span>
@@ -989,7 +1019,7 @@ html.hz-on .mtx>*{opacity:0}
     <li data-r><b>01</b><h4>Tema i pregunta<small>Setmanes 1–2</small></h4><p>Triem l'ull com a punt de partida. Una experiència pròpia, deixar escanejar l'iris a canvi de criptomonedes, ens fa preguntar què estem entregant.</p></li>
     <li data-r><b>02</b><h4>Investigació i experiment<small>Setmanes 3–5</small></h4><p>Lectures, referents, casos reals i marc legal. En paral·lel, la web «Gràcies pel teu ull» posa a prova el consentiment de la gent.</p></li>
     <li data-r><b>03</b><h4>Concepte<small>Setmanes 6–7</small></h4><p>Passem de protegir l'ull a imaginar el pitjor ús possible: un wearable per a la policia que llegeix els ulls i decideix.</p></li>
-    <li data-r><b>04</b><h4>Prototip<small>Setmanes 8–10</small></h4><p>Un frontal i dues patilles impresos en 3D, amb una ESP32-CAM al front. La càmera fa la foto i el mòbil rep l'informe.</p></li>
+    <li data-r><b>04</b><h4>Prototip<small>Setmanes 8–10</small></h4><p>Una sola peça de resina impresa en 3D, amb una ESP32-CAM al front. La càmera fa la foto i el mòbil rep l'informe.</p></li>
   </ol>
   <div class="renders" data-r><img src="img/foto-planta.jpg" alt="La diadema IRIDA sencera, vista des de dalt" loading="lazy"><img src="img/foto-placa.jpg" alt="Detall del lateral de la diadema, amb l'electrònica" loading="lazy"><img src="img/foto-esp32.jpg" alt="La placa ESP32-CAM, la càmera que porta la diadema, a la mà" loading="lazy"></div>
 </section>
@@ -1069,7 +1099,7 @@ html.hz-on .mtx>*{opacity:0}
 
 <!-- L'«ERROR»: qualsevol botó de demanar acaba aquí -->
 <div class="err" id="err" hidden role="dialog" aria-modal="true" aria-labelledby="errT">
-  <button class="skip" type="button" id="errSkip">Saltar →</button>
+  <button class="skip" type="button" id="errSkip">Salta →</button>
   <div class="in">
     <p class="mono" id="errLog"></p>
     <h2 id="errT"><span class="ln l1"><span>Aquest producte no existeix.</span></span><span class="ln l2"><span>I esperem que no existeixi mai.</span></span></h2>
@@ -1225,13 +1255,24 @@ function jump(el,before){if(!el||jumping)return;
   go();const h=document.documentElement;h.classList.remove('vt-fallback');void h.offsetWidth;h.classList.add('vt-fallback');setTimeout(()=>h.classList.remove('vt-fallback'),900)}
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.getElementById(a.getAttribute('href').slice(1));if(t){e.preventDefault();jump(t)}}));
 
-/* entrada: IRIDA amb la foto dins les lletres, i després la portada */
+/* entrada: IRIDA es dibuixa, l'escàner l'omple, entrem per la «I» i apareix la portada */
 (()=>{const h=document.documentElement,ido=$('#ido');if(!h.classList.contains('intro')||!ido){ido&&ido.remove();return}
-  h.style.overflow='hidden';lenis&&lenis.stop();let t=[],done=false;
-  const end=()=>{if(done)return;done=true;t.forEach(clearTimeout);h.classList.add('ido-out');
-    setTimeout(()=>{h.classList.remove('intro');h.style.overflow='';lenis&&lenis.start()},150);
-    setTimeout(()=>{ido.remove();h.classList.remove('ido-in','ido-out')},1500)};
-  const start=()=>{h.classList.add('ido-in');t.push(setTimeout(end,2300))};
+  h.style.overflow='hidden';lenis&&lenis.stop();let t=[],done=false,raf=0;const w=$('#idw'),n=$('#idn');
+  const at=(ms,f)=>t.push(setTimeout(f,ms));
+  const count=()=>{const t0=performance.now(),D=1050;const k=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+    (function f(now){const p=Math.min(1,(now-t0)/D);n.textContent=String(Math.round(240*k(p))).padStart(3,'0');if(p<1)raf=requestAnimationFrame(f)})(t0)};
+  const aim=()=>{/* el zoom entra pel pal de la primera «I» i l'omple tota la pantalla */
+    const W=w.getBoundingClientRect(),I=w.querySelector('.ido-o i').getBoundingClientRect();
+    const ox=I.left-W.left+I.width*.5,oy=I.top-W.top+I.height*.5;w.style.transformOrigin=ox+'px '+oy+'px';
+    w.style.setProperty('--zs',Math.min(60,Math.max(innerWidth,innerHeight)*2.2/Math.max(8,I.width*.55)).toFixed(1));
+    w.style.setProperty('--sw',W.width+'px')};
+  const end=()=>{if(done)return;done=true;t.forEach(clearTimeout);cancelAnimationFrame(raf);aim();h.classList.add('ido-in','ido-fill','ido-done','ido-out');
+    setTimeout(()=>{h.classList.remove('intro');h.style.overflow='';lenis&&lenis.start()},420);
+    setTimeout(()=>{ido.remove();h.classList.remove('ido-in','ido-fill','ido-done','ido-out')},1400)};
+  const start=()=>{aim();h.classList.add('ido-in');
+    at(950,()=>{h.classList.add('ido-fill');count()});
+    at(2050,()=>h.classList.add('ido-done'));
+    at(2650,end)};
   const im=new Image();im.src='img/foto-tresquarts.jpg';
   Promise.race([Promise.all([im.decode().catch(()=>{}),document.fonts?document.fonts.ready:0]),new Promise(r=>setTimeout(r,1500))]).then(()=>requestAnimationFrame(start));
   ido.addEventListener('click',end);addEventListener('keydown',end,{once:true});addEventListener('wheel',end,{once:true,passive:true});addEventListener('touchmove',end,{once:true,passive:true})})();
