@@ -63,7 +63,8 @@ p,li,dd{text-wrap:pretty}
 /* ---------- 1 · portada ---------- */
 .hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#45423f;color:#fff}
 .hero .ph{position:absolute;inset:-6% 0 0;will-change:transform,filter}
-.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;transform:scale(1.14);filter:blur(26px) saturate(.6);transition:transform 2.8s var(--ease),filter 2.4s var(--ease)}
+.hero .ph picture{display:contents}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;transform:scale(1.14);filter:blur(26px) saturate(.6);transition:transform 2.8s var(--ease),filter 2.4s var(--ease)}
 .ready .hero .ph img{transform:scale(1.02);filter:blur(0) saturate(.85)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.45))}
 .htxt{position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:clamp(36px,6vh,64px)}
@@ -89,8 +90,8 @@ figure[data-r].in img,.im[data-r].in img,.renders[data-r].in img{transform:none}
 .intro{padding:clamp(110px,16vh,180px) 0 clamp(70px,10vh,120px);text-align:center}
 .intro .q{font-size:clamp(20px,1.7vw,26px)}
 .film{position:relative;margin:clamp(70px,10vh,120px) auto 0;width:min(820px,calc(100% - 2*var(--gut)));aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:#222;color:#fff;cursor:pointer;text-align:left}
-.film img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;transform:scale(1.9);transform-origin:52% 26%;transition:transform 1.6s var(--ease),filter 1.2s}
-.film:hover img{transform:scale(2)}
+.film img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:scale(1.02);transform-origin:45% 56%;transition:transform 1.6s var(--ease),filter 1.2s}
+.film:hover img{transform:scale(1.07)}
 .film .cap{position:absolute;left:28px;bottom:24px;z-index:3;font-size:clamp(18px,1.6vw,24px);transition:opacity .5s}
 .film .play{position:absolute;z-index:3;left:50%;top:50%;width:64px;height:64px;margin:-32px;border-radius:50%;background:rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;transition:transform .4s var(--ease),opacity .4s}
 .film:hover .play{transform:scale(1.1)}
@@ -119,7 +120,7 @@ figure[data-r].in img,.im[data-r].in img,.renders[data-r].in img{transform:none}
 /* ---------- 4 · lectura ocular (fosc) ---------- */
 .noct{position:relative;min-height:100svh;background:var(--night);color:#fff;overflow:hidden;display:flex;align-items:flex-end}
 .noct .ph{position:absolute;inset:0}
-.noct .ph img{position:absolute;right:0;top:-8%;height:116%;width:auto;max-width:none;filter:grayscale(1) contrast(1.15) brightness(.8);will-change:transform}
+.noct .ph img{position:absolute;right:0;top:-8%;height:116%;width:auto;max-width:none;filter:grayscale(1) contrast(1.1) brightness(.95);will-change:transform}
 .noct .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--night) 30%,rgba(12,11,11,.2) 70%,rgba(12,11,11,.4)),linear-gradient(0deg,var(--night),transparent 40%)}
 .noct .t{position:relative;z-index:2;padding:0 var(--gut) clamp(60px,12vh,120px)}
 .noct h2{font-weight:300;font-size:clamp(52px,6.4vw,96px);line-height:.98;letter-spacing:-.04em}
@@ -488,6 +489,15 @@ figure[data-r].in img,.im[data-r].in img,.renders[data-r].in img{transform:none}
 .renders img{width:100%;height:100%;aspect-ratio:16/10;object-fit:contain;background:#d9d6cf;border-radius:16px;padding:6%}
 .obj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,70px);align-items:center;margin-top:clamp(40px,6vh,70px)}
 .obj .im{background:radial-gradient(70% 70% at 50% 55%,#2a2926,var(--card));padding:6%;border-radius:22px;overflow:hidden}
+.obj .im.ph{padding:0;background:none}
+.obj .im.ph img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.gal{display:grid;grid-template-columns:1.5fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;margin-top:clamp(40px,6vh,70px);aspect-ratio:2.35/1}
+.gal figure{margin:0;overflow:hidden;border-radius:18px;background:#1d1c1a;min-height:0}
+.gal img{display:block;width:100%;height:100%;object-fit:cover}
+.gal .g1{grid-row:1/3}
+.gal .g4{grid-column:2/4}
+.galn{margin-top:12px;font-size:13px;color:var(--mut)}
+@media (max-width:700px){.gal{grid-template-columns:1fr 1fr;grid-template-rows:auto;aspect-ratio:auto}.gal .g1,.gal .g4{grid-column:1/3;grid-row:auto}.gal figure{aspect-ratio:4/3}.gal .g1{aspect-ratio:3/2}}
 .obj dl{border-top:1px solid var(--line)}
 .obj dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:17px}
 .obj dt{color:var(--mut)}
@@ -678,7 +688,9 @@ html.hz-on .mtx>*{opacity:0}
   .tl li{grid-template-columns:44px minmax(0,1fr)}.tl li p{grid-column:2}
   .renders{grid-template-columns:1fr 1fr}.renders img:first-child{grid-column:1/-1}
   .foot{grid-template-columns:1fr 1fr}
-  .noct .ph img{right:-30%;opacity:.75}
+  .noct .ph img{right:-58%;opacity:.9}
+  .noct .ph::after{background:linear-gradient(0deg,var(--night) 12%,rgba(12,11,11,.35) 55%,rgba(12,11,11,.2))}
+  .hero .ph img{object-position:50% 30%}
   .read{font-size:10px;padding:10px 12px;right:12px;top:12px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -706,7 +718,7 @@ html.hz-on .mtx>*{opacity:0}
 
 <!-- 1 · PORTADA -->
 <header class="hero" id="top">
-  <div class="ph" id="heroPh"><img src="img/posada.jpg" alt="Una persona porta la diadema IRIDA al front" fetchpriority="high"></div>
+  <div class="ph" id="heroPh"><picture><source media="(max-width:700px) and (orientation:portrait)" srcset="img/foto-cara.jpg"><img src="img/foto-asfalt.jpg" alt="La diadema IRIDA a terra, sobre l'asfalt, de nit" fetchpriority="high"></picture></div>
   <div class="htxt">
     <h1><span class="ln"><span>Mira clar</span></span></h1>
     <p>IRIDA, la diadema que llegeix la mirada perquè actuïs amb certesa.</p>
@@ -717,7 +729,7 @@ html.hz-on .mtx>*{opacity:0}
 <section class="intro">
   <p class="q" data-r>Una mirada dura mig segon. A IRIDA li'n sobra.</p>
   <button class="film" id="film" type="button" data-r aria-label="Veure IRIDA en acció">
-    <img src="img/posada.jpg" alt="" loading="lazy">
+    <img src="img/foto-mirada.jpg" alt="" loading="lazy">
     <span class="play" aria-hidden="true"></span>
     <span class="cap">Presentem: un torn amb IRIDA</span>
     <span class="hud" aria-hidden="true">
@@ -742,7 +754,7 @@ html.hz-on .mtx>*{opacity:0}
 
 <!-- 4 · LECTURA OCULAR -->
 <section class="noct" id="com">
-  <div class="ph"><img id="darkImg" src="img/posada.jpg" alt="" loading="lazy"></div>
+  <div class="ph"><img id="darkImg" src="img/foto-perfil.jpg" alt="" loading="lazy"></div>
   <div class="t">
     <h2 data-r>Lectura ocular</h2>
     <p data-r style="--i:1">Deu estats emocionals en menys de deu segons.<br>Mans lliures, a l'alçada de la mirada.<br>El veredicte, directe al mòbil.</p>
@@ -891,6 +903,13 @@ html.hz-on .mtx>*{opacity:0}
     <div><h2 data-r>Què és la diadema.</h2>
     <p class="lead" data-r style="--i:1">Un prototip que funciona, dissenyat i construït per nosaltres: una sola peça impresa en 3D que fa una foto de l'ull i, en pocs segons, posa un informe a la mà de l'agent.</p></div>
   </div>
+  <div class="gal">
+    <figure class="g1" data-r><img src="img/foto-tresquarts.jpg" alt="La diadema IRIDA en tres quarts, amb la càmera i les dues banyes" loading="lazy"></figure>
+    <figure data-r style="--i:1"><img src="img/foto-planta.jpg" alt="La diadema vista des de dalt, amb la cinta elàstica" loading="lazy"></figure>
+    <figure data-r style="--i:2"><img src="img/foto-banya.jpg" alt="Detall d'una banya i de la càmera" loading="lazy"></figure>
+    <figure class="g4" data-r style="--i:3"><img src="img/foto-placa.jpg" alt="Detall de la placa electrònica al lateral" loading="lazy"></figure>
+  </div>
+  <p class="galn" data-r>Fotografia d'estudi del prototip. Imatges retocades amb IA.</p>
   <div class="two">
     <div class="card" data-r><h3>L'objecte</h3><ul><li>Una sola peça de PLA gris, impresa en 3D</li><li>Una càmera ESP32-CAM al centre del front</li><li>Un botó lateral que fa la foto</li><li>Dues puntes que emmarquen la mirada</li></ul></div>
     <div class="card k" data-r style="--i:1"><h3>El sistema</h3><ul><li>La diadema envia una notificació al mòbil de l'agent</li><li>L'informe localitza l'ull i l'amplia</li><li>Dona un estat, una confiança i un risc atribuït</li><li>La foto no surt de la diadema: no es puja enlloc</li></ul></div>
@@ -1026,7 +1045,7 @@ html.hz-on .mtx>*{opacity:0}
     <div><h2 data-r>Una diadema amb una càmera al front.</h2></div>
   </div>
   <div class="obj">
-    <div class="im" data-r><img src="img/producte-lateral.png" alt="La diadema IRIDA de perfil" loading="lazy"></div>
+    <div class="im ph" data-r><img src="img/foto-cables.jpg" alt="El prototip d'IRIDA amb els cables connectats" loading="lazy"></div>
     <div data-r style="--i:1">
       <dl>
         <div><dt>Mides</dt><dd>180 × 90 × 176 mm</dd></div>
@@ -1233,8 +1252,8 @@ const gw=[...gt.querySelectorAll('.w')];
 const film=$('#film'),ret=$('#ret'),rd=[...$('#read').children];let ft=[];
 film.addEventListener('click',()=>{ft.forEach(clearTimeout);ft=[];
   if(film.classList.contains('on')){film.classList.remove('on');rd.forEach(d=>d.classList.remove('on'));return}
-  film.classList.add('on');ret.style.cssText='--x:30%;--y:30%;width:40%';
-  ft.push(setTimeout(()=>ret.style.cssText='--x:48%;--y:33%;width:16%',500));
+  film.classList.add('on');ret.style.cssText='--x:52%;--y:48%;width:42%';
+  ft.push(setTimeout(()=>ret.style.cssText='--x:44.7%;--y:56%;width:12%',500));
   rd.forEach((d,i)=>ft.push(setTimeout(()=>d.classList.add('on'),1300+i*450)))});
 
 /* mini demo de «Gràcies pel teu ull»: passa sola mentre es veu */
