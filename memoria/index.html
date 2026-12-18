@@ -265,6 +265,18 @@ figure[data-r].in img,.im[data-r].in img,.renders[data-r].in img{transform:none}
 .xwrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,5vw,84px);align-items:center;max-width:1280px}
 .xgo{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:34px}
 .xgo span{font-size:14px;color:var(--mut);max-width:30ch}
+/* l'experiment obert dins la memòria */
+.xmod{position:fixed;inset:0;z-index:250;display:grid;place-items:center}
+.xmod[hidden]{display:none}
+.xmbg{position:absolute;inset:0;background:rgba(5,5,5,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transition:opacity .45s var(--ease)}
+.xmw{position:relative;display:flex;flex-direction:column;width:min(440px,calc(100vw - 32px));height:min(880px,calc(100svh - 48px));border-radius:26px;overflow:hidden;background:#050505;box-shadow:0 50px 120px -30px rgba(0,0,0,.95),inset 0 0 0 1px #2c2b28;opacity:0;transform:translateY(40px) scale(.97);transition:opacity .45s var(--ease),transform .7s var(--ease)}
+.xmod.on .xmbg{opacity:1}.xmod.on .xmw{opacity:1;transform:none}
+.xmbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;height:48px;padding:0 8px 0 18px;border-bottom:1px solid #1d1c1a;font:12px var(--mono);letter-spacing:.04em;color:#8d8d89;white-space:nowrap;overflow:hidden}
+.xmbar span{overflow:hidden;text-overflow:ellipsis}
+.xmx{all:unset;flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:#ece8df;cursor:pointer;transition:background .2s}
+.xmx:hover{background:#1d1c1a}.xmx:focus-visible{outline:2px solid #ece8df;outline-offset:2px}
+.xmw iframe{flex:1;width:100%;border:0;background:#050505}
+@media (max-width:600px){.xmw{width:100vw;height:100svh;border-radius:0}}
 .xdemo{margin:0;display:flex;flex-direction:column;gap:16px;min-width:0}
 .xph{position:relative;border-radius:14px;background:#0b0b0a;box-shadow:0 40px 90px -36px rgba(0,0,0,.95),inset 0 0 0 1px #2c2b28;overflow:hidden}
 .xbar{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px;border-bottom:1px solid #1d1c1a}
@@ -915,7 +927,7 @@ html.hz-on .mtx>*{opacity:0}
     <div class="hdr">
       <div><h2 data-r>«Gràcies pel teu ull», el nostre experiment.</h2>
       <p class="lead" data-r style="--i:1">Abans de la diadema vam voler comprovar una cosa de prop: si la gent entrega l'ull a canvi de molt poc. Vam fer una web que semblava un servei real i prometia un informe gratuït del teu iris.</p>
-      <p class="xgo" data-r style="--i:2"><a class="pill dark" href="https://xbaromoles.github.io/irida/web/#escaner" target="_blank" rel="noopener">Provar l'experiment →</a><span>S'obre en una pestanya nova. La foto no surt del teu mòbil.</span></p></div>
+      <p class="xgo" data-r style="--i:2"><a class="pill dark" id="xTry" href="../web/?memoria#escaner">Provar l'experiment →</a><span>S'obre aquí mateix. La foto no surt del teu dispositiu i no es compta a les dades.</span></p></div>
     </div>
     <figure class="xdemo" data-r style="--i:1">
       <div class="xph" aria-hidden="true"><div class="xbar"><i></i><i></i><i></i><span>xbaromoles.github.io/irida/web</span></div><div class="xscr" id="xscr">
@@ -999,6 +1011,15 @@ html.hz-on .mtx>*{opacity:0}
   </footer>
 </section>
 </main>
+
+<!-- L'EXPERIMENT, DINS LA MEMÒRIA -->
+<div class="xmod" id="xmod" hidden role="dialog" aria-modal="true" aria-label="L'experiment «Gràcies pel teu ull»">
+  <div class="xmbg" data-close></div>
+  <div class="xmw">
+    <div class="xmbar"><span>«Gràcies pel teu ull» · l'experiment</span><button type="button" class="xmx" data-close aria-label="Tancar l'experiment"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+    <iframe id="xmIf" title="L'experiment «Gràcies pel teu ull»" allow="camera"></iframe>
+  </div>
+</div>
 
 
 <!-- LA «BOTIGA»: photocall + configurador (i als pocs segons, l'error) -->
@@ -1189,6 +1210,15 @@ $$('[data-r],#hot').forEach(el=>{
 const gt=$('#girTxt');
 (function split(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))f.append(t);else{const s=document.createElement('span');s.className='w';s.textContent=t;f.append(s)}});c.replaceWith(f)}else split(c)})})(gt);
 const gw=[...gt.querySelectorAll('.w')];
+
+/* «Provar l'experiment»: s'obre aquí mateix, en una finestra */
+(()=>{const btn=$('#xTry'),mod=$('#xmod'),fr=$('#xmIf');if(!btn||!mod)return;let last=null,tm=null;
+  const close=()=>{if(mod.hidden)return;mod.classList.remove('on');document.documentElement.style.overflow='';lenis&&lenis.start();clearTimeout(tm);
+    tm=setTimeout(()=>{mod.hidden=true;fr.src='about:blank'},450);last&&last.focus({preventScroll:true})};
+  btn.addEventListener('click',e=>{e.preventDefault();last=btn;clearTimeout(tm);fr.src=btn.getAttribute('href');mod.hidden=false;
+    document.documentElement.style.overflow='hidden';lenis&&lenis.stop();requestAnimationFrame(()=>requestAnimationFrame(()=>mod.classList.add('on')));setTimeout(()=>mod.querySelector('.xmx').focus({preventScroll:true}),60)});
+  mod.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',close));
+  addEventListener('keydown',e=>{if(e.key==='Escape')close()})})();
 
 /* mini demo de «Gràcies pel teu ull»: passa sola mentre es veu */
 (()=>{const scr=$('#xscr');if(!scr)return;const xs=[...scr.children],cap=$('#xcap'),dw=$('#xdots');

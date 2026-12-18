@@ -1254,12 +1254,14 @@ html.nosc,html.nosc body{overflow:hidden;height:100%}
      Pon aquí tu código de GoatCounter (lo que va antes de .goatcounter.com). Vacío = solo local.
      Nunca se envía la foto ni datos del móvil: solo "alguien llegó al UPSSS" y la opción elegida en cada pregunta. */
   var GOATCOUNTER='xbaromoles';
-  function gcHit(path,title){if(!GOATCOUNTER)return;try{var u='https://'+GOATCOUNTER+'.goatcounter.com/count?p='+encodeURIComponent('/'+path)+'&t='+encodeURIComponent(title||path)+'&rnd='+Math.random().toString(36).slice(2);if(!(navigator.sendBeacon&&navigator.sendBeacon(u)))new Image().src=u}catch(e){}}
+  /* Dins la memòria (?memoria): funciona igual, però no compta res ni deixa res guardat. */
+  var EMB=/[?&]memoria(&|=|$)/.test(location.search);
+  function gcHit(path,title){if(!GOATCOUNTER||EMB)return;try{var u='https://'+GOATCOUNTER+'.goatcounter.com/count?p='+encodeURIComponent('/'+path)+'&t='+encodeURIComponent(title||path)+'&rnd='+Math.random().toString(36).slice(2);if(!(navigator.sendBeacon&&navigator.sendBeacon(u)))new Image().src=u}catch(e){}}
   function gcCount(path){if(!GOATCOUNTER)return Promise.resolve(null);return fetch('https://'+GOATCOUNTER+'.goatcounter.com/counter/'+encodeURIComponent('/'+path)+'.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():{count:'0'}}).then(function(j){return parseInt(String(j.count||'0').replace(/[^0-9]/g,''),10)||0}).catch(function(){return null})}
   /* Contador exacto con Abacus (gratis, sin cuenta): suma +1 cada vez, también desde el mismo móvil.
      Se ven los números en https://abacus.jasoncameron.dev/get/xbaromoles-irida/upsss (cambia "upsss" por la clave). */
   var CTR='https://abacus.jasoncameron.dev',NS='xbaromoles-irida';
-  function ctr(key,hit){return fetch(CTR+'/'+(hit?'hit':'get')+'/'+NS+'/'+key,{cache:'no-store'}).then(function(r){if(r.status===404)return {value:0};if(!r.ok)throw 0;return r.json()}).then(function(j){var v=parseInt(j&&(j.value!=null?j.value:j.count),10);return isNaN(v)?null:v}).catch(function(){return null})}
+  function ctr(key,hit){if(EMB)return Promise.resolve(null);return fetch(CTR+'/'+(hit?'hit':'get')+'/'+NS+'/'+key,{cache:'no-store'}).then(function(r){if(r.status===404)return {value:0};if(!r.ok)throw 0;return r.json()}).then(function(j){var v=parseInt(j&&(j.value!=null?j.value:j.count),10);return isNaN(v)?null:v}).catch(function(){return null})}
   function ctrMany(keys,hit){var out={},i=0;function next(){if(i>=keys.length)return Promise.resolve();var k=keys[i++];return ctr(k,hit).then(function(v){out[k]=v;return next()})}var w=[];for(var n=0;n<Math.min(5,keys.length);n++)w.push(next());return Promise.all(w).then(function(){return out})}
   function showUpsCount(n){if(n==null||n<1)return;var b=document.getElementById('bCount');if(!b)return;
     document.getElementById('bCountN').textContent=n;
@@ -1409,8 +1411,8 @@ html.nosc,html.nosc body{overflow:hidden;height:100%}
   var qrMode=false,LOCK='irida-qr-bloqueo';
   /* Quien hace el escáner desde el QR queda bloqueado en la explicación: no puede entrar en la web general.
      Para quitar el bloqueo en un móvil (por ejemplo, para probar): abrir .../web/#desbloquear */
-  function lockedGet(){try{return localStorage.getItem(LOCK)==='1'}catch(e){return false}}
-  function lockedSet(){try{localStorage.setItem(LOCK,'1')}catch(e){}}
+  function lockedGet(){if(EMB)return false;try{return localStorage.getItem(LOCK)==='1'}catch(e){return false}}
+  function lockedSet(){if(EMB)return;try{localStorage.setItem(LOCK,'1')}catch(e){}}
   function route(){var h=location.hash.replace('#','');
     if(h==='desbloquear'){try{localStorage.removeItem(LOCK)}catch(e){}seenSet(false);try{history.replaceState(null,'',location.pathname)}catch(e){}h=''}
     qrMode=(h==='escaner')||lockedGet();if(qrMode)h='experimento';var v=names.indexOf(h)>=0?h:'home';current=v;
@@ -1431,8 +1433,8 @@ html.nosc,html.nosc body{overflow:hidden;height:100%}
   // ---------- 02 experimento: señuelo → hackeo → UPSSS → explicación ----------
   var $=function(id){return document.getElementById(id)};
   var bait=$('bait'),debrief=$('debrief'),bIris=$('bIris'),bx=null,bW=0,bFib=[],bOn=false;
-  function seenGet(){try{return sessionStorage.getItem('irida-visto')==='1'}catch(e){return false}}
-  function seenSet(v){try{v?sessionStorage.setItem('irida-visto','1'):sessionStorage.removeItem('irida-visto')}catch(e){}}
+  function seenGet(){if(EMB)return false;try{return sessionStorage.getItem('irida-visto')==='1'}catch(e){return false}}
+  function seenSet(v){if(EMB)return;try{v?sessionStorage.setItem('irida-visto','1'):sessionStorage.removeItem('irida-visto')}catch(e){}}
   function bSetup(){var r=bIris.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);bW=Math.max(200,r.width);bIris.width=bW*d;bIris.height=bW*d;bx=bIris.getContext('2d');bx.setTransform(d,0,0,d,0,0);
     var R=rng(7);bFib=[];for(var i=0;i<760;i++)bFib.push({a:R()*Math.PI*2,r1:.3+R()*.17,w:R()*1+.2,o:.08+R()*.5,bend:(R()-.5)*.35})}
   var bVis=true;if('IntersectionObserver' in window)new IntersectionObserver(function(es){bVis=es[0].isIntersecting},{rootMargin:'40px'}).observe(bIris);
