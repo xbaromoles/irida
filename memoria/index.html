@@ -38,12 +38,8 @@ p,li,dd{text-wrap:pretty}
 
 /* ---------- barra superior ---------- */
 .nav{position:fixed;z-index:50;top:0;left:0;right:0;height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 var(--gut);background:rgba(19,18,17,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .5s var(--ease),background .4s}
-.logo{display:flex;align-items:center;gap:10px;font-weight:500;font-size:17px;letter-spacing:.14em}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Archivo",var(--f);font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:800;font-size:17px;letter-spacing:.08em}
 .logo svg{width:30px;height:18px}
-.news{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500}
-.news .dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(252,0,0,.5);animation:ping 2.2s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 8px rgba(252,0,0,0)}100%{box-shadow:0 0 0 0 rgba(252,0,0,0)}}
-.news a{color:var(--red)}
 .links{display:flex;align-items:center;gap:26px;font-size:15px}
 .links>a:not(.pill){position:relative}
 .links>a:not(.pill)::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
@@ -468,13 +464,9 @@ figure[data-r].in img,.im[data-r].in img,.renders[data-r].in img{transform:none}
 .tl li h4{font-weight:500;font-size:18px}
 .tl li h4 small{display:block;font-weight:400;font-size:13px;color:var(--mut);margin-top:3px}
 .tl li p{font-size:16px;color:#c9c4ba}
-.renders{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;margin-top:20px}
+.renders{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:20px}
 .renders img{display:block;width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;background:#1d1c1a;border-radius:16px}
 .renders img:first-child{object-position:50% 78%}
-.obj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,70px);align-items:center;margin-top:clamp(40px,6vh,70px)}
-.obj .im{background:radial-gradient(70% 70% at 50% 55%,#2a2926,var(--card));padding:6%;border-radius:22px;overflow:hidden}
-.obj .im.ph{padding:0;background:none}
-.obj .im.ph img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
 .gal{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;margin-top:clamp(40px,6vh,70px);aspect-ratio:2.35/1}
 .gal figure{margin:0;overflow:hidden;border-radius:18px;background:#1d1c1a;min-height:0}
 .gal img{display:block;width:100%;height:100%;object-fit:cover}
@@ -482,11 +474,29 @@ figure[data-r].in img,.im[data-r].in img,.renders[data-r].in img{transform:none}
 .gal .g4{grid-column:2/4}
 .galn{margin-top:12px;font-size:13px;color:var(--mut)}
 @media (max-width:700px){.gal{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto;aspect-ratio:auto}.gal .g1,.gal .g4{grid-column:1/3;grid-row:auto}.gal figure{aspect-ratio:4/3}.gal .g1{aspect-ratio:3/2}}
-.obj dl{border-top:1px solid var(--line)}
-.obj dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:17px}
-.obj dt{color:var(--mut)}
-.obj .seq{margin-top:26px;font-size:20px;letter-spacing:-.01em}
-.obj .bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+/* resum final: fons fosc que canvia, la diadema en 3D a sobre */
+.f3{position:relative;height:270vh;background:#0b0b0a;color:#fff}
+.f3pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.f3bg{position:absolute;inset:0}
+.f3bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.3) saturate(.6);transform:scale(calc(1.06 + var(--p,0)*.08));will-change:transform,opacity}
+.f3bg .b2{opacity:var(--b,0)}
+.f3bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,10,.85) 0%,rgba(11,11,10,.35) 55%,rgba(11,11,10,.15)),linear-gradient(0deg,#0b0b0a,transparent 30%)}
+.f3m{position:absolute;top:0;right:0;width:58%;height:100%;opacity:var(--m,0);transform:translateY(calc((1 - var(--m,0))*60px)) scale(calc(.9 + var(--m,0)*.1));cursor:grab;touch-action:pan-y}
+.f3m:active{cursor:grabbing}
+.f3m canvas{display:block;width:100%;height:100%}
+.f3t{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;height:100%;max-width:min(560px,46%);padding:90px 0 40px var(--gut);pointer-events:none}
+.f3t>*{pointer-events:auto}
+.f3t h2{font-weight:300;font-size:clamp(40px,4.6vw,72px);line-height:1;letter-spacing:-.04em;text-wrap:balance}
+.f3s{margin-top:28px;opacity:var(--s,0);transform:translateY(calc((1 - var(--s,0))*26px))}
+.f3s p{font-size:clamp(16px,1.25vw,19px);line-height:1.55;color:#c9c4ba}
+.f3s p+p{margin-top:.9em}
+.f3s dl{margin-top:26px;border-top:1px solid rgba(255,255,255,.16)}
+.f3s dl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:16px}
+.f3s dt{color:#9a958c}
+.f3s dd{font-variant-numeric:tabular-nums}
+.f3s .seq{margin-top:20px;font-size:18px;color:#fff}
+@media (max-width:900px){.f3{height:240vh}.f3m{width:100%;height:46%;top:56px}.f3t{max-width:none;justify-content:flex-end;padding:0 var(--gut) 34px}.f3t h2{font-size:clamp(32px,8.6vw,44px)}.f3s{margin-top:16px}.f3s p:nth-child(2){display:none}.f3s dl{margin-top:16px}.f3s dl div{padding:8px 0;font-size:14px;grid-template-columns:90px minmax(0,1fr)}.f3bg::after{background:linear-gradient(0deg,#0b0b0a 8%,rgba(11,11,10,.55) 55%,rgba(11,11,10,.3))}}
+@media (prefers-reduced-motion:reduce){.f3{height:auto}.f3pin{position:relative;height:auto;min-height:100svh}.f3m{position:relative;width:100%;height:50vh}.f3t{height:auto}}
 
 /* ---------- 10 · final ---------- */
 .fin{background:var(--night);color:#fff;padding:clamp(120px,20vh,220px) var(--gut) 40px}
@@ -496,6 +506,8 @@ figure[data-r].in img,.im[data-r].in img,.renders[data-r].in img{transform:none}
 .foot h5{font-weight:400;color:rgba(255,255,255,.5);font-size:14px;margin-bottom:10px}
 .foot a{display:block;padding:3px 0;color:rgba(255,255,255,.88)}
 .foot a:hover{color:#fff}
+.foot a.logo{display:inline-flex;gap:16px;font-size:20px}
+.foot .logo svg{width:34px;height:20px}
 .foot small{display:block;color:rgba(255,255,255,.5);margin-top:10px;line-height:1.5}
 
 /* ---------- l'«error» quan demanes una prova ---------- */
@@ -652,7 +664,7 @@ html.hz-on .mtx>*{opacity:0}
 
 /* ---------- mòbil ---------- */
 @media (max-width:900px){
-  .news,.links>a:not(.pill),.pill.soft{display:none}
+  .links>a:not(.pill),.pill.soft{display:none}
   .pill{height:40px;padding:0 18px;font-size:14px}
   .steps .stk{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;justify-items:center;text-align:center;gap:16px;padding-top:86px}
   .sw{width:100%;font-size:52px}.sw span{left:50%;transform:translate(-50%,40%)}.sw span.on{transform:translate(-50%,0)}.sw span.out{transform:translate(-50%,-40%)}
@@ -670,7 +682,7 @@ html.hz-on .mtx>*{opacity:0}
   .refs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tl li{grid-template-columns:44px minmax(0,1fr)}.tl li p{grid-column:2}
-  .renders{grid-template-columns:1fr 1fr}.renders img:first-child{grid-column:1/-1}
+  .renders{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.renders img:first-child{grid-column:1/-1}
   .foot{grid-template-columns:1fr 1fr}
   .noct .ph img{object-position:58% 30%}
 }
@@ -684,7 +696,6 @@ html.hz-on .mtx>*{opacity:0}
 
 <nav class="nav" id="nav" aria-label="Principal">
   <a class="logo" href="#top" aria-label="IRIDA, inici"><svg viewBox="0 0 30 18" aria-hidden="true"><path d="M1 9C6 2 24 2 29 9C24 16 6 16 1 9Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="15" cy="9" r="3.6" fill="currentColor"/></svg>IRIDA</a>
-  <p class="news"><i class="dot" aria-hidden="true"></i>Programa pilot 2027 <a href="#prova">Sol·licitar →</a></p>
   <div class="links">
     <a href="#steps">Com funciona</a>
     <a href="#spec">Especificacions</a>
@@ -983,20 +994,23 @@ html.hz-on .mtx>*{opacity:0}
   <div class="renders" data-r><img src="img/foto-planta.jpg" alt="La diadema IRIDA sencera, vista des de dalt" loading="lazy"><img src="img/foto-placa.jpg" alt="Detall del lateral de la diadema, amb l'electrònica" loading="lazy"><img src="img/foto-esp32.jpg" alt="La placa ESP32-CAM, la càmera que porta la diadema, a la mà" loading="lazy"></div>
 </section>
 
-<section class="ex pro" id="objecte">
-  <div class="hdr">
-    <div><h2 data-r>Una diadema amb una càmera al front.</h2></div>
-  </div>
-  <div class="obj">
-    <div class="im ph" data-r><img src="img/foto-cables.jpg" alt="El prototip d'IRIDA amb els cables connectats" loading="lazy"></div>
-    <div data-r style="--i:1">
-      <dl>
-        <div><dt>Mides</dt><dd>180 × 90 × 176 mm</dd></div>
-        <div><dt>Càmera</dt><dd>ESP32-CAM · 3 MP</dd></div>
-        <div><dt>Material</dt><dd>Resina impresa en 3D</dd></div>
-        <div><dt>Resultat</dt><dd>Un informe al mòbil</dd></div>
-      </dl>
-      <p class="seq">Mira → Prem → Llegeix → Conclou</p>
+<section class="f3 pro" id="objecte">
+  <div class="f3pin">
+    <div class="f3bg" aria-hidden="true"><img class="b1" src="img/foto-cables.jpg" alt="" loading="lazy"><img class="b2" id="f3b2" src="img/foto-banya.jpg" alt="" loading="lazy"></div>
+    <div class="f3m" id="f3m"><canvas id="f3c" aria-label="La diadema IRIDA en 3D. Arrossega per girar-la." role="img"></canvas></div>
+    <div class="f3t">
+      <h2 data-r>Una diadema amb una càmera al front.</h2>
+      <div class="f3s" id="f3s">
+        <p>Una peça 3D de resina, una càmera ESP32-CAM i una aplicació al mòbil. Mira, fa la foto, llegeix l'ull i dona un veredicte.</p>
+        <p>En un sol objecte hi cap tot el que hem après: que la tecnologia que llegeix el cos ja és a l'abast de qualsevol, i que hauríem de decidir què en fem abans que decideixi per nosaltres.</p>
+        <dl>
+          <div><dt>Mides</dt><dd>180 × 90 × 176 mm</dd></div>
+          <div><dt>Càmera</dt><dd>ESP32-CAM · 3 MP</dd></div>
+          <div><dt>Material</dt><dd>Resina impresa en 3D</dd></div>
+          <div><dt>Resultat</dt><dd>Un informe al mòbil</dd></div>
+        </dl>
+        <p class="seq">Mira → Prem → Llegeix → Conclou</p>
+      </div>
     </div>
   </div>
 </section>
@@ -1005,7 +1019,7 @@ html.hz-on .mtx>*{opacity:0}
   <h2 data-r>Un futur<br>que no volem.</h2>
   <p data-r style="--i:1">Potser hauríem de començar a preguntar-nos què estem entregant a la tecnologia, abans de permetre que sigui ella qui decideixi qui som.</p>
   <footer class="foot">
-    <div><a class="logo" href="#top" style="color:#fff"><svg viewBox="0 0 30 18" aria-hidden="true"><path d="M1 9C6 2 24 2 29 9C24 16 6 16 1 9Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="15" cy="9" r="3.6" fill="currentColor"/></svg>IRIDA</a><small>Projecte de disseny especulatiu.<br>Elisava · Diseño de Producto · DATA · 2026</small></div>
+    <div><a class="logo" href="#top" style="color:#fff"><svg viewBox="0 0 30 18" aria-hidden="true"><path d="M1 9C6 2 24 2 29 9C24 16 6 16 1 9Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="15" cy="9" r="3.6" fill="currentColor"/></svg>IRIDA</a><small>Projecte de disseny especulatiu.<br>Elisava · Disseny de Producte · DATA · 2026</small></div>
     <div><h5>Explicació</h5><a href="#perque">La pregunta</a><a href="#real">La diadema</a><a href="#investigacio">La investigació</a><a href="#camp">L'experiment</a><a href="#proces">Procés</a></div>
     <div><h5>Equip</h5><span style="display:block;padding:3px 0">Xavi Baró</span><span style="display:block;padding:3px 0">Nil Solà</span></div>
   </footer>
@@ -1121,7 +1135,33 @@ const clothG=new THREE.Group();clothG.add(cloth);clothG.rotation.set(.1,0,-.12);
 
 const buf=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
 const L=new GLTFLoader(),done=g=>{const m=g.scene;m.traverse(o=>{if(o.isMesh)o.material.side=THREE.DoubleSide});
-  const bb=new THREE.Box3().setFromObject(m),c=bb.getCenter(new THREE.Vector3());m.traverse(o=>{if(o.isMesh)mats.push(o.material)});m.position.sub(c);size=bb.getSize(new THREE.Vector3()).length();spin.add(m);fit()};
+  const bb=new THREE.Box3().setFromObject(m),c=bb.getCenter(new THREE.Vector3());m.traverse(o=>{if(o.isMesh)mats.push(o.material)});m.position.sub(c);size=bb.getSize(new THREE.Vector3()).length();f3add(m);spin.add(m);fit()};
+/* resum final: la mateixa diadema, sola, girant a poc a poc */
+const f3c=document.getElementById('f3c'),f3m=document.getElementById('f3m');let f3add=()=>{};
+if(f3c){const R2=new THREE.WebGLRenderer({canvas:f3c,antialias:true,alpha:true});
+  R2.setPixelRatio(Math.min(devicePixelRatio,2));R2.toneMapping=THREE.ACESFilmicToneMapping;R2.toneMappingExposure=.9;
+  const s2=new THREE.Scene();s2.environment=new THREE.PMREMGenerator(R2).fromScene(new RoomEnvironment(),.04).texture;
+  const k2=new THREE.DirectionalLight(0xfff4e6,1.6);k2.position.set(-200,300,260);s2.add(k2);
+  const r2=new THREE.DirectionalLight(0xffd9c2,.7);r2.position.set(260,80,-220);s2.add(r2);
+  const c2=new THREE.PerspectiveCamera(28,1,1,10000),g2=new THREE.Group();s2.add(g2);let sz=270;
+  const fit2=()=>{const w=f3m.clientWidth,h=f3m.clientHeight;if(!w||!h)return;R2.setSize(w,h,false);c2.aspect=w/h;
+    const tf=Math.tan(THREE.MathUtils.degToRad(c2.fov/2)),d=c2.aspect<1?sz*1.15/2/tf/c2.aspect:sz*1.45/2/tf;
+    c2.position.set(0,d*.22,d);c2.lookAt(0,0,0);c2.updateProjectionMatrix()};
+  new ResizeObserver(fit2).observe(f3m);
+  f3add=m=>{const cl=m.clone(true);cl.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.transparent=false;o.material.opacity=1}});
+    sz=new THREE.Box3().setFromObject(cl).getSize(new THREE.Vector3()).length();g2.add(cl);fit2()};
+  let a=0,va=0,dn=null,on2=false,t2=performance.now();
+  f3m.addEventListener('pointerdown',e=>{dn=e.clientX;va=0;f3m.setPointerCapture(e.pointerId)});
+  f3m.addEventListener('pointermove',e=>{if(dn==null)return;const dx=e.clientX-dn;dn=e.clientX;a+=dx*.011;va=dx*.011});
+  const up2=()=>{dn=null};f3m.addEventListener('pointerup',up2);f3m.addEventListener('pointercancel',up2);
+  new IntersectionObserver(es=>{on2=es[0].isIntersecting},{threshold:0}).observe(f3m);
+  (function loop2(t){requestAnimationFrame(loop2);const dt=Math.min(.05,(t-t2)/1000);t2=t;if(!on2||!g2.children.length)return;
+    if(dn==null){a+=va;va*=.94;if(!RM)a+=dt*.35}
+    const p=window.F3P||0;
+    g2.rotation.set(.18+(RM?0:Math.sin(t/1700)*.05),a+p*1.4,RM?0:Math.sin(t/2100)*.04);
+    g2.position.y=RM?0:Math.sin(t/1300)*sz*.02;
+    R2.render(s2,c2)})(t2)}
+
 window.DIADEMA_B64?L.parse(buf(window.DIADEMA_B64),'',done):L.load('../diadema3d/diadema.glb',done);
 let visW=600,d=1000;
 function fit(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;
@@ -1210,6 +1250,14 @@ $$('[data-r],#hot').forEach(el=>{
 const gt=$('#girTxt');
 (function split(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))f.append(t);else{const s=document.createElement('span');s.className='w';s.textContent=t;f.append(s)}});c.replaceWith(f)}else split(c)})})(gt);
 const gw=[...gt.querySelectorAll('.w')];
+
+/* resum final: el fons canvia, la diadema apareix i després el resum */
+(()=>{const f=$('#objecte');if(!f)return;const set=(k,v)=>f.style.setProperty(k,v.toFixed(3));
+  const ss=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
+  if(RM){set('--b',0);set('--m',1);set('--s',1);return}
+  const go=()=>{const r=f.getBoundingClientRect(),H=innerHeight;if(r.bottom<0||r.top>H)return;
+    const p=clamp(-r.top/Math.max(1,r.height-H));set('--p',p);set('--b',ss(.3,.75,p));set('--m',ss(.06,.4,p));set('--s',ss(.32,.62,p));window.F3P=p};
+  addEventListener('scroll',go,{passive:true});addEventListener('resize',go);go()})();
 
 /* «Provar l'experiment»: s'obre aquí mateix, en una finestra */
 (()=>{const btn=$('#xTry'),mod=$('#xmod'),fr=$('#xmIf');if(!btn||!mod)return;let last=null,tm=null;
