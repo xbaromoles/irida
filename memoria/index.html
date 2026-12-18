@@ -290,6 +290,14 @@ figure[data-r].in img,.im[data-r].in img,.renders[data-r].in img{transform:none}
 .final{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:100px var(--gut) 60px;text-align:center;transform-origin:50% 35%;will-change:transform,opacity}
 .gir,.ex,.fin{position:relative;z-index:2}
 .ex{background:var(--cream)}
+/* dues famílies de color: l'estudi en negre, el procés en gris */
+.ex.est,.part.est{background:#050505}
+.ex.pro,.part.pro{background:#262522}
+.part{position:relative;z-index:2;padding:clamp(130px,20vh,220px) var(--gut) 0}
+.part h2{font-weight:300;font-size:clamp(96px,16vw,250px);letter-spacing:-.065em;line-height:.85}
+.part p{margin-top:26px;max-width:42ch;font-size:clamp(18px,1.5vw,22px);line-height:1.4;color:var(--mut)}
+.part+.ex{border-top:0}
+.ex.pro{--line:rgba(236,232,223,.16)}
 .final h2{font-size:clamp(46px,6.2vw,96px);max-width:14ch;margin:0 auto}
 .final .bt{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:40px}
 .final .fine{margin-top:22px;color:var(--mut);font-size:15px}
@@ -590,6 +598,8 @@ html.hz-on .mtx>*{opacity:0}
   <div class="links">
     <a href="#com">Com funciona</a>
     <a href="#spec">Especificacions</a>
+    <a href="#estudi">Estudi</a>
+    <a href="#proc">Procés</a>
     <button class="pill dark cta" type="button">Sol·licitar prova</button>
   </div>
 </nav>
@@ -759,7 +769,12 @@ html.hz-on .mtx>*{opacity:0}
 </section>
 
 <!-- ======================= L'EXPLICACIÓ ======================= -->
-<section class="ex" id="perque">
+<header class="part est" id="estudi">
+  <h2 data-r>Estudi</h2>
+  <p data-r style="--i:1">El que hi ha darrere de l'anunci: la pregunta, la diadema, la investigació i l'experiment.</p>
+</header>
+
+<section class="ex est" id="perque">
   <div class="hdr">
     <div>
       <h2 data-r>I si la tecnologia deixés de ser una ajuda per ser qui decideix?</h2>
@@ -774,7 +789,7 @@ html.hz-on .mtx>*{opacity:0}
   <p class="quote" data-r>Allò que prometia protegir-nos acaba <em>controlant-nos.</em></p>
 </section>
 
-<section class="ex" id="real">
+<section class="ex est" id="real">
   <div class="hdr">
     <div><h2 data-r>Què és la diadema.</h2>
     <p class="lead" data-r style="--i:1">Un prototip que funciona, dissenyat i construït per nosaltres: una sola peça impresa en 3D que fa una foto de l'ull i, en pocs segons, posa un informe a la mà de l'agent.</p></div>
@@ -786,7 +801,7 @@ html.hz-on .mtx>*{opacity:0}
   <p class="note" data-r>I les dues puntes? Són unes banyes. Un objecte que es ven com a protecció porta, ben visible, la forma del diable. La ironia és a la vista de tothom; només cal mirar-la.</p>
 </section>
 
-<section class="ex" id="investigacio">
+<section class="ex est" id="investigacio">
   <div class="hdr">
     <div><h2 data-r>Un ull diu qui ets, com estàs i què mires.</h2>
     <p class="lead" data-r style="--i:1">Abans de dissenyar res vam investigar què es pot saber d'una persona mirant-li els ulls, qui ho fa ja avui i què en diu la llei. Aquí en tens el més important.</p></div>
@@ -847,7 +862,7 @@ html.hz-on .mtx>*{opacity:0}
   </ol>
 </section>
 
-<section class="ex" id="camp">
+<section class="ex est" id="camp">
   <div class="hdr">
     <div><h2 data-r>«Gràcies pel teu ull», el nostre experiment.</h2>
     <p class="lead" data-r style="--i:1">Abans de la diadema vam voler comprovar una cosa de prop: si la gent entrega l'ull a canvi de molt poc. Vam fer una web que semblava un servei real i prometia un informe gratuït del teu iris.</p></div>
@@ -875,7 +890,12 @@ html.hz-on .mtx>*{opacity:0}
   </ul>
 </section>
 
-<section class="ex" id="proces">
+<header class="part pro" id="proc">
+  <h2 data-r>Procés</h2>
+  <p data-r style="--i:1">Com vam passar de la pregunta a l'objecte, fase per fase.</p>
+</header>
+
+<section class="ex pro" id="proces">
   <div class="hdr">
     <div><h2 data-r>De la pregunta a l'objecte.</h2></div>
   </div>
@@ -889,7 +909,7 @@ html.hz-on .mtx>*{opacity:0}
   <div class="renders" data-r><img src="img/tres.jpg" alt="Render de la diadema en tres quarts" loading="lazy"><img src="img/front.jpg" alt="Render frontal" loading="lazy"><img src="img/top.jpg" alt="Render des de dalt" loading="lazy"></div>
 </section>
 
-<section class="ex" id="objecte">
+<section class="ex pro" id="objecte">
   <div class="hdr">
     <div><h2 data-r>Una diadema amb una càmera al front.</h2></div>
   </div>
@@ -1253,7 +1273,7 @@ function boom(){if(fired)return;fired=true;T.forEach(clearTimeout);T=[];
   at(()=>{E.classList.add('s4');$('#errGo').focus({preventScroll:true})},4400)}
 function hideAll(){E.hidden=true;E.className='err';S.hidden=true;S.className='shop'}
 function closeAll(go){T.forEach(clearTimeout);T=[];fired=true;
-  if(go){jump($('#perque'),()=>{hideAll();lock(false)});return}
+  if(go){jump($('#estudi'),()=>{hideAll();lock(false)});return}
   E.classList.remove('open');S.classList.remove('open');lock(false);
   setTimeout(hideAll,900);opener&&opener.focus({preventScroll:true})}
 /* configurador: es pot tocar, però qualsevol toc acaba en l'error */
