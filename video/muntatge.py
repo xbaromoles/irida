@@ -70,21 +70,21 @@ def pla(name, dur, src=None, x=0.0, **kw):
     PLANS.append(dict(name=name, dur=dur, src=src, x=x, t0=t0, **kw))
 
 
-pla("any", 2.2, bg=BLACK)
-pla("multitud", 8.0, src=(3.2, 11.2), x=0.8, z=(1.0, 1.08), c=(960, 560))
-pla("noia_a", 3.0, src=(12.4, 15.4), x=0.6, z=(1.0, 1.03), c=(960, 540))
-pla("noia_b", 4.0, src=(17.0, 21.0), z=(1.55, 1.62), c=(965, 470))
-pla("noia_c", 5.0, src=(21.6, 26.6), z=(1.08, 1.16), c=(940, 540))
+pla("any", 2.0, bg=BLACK)
+pla("multitud", 8.4, src=(3.1, 11.5), x=0.8, z=(1.0, 1.10), c=(960, 560))
+pla("noia_a", 5.1, src=(11.9, 17.0), x=0.6, z=(1.0, 1.08), c=(960, 520))
+pla("ull_a", 6.5, src=(41.1, 47.6), x=0.6, z=(1.25, 1.45), c=(1330, 420))
+pla("ull_b", 6.5, src=(50.0, 56.5), x=0.4, z=(1.6, 1.95), c=(1310, 395))
 pla("diadema", 5.6, src=(28.4, 34.0), z=(1.0, 1.0), c=(960, 540))
-pla("camera", 4.4, src=(34.0, 38.4), x=0.5, z=(1.05, 1.15), c=(620, 640))
-pla("ull_a", 1.6, src=(44.0, 45.6), x=0.5, z=(1.3, 1.36), c=(1330, 420))
-pla("ull_b", 0.9, src=(46.6, 47.5), x=0.3, z=(1.7, 1.75), c=(1330, 400))
-pla("ull_c", 1.0, src=(55.4, 56.4), x=0.3, z=(1.9, 2.0), c=(1310, 390))
-pla("mobil", 8.2, src=(58.2, 66.4), z=(1.0, 2.3), c=(990, 520), zt=(2.4, 8.2))
-pla("veredicte", 4.6, x=0.6, bg=BLACK)
-pla("banyes", 5.7, src=(69.6, 75.3), z=(1.0, 1.12), c=(960, 600))
-pla("lema", 3.6, x=0.6, bg=CARD)
-pla("final", 4.4, x=0.5, bg=CARD)
+pla("camera", 6.8, src=(34.0, 40.8), x=0.5, z=(1.05, 1.12), c=(620, 640))
+pla("banyes", 5.7, src=(69.6, 75.3), x=0.5, z=(1.0, 1.14), c=(960, 600))
+pla("noia_b", 4.4, src=(17.0, 21.4), z=(1.55, 1.65), c=(965, 470))
+pla("noia_c", 5.2, src=(21.4, 26.6), z=(1.08, 1.18), c=(940, 540))
+pla("mobil", 8.6, src=(58.0, 66.6), z=(1.0, 2.3), c=(990, 520), zt=(3.4, 8.6))
+pla("veredicte", 4.4, x=0.4, bg=BLACK)
+pla("multitud2", 8.2, src=(3.3, 11.5), x=0.5, z=(1.25, 1.45), c=(1000, 520))
+pla("lema", 3.8, x=0.6, bg=CARD)
+pla("final", 4.2, x=0.5, bg=CARD)
 
 TOTAL = PLANS[-1]["t0"] + PLANS[-1]["dur"]
 
@@ -92,6 +92,22 @@ TOTAL = PLANS[-1]["t0"] + PLANS[-1]["dur"]
 def t_de(name):
     return next(p["t0"] for p in PLANS if p["name"] == name)
 
+
+# On entra cada frase de la veu (guio.py), en segons del vídeo.
+VEU = {
+    "v1": t_de("multitud") + 0.4,
+    "v2": t_de("noia_a") - 0.3,
+    "v3": t_de("noia_a") + 3.3,
+    "v4": t_de("ull_b") + 1.9,
+    "v5": t_de("diadema") + 0.7,
+    "v6": t_de("camera") + 2.7,
+    "v7": t_de("noia_b") + 0.4,
+    "v8": t_de("mobil") + 0.6,
+    "v9": t_de("mobil") + 4.6,
+    "v10": t_de("veredicte") + 0.6,
+    "v11": t_de("multitud2") + 1.0,
+    "v12": t_de("multitud2") + 6.5,
+}
 
 # ------------------------------------------------------------------ text
 _fc = {}
@@ -254,7 +270,9 @@ class Seguidor:
                 self.nid += 1
                 self.tracks[self.nid] = dict(x=d[0], y=d[1], s=max(d[2], d[3]), age=0, miss=0)
 
-    def dibuixa(self, img, quota, marca):
+    def dibuixa(self, img, quota, marca, tots=0.0):
+        """quota: part de la gent marcada (0..1). marca: una persona en vermell.
+        tots: part de la gent que passa a vermell (0..1)."""
         d = ImageDraw.Draw(img, "RGBA")
         f = font(F_MONO, 15)
         if marca and self.marcat not in self.tracks:
@@ -264,10 +282,12 @@ class Seguidor:
         for tid, t in self.tracks.items():
             if t["age"] < 4 or t["y"] < BAR + 30 or t["y"] > H - BAR - 30:
                 continue
-            red = marca and tid == self.marcat
-            if not red and ((tid * 2654435761) % 1000) / 1000 > quota:
+            h = ((tid * 2654435761) % 1000) / 1000
+            if h > quota and not (marca and tid == self.marcat):
                 continue
-            s = max(44, t["s"] + 22) * (1.5 if red else 1)
+            red = (marca and tid == self.marcat) or (((tid * 40503) % 997) / 997 < tots)
+            gran = marca and tid == self.marcat
+            s = max(44, t["s"] + 22) * (1.5 if gran else 1)
             x0, y0 = t["x"] - s / 2, t["y"] - s / 2
             col = RED + (255,) if red else (20, 20, 20, 170)
             L = s * 0.28
@@ -275,21 +295,16 @@ class Seguidor:
                                    (x0 + s, y0 + s, -1, -1)]:
                 d.line([(x, y), (x + sx * L, y)], fill=col, width=3 if red else 2)
                 d.line([(x, y), (x, y + sy * L)], fill=col, width=3 if red else 2)
-            if red:
+            if gran:
                 fr = font(F_MONO, 20)
-                tw = fr.getlength("SUBJECTE #0417")
+                tw = fr.getlength("SUJETO #0417")
                 d.rectangle([x0, y0 - 34, x0 + tw + 16, y0 - 4], fill=RED + (255,))
-                d.text((x0 + 8, y0 - 31), "SUBJECTE #0417", font=fr, fill=(255, 255, 255, 255))
+                d.text((x0 + 8, y0 - 31), "SUJETO #0417", font=fr, fill=(255, 255, 255, 255))
             else:
                 d.text((x0, y0 - 20), f"{(tid * 37) % 9000 + 1000}", font=f, fill=col)
 
 
 # ------------------------------------------------------------------ grafisme de cada pla
-ESTATS = [("Cooperatiu", 87), ("Distret", 82), ("Esgotat", 85), ("Desconfiat", 70),
-          ("Nerviós", 76), ("Evasiu", 67), ("Desorientat", 61), ("Hipervigilant", 59),
-          ("Irritat", 72), ("Amenaça potencial", 41)]
-
-
 def interp(a, b, u):
     return (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)
 
@@ -310,123 +325,150 @@ def retol(img, anchor, label, sub, lx, ly, p, side="l"):
         u2 = ease_out((p - 0.45) / 0.5)
         hx = lx + (300 if side == "l" else -300) * u2
         d.line([(lx, ly), (hx, ly)], fill=PAPER + (int(a * 0.8),), width=2)
-        x = lx if side == "l" else lx
         anc = "l" if side == "l" else "r"
-        posa(img, mono(label, 24, PAPER, 3), x, ly - 40, u2, u2, anc)
-        posa(img, mono(sub, 20, (170, 170, 165), 2), x, ly + 12, u2 * 0.9, u2, anc)
+        posa(img, mono(label, 24, PAPER, 3), lx, ly - 40, u2, u2, anc)
+        posa(img, mono(sub, 20, (170, 170, 165), 2), lx, ly + 12, u2 * 0.9, u2, anc)
+
+
+def v(k):
+    return VEU[k]
+
+
+# Estats que mostra la interfície sobre la noia: (segons des de l'inici de noia_b, estat, confiança)
+def _horari_estats():
+    b = t_de("noia_b")
+    c = t_de("noia_c")
+    h = [(v("v7") + 0.5 - b, "Nervioso", 76), (v("v7") + 2.4 - b, "Agotado", 85),
+         (v("v7") + 4.2 - b, "Hipervigilante", 59)]
+    for i, (e, conf) in enumerate([("Desconfiado", 70), ("Evasivo", 67), ("Desorientado", 61),
+                                   ("Irritado", 72)]):
+        h.append((c - b + 1.4 + i * 0.28, e, conf))
+    h.append((c - b + 1.4 + 4 * 0.28, "Amenaza potencial", 41))
+    return h
+
+
+ESTATS = _horari_estats()
 
 
 def grafisme(img, p, lt, estat):
     n = p["name"]
+    t = p["t0"] + lt
     if n == "any":
-        titol(img, [bold("2056", 150, PAPER, 2)], W / 2, H / 2 - 95, lt, 0.35, 2.6, 0, anchor="c")
+        titol(img, [bold("2056", 150, PAPER, 2)], W / 2, H / 2 - 95, lt, 0.35, 2.4, 0, anchor="c")
 
     elif n == "multitud":
         seg = estat["seg"]
-        quota = ease_io((lt - 1.2) / 4.0)
-        seg.dibuixa(img, quota, marca=lt > 6.0)
-        titol(img, [bold("Un futur policial.", 84, INK, -1)], 110, 735, lt, 0.9, 5.6, 0)
-        titol(img, [mono("FORCES DE SEGURETAT + INTEL·LIGÈNCIA ARTIFICIAL", 22, INK, 3)],
-              114, 840, lt, 1.3, 5.6, 0)
+        seg.dibuixa(img, ease_io((lt - 1.0) / 4.0), marca=lt > 5.8)
 
-    elif n in ("noia_a", "noia_b", "noia_c"):
-        g = p["t0"] + lt - t_de("noia_a")          # temps del bloc de la noia
-        a = ease_out((g - 0.8) / 0.4)
+    elif n == "multitud2":
+        seg = estat["seg"]
+        seg.dibuixa(img, ease_io((lt - 0.2) / 2.5), marca=False, tots=ease_io((lt - 1.5) / 4.5))
+
+    elif n in ("noia_b", "noia_c"):
+        g = t - t_de("noia_b")
+        a = ease_out((g - 0.1) / 0.4)
+        col_hud = INK
         posa(img, bold("IRIDA", 26, INK, 4), 110, BAR + 46, a, 1)
+        posa(img, mono("SUJETO #0417 · LECTURA EN CURSO", 20, INK, 2), 110, BAR + 84, a, 1)
         blink = 1.0 if int(g * 3) % 2 == 0 else 0.3
-        posa(img, mono("SUBJECTE #0417 · LECTURA EN CURS", 20, INK, 2), 110, BAR + 84, a, 1)
         posa(img, mono("● REC", 20, RED, 2), W - 110, BAR + 46, a * blink, 1, "r")
-        # deu estats que van passant fins a «Amenaça potencial»
-        g0 = t_de("noia_b") - t_de("noia_a") + 0.3
-        if g > g0:
-            k = int((g - g0) / 0.72)
-            final = k >= len(ESTATS) - 1
-            nom, conf = ESTATS[min(k, len(ESTATS) - 1)]
-            col = RED if final else INK
-            y = H - BAR - 190
-            ae = ease_out((g - g0) / 0.3)
-            posa(img, mono("ESTAT DETECTAT", 20, col, 3), 110, y, ae, 1)
-            posa(img, bold(nom, 72, col, -1), 106, y + 26, ae, 1)
-            posa(img, mono(f"CONFIANÇA DE LA IA  {conf} %", 20, col, 2), 110, y + 118, ae, 1)
+        act = [e for e in ESTATS if e[0] <= g]
+        y = H - BAR - 190
+        if not act:
+            dots = "." * (1 + int(g * 3) % 3)
+            posa(img, mono("ANALIZANDO LA MIRADA" + dots, 22, INK, 3), 110, y + 60, a, 1)
+        else:
+            t_e, nom, conf = act[-1]
+            final = nom == "Amenaza potencial"
+            col = RED if final else col_hud
+            ae = ease_out((g - t_e) / 0.18)
+            posa(img, mono("ESTADO DETECTADO", 20, col, 3), 110, y, 1, 1)
+            posa(img, bold(nom, 72, col, -1), 106, y + 26, ae, ae)
+            posa(img, mono(f"CONFIANZA DE LA IA  {conf} %", 20, col, 2), 110, y + 118, 1, 1)
             d = ImageDraw.Draw(img, "RGBA")
             d.rectangle([110, y + 152, 110 + 360, y + 156], fill=col + (60,))
-            d.rectangle([110, y + 152, 110 + 360 * conf / 100, y + 156], fill=col + (255,))
+            d.rectangle([110, y + 152, 110 + 360 * conf / 100 * ae, y + 156], fill=col + (255,))
         if n == "noia_b":
             d = ImageDraw.Draw(img, "RGBA")
             ab = int(255 * ease_out((lt - 0.2) / 0.3))
             x0, y0, x1, y1 = 640, 160, 1300, 940
             L = 60
-            for (x, y, sx, sy) in [(x0, y0, 1, 1), (x1, y0, -1, 1), (x0, y1, 1, -1), (x1, y1, -1, -1)]:
-                d.line([(x, y), (x + sx * L, y)], fill=RED + (ab,), width=3)
-                d.line([(x, y), (x, y + sy * L)], fill=RED + (ab,), width=3)
+            for (x, yy, sx, sy) in [(x0, y0, 1, 1), (x1, y0, -1, 1), (x0, y1, 1, -1), (x1, y1, -1, -1)]:
+                d.line([(x, yy), (x + sx * L, yy)], fill=RED + (ab,), width=3)
+                d.line([(x, yy), (x, yy + sy * L)], fill=RED + (ab,), width=3)
+
+    elif n in ("ull_a", "ull_b"):
+        g = t - t_de("ull_a")
+        a = ease_out((g - 0.6) / 0.4)
+        k = ease_io((g - 1.0) / 9.0)
+        posa(img, mono(f"PUPILA     {3.0 + 1.6 * k:.1f} mm".replace(".", ","), 22, PAPER, 3),
+             W - 110, BAR + 50, a, 1, "r")
+        posa(img, mono(f"DILATACIÓN +{int(53 * k)} %", 22, PAPER, 3), W - 110, BAR + 86, a, 1,
+             "r")
+        am = ease_out((t - (v("v4") + 2.4)) / 0.3)
+        dots = "." * (1 + int(t * 3) % 3)
+        posa(img, mono("MIRADA     ANALIZANDO" + dots, 22, RED, 3), W - 110, BAR + 122, am, 1,
+             "r")
 
     elif n == "diadema":
         u = clamp(lt / p["dur"])
-        titol(img, [bold("IRIDA", 150, PAPER, 26)], W - 110, H - BAR - 300, lt, 0.5, 2.9, 0,
-              anchor="r")
-        titol(img, [mono("SISTEMA DE LECTURA OCULAR", 22, PAPER, 4)], W - 114, H - BAR - 120,
-              lt, 0.9, 2.9, 0, anchor="r")
-        # punts de la diadema (la càmera es mou una mica: interpolem)
         forat = interp((560, 680), (430, 712), u)
         banya = interp((982, 205), (905, 180), u)
         cinta = interp((1590, 560), (1545, 600), u)
         out = 1 - ease_in((lt - (p["dur"] - 0.4)) / 0.4)
-        retol(img, forat, "CÀMERA · 3 MP", "A L'ALÇADA DE LA MIRADA", 180, 930,
-              clamp((lt - 3.0) / 1.0) * out)
-        retol(img, banya, "DUES BANYES", "UNA IRONIA INTENCIONADA", 1250, 150,
-              clamp((lt - 3.25) / 1.0) * out)
-        retol(img, cinta, "PLA GRIS · CINTA ELÀSTICA", "180 × 90 × 176 mm", 1810, 880,
-              clamp((lt - 3.5) / 1.0) * out, side="r")
+        k0 = v("v5") - p["t0"] + 2.0
+        retol(img, forat, "CÁMARA · 3 MP", "A LA ALTURA DE LA MIRADA", 180, 930,
+              clamp((lt - k0) / 1.0) * out)
+        retol(img, banya, "DOS CUERNOS", "UNA IRONÍA INTENCIONADA", 1250, 150,
+              clamp((lt - k0 - 0.3) / 1.0) * out)
+        retol(img, cinta, "PLA GRIS · CINTA ELÁSTICA", "180 × 90 × 176 mm", 1810, 880,
+              clamp((lt - k0 - 0.6) / 1.0) * out, side="r")
 
     elif n == "camera":
-        titol(img, [bold("Una càmera al front.", 84, PAPER, -1)], 110, H - BAR - 210, lt, 0.6,
-              p["dur"], 0)
-        titol(img, [mono("ESP32-CAM · OV3660", 22, PAPER, 4)], 114, H - BAR - 100, lt, 0.9,
-              p["dur"], 0)
-
-    elif n in ("ull_a", "ull_b", "ull_c"):
-        g = p["t0"] + lt - t_de("ull_a")
-        a = ease_out((g - 0.3) / 0.4)
-        titol(img, [bold("Llegeix els teus ulls.", 84, PAPER, -1)], 110, H - BAR - 210, g, 0.35,
-              9, 0)
-        k = ease_io((g - 0.4) / 2.4)
-        posa(img, mono(f"PUPIL·LA   {3.0 + 1.6 * k:.1f} mm".replace(".", ","), 22, PAPER, 3),
-             W - 110, BAR + 50, a, 1, "r")
-        posa(img, mono(f"DILATACIÓ  +{int(53 * k)} %", 22, PAPER, 3), W - 110, BAR + 86, a, 1, "r")
-        posa(img, mono("MIRADA     ESQUIVA", 22, RED, 3), W - 110, BAR + 122,
-             a * ease_out((g - 1.6) / 0.3), 1, "r")
-
-    elif n == "mobil":
-        titol(img, [bold("Un veredicte", 84, PAPER, -1), bold("al mòbil.", 84, PAPER, -1)],
-              110, BAR + 60, lt, 0.5, 3.2, 92, stagger=0.15)
-        titol(img, [mono("DE LA MIRADA A L'INFORME:", 22, PAPER, 3),
-                    mono("MENYS DE 10 s", 22, PAPER, 3)], 114, BAR + 270, lt, 0.8, 3.2, 34)
-
-    elif n == "veredicte":
-        titol(img, [bold("El veredicte més greu", 84, PAPER, -1),
-                    bold("és el que té menys confiança.", 84, PAPER, -1)],
-              W / 2, H / 2 - 130, lt, 0.5, p["dur"] - 0.2, 100, stagger=0.35, anchor="c")
-        titol(img, [reg("I tots són inventats.", 44, RED, 0)], W / 2, H / 2 + 110, lt, 2.4,
-              p["dur"] - 0.2, 0, anchor="c")
+        k0 = v("v6") - p["t0"] + 2.0        # quan la veu diu «Irida»
+        titol(img, [bold("IRIDA", 170, PAPER, 30)], W - 110, H - BAR - 300, lt, k0, 99, 0,
+              anchor="r")
 
     elif n == "banyes":
-        titol(img, [bold("Allò que semblava protegir-nos", 60, INK, -1),
-                    bold("podria ser el nostre propi diable.", 60, INK, -1)],
-              W / 2, BAR + 52, lt, 1.0, p["dur"], 72, stagger=0.3, anchor="c")
+        titol(img, [mono("IRIDA · PROTOTIPO ESPECULATIVO", 22, INK, 5)], W / 2, BAR + 60, lt,
+              0.5, p["dur"] - 0.6, 0, anchor="c")
+
+    elif n == "veredicte":
+        titol(img, [bold("41 %", 230, RED, -4)], W / 2, H / 2 - 210, lt, 0.4, p["dur"], 0,
+                  anchor="c")
+        titol(img, [mono("AMENAZA POTENCIAL · CONFIANZA DE LA IA", 22, PAPER, 4)], W / 2,
+              H / 2 + 80, lt, 0.9, p["dur"], 0, anchor="c")
+        titol(img, [mono("RESULTADO SIMULADO · NO ES UNA EVALUACIÓN REAL", 16,
+                         (130, 130, 125), 4)], W / 2, H - 130, lt, 1.6, p["dur"], 0, anchor="c")
 
     elif n == "lema":
-        titol(img, [bold("Fes servir la tecnologia,", 92, INK, -1),
-                    bold("no deixis que et faci servir a tu.", 92, RED, -1)],
-              W / 2, H / 2 - 118, lt, 0.35, p["dur"] - 0.1, 112, stagger=0.7, anchor="c")
+        titol(img, [bold("Usa la tecnología,", 96, INK, -1),
+                    bold("que no te use a ti.", 96, RED, -1)],
+              W / 2, H / 2 - 118, lt, 0.9, p["dur"] - 0.1, 116, stagger=0.6, anchor="c")
 
     elif n == "final":
         titol(img, [bold("IRIDA", 170, INK, 32)], W / 2 + 16, H / 2 - 190, lt, 0.4, 9, 0,
               anchor="c")
-        titol(img, [reg("No està a la venda.", 40, INK, 0),
-                    reg("I esperem que no ho estigui mai.", 40, INK, 0)],
-              W / 2, H / 2 + 40, lt, 1.2, 9, 54, stagger=0.5, anchor="c")
+        titol(img, [reg("No está a la venta.", 40, INK, 0),
+                    reg("Y esperamos que no lo esté nunca.", 40, INK, 0)],
+              W / 2, H / 2 + 40, lt, 1.0, 9, 54, stagger=0.5, anchor="c")
         titol(img, [mono("ELISAVA · DATA · 2026", 18, (120, 120, 115), 4)], W / 2,
-              H - 120, lt, 2.0, 9, 0, anchor="c")
+              H - 120, lt, 1.8, 9, 0, anchor="c")
+
+
+def capa_global(img, t):
+    """Grafisme que travessa plans: la llista del que entreguem (frase v3)."""
+    t3 = v("v3")
+    if not (t3 + 1.6 < t < t3 + 9.6):
+        return
+    col = INK if t < t_de("ull_a") + 0.3 else PAPER
+    out = 1 - ease_in((t - (t3 + 9.2)) / 0.4)
+    items = [(1.9, "ROSTRO", "CAPTURADO"), (3.0, "IMÁGENES", "1.284 ARCHIVOS"),
+             (4.2, "DATOS PERSONALES", "COMPARTIDOS"), (6.2, "USO", "DESCONOCIDO")]
+    for i, (dt, a, b) in enumerate(items):
+        al = ease_out((t - (t3 + dt)) / 0.25) * out
+        c = RED if a == "USO" else col
+        posa(img, mono(f"{a:<18}{b}", 22, c, 3), 110, BAR + 50 + i * 38, al, al)
 
 
 # ------------------------------------------------------------------ render
@@ -438,30 +480,30 @@ def fotograma(p, t, estat, src):
     else:
         if "lector" not in estat:
             estat["lector"] = Lector(src, *p["src"])
-            if p["name"] == "multitud":
+            if p["name"].startswith("multitud"):
                 estat["seg"] = Seguidor()
         s0, s1 = p["src"]
         im = estat["lector"].a(s0 + u * (s1 - s0))
-        if p["name"] == "multitud" and estat["lector"].nou:
+        if p["name"].startswith("multitud") and estat["lector"].nou:
             estat["seg"].actualitza(im)
         zt = p.get("zt")
         zu = ease_io((lt - zt[0]) / (zt[1] - zt[0])) if zt else ease_io(u)
         z = p["z"][0] + zu * (p["z"][1] - p["z"][0])
-        if p["name"] == "multitud":   # els requadres van sobre la imatge, abans del zoom
+        if p["name"].startswith("multitud"):   # els requadres van sobre la imatge, abans del zoom
             im = im.convert("RGBA")
             grafisme(im, p, lt, estat)
             base = zoom(im.convert("RGB"), z, *p["c"])
         else:
             base = zoom(im, z, *p["c"])
     img = base.convert("RGBA")
-    if p["name"] != "multitud":
+    if not p["name"].startswith("multitud"):
         grafisme(img, p, lt, estat)
     if p["src"] is not None:
         d = ImageDraw.Draw(img)
         d.rectangle([0, 0, W, BAR - 1], fill=(0, 0, 0, 255))
         d.rectangle([0, H - BAR, W, H], fill=(0, 0, 0, 255))
     # flaix blanc: l'ull «dispara» i apareix el mòbil
-    if p["name"] == "ull_c" and lt > p["dur"] - 0.1:
+    if p["name"] == "noia_c" and lt > p["dur"] - 0.1:
         img = Image.blend(img, Image.new("RGBA", (W, H), (255, 255, 255, 255)), 0.9)
     if p["name"] == "mobil" and lt < 0.3:
         img = Image.blend(Image.new("RGBA", (W, H), (255, 255, 255, 255)), img, ease_out(lt / 0.3))
@@ -496,6 +538,7 @@ def main():
         if len(imgs) > 1:
             nou = PLANS[actius[-1]]
             img = Image.blend(imgs[0], imgs[-1], ease_io((t - nou["t0"]) / max(nou["x"], 1e-3)))
+        capa_global(img, t)
         if t > TOTAL - 1.2:                       # fos a negre final
             img = Image.blend(img, Image.new("RGBA", (W, H), (0, 0, 0, 255)),
                               ease_in((t - (TOTAL - 1.2)) / 1.2))

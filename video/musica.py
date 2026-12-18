@@ -32,18 +32,26 @@ def T(name):
 # cues que surten del muntatge
 C_MULTITUD = T("multitud")
 C_NOIA = T("noia_a")
-C_ESTATS = T("noia_b") + 0.3
-C_AMENACA = T("noia_a") + (T("noia_b") - T("noia_a") + 0.3) + 9 * 0.72
+C_ULL = T("ull_a")
+C_ULL_B = T("ull_b")
 C_DIADEMA = T("diadema")
 C_CAMERA = T("camera")
-C_ULL = T("ull_a")
-C_MOBIL = T("mobil")
-C_NEGRE = T("veredicte") + 0.6
-C_INVENTATS = T("veredicte") + 2.4
+C_IRIDA = M.VEU["v6"] + 2.0          # quan la veu diu «Irida»
 C_BANYES = T("banyes")
+C_ESCANEIG = T("noia_b")
+C_ESTATS = [C_ESCANEIG + e[0] for e in M.ESTATS]
+C_AMENACA = C_ESTATS[-1]
+C_MOBIL = T("mobil")
+C_NEGRE = T("veredicte") + 0.4
+C_41 = T("veredicte") + 0.4
+C_MULTI2 = T("multitud2")
 C_LEMA = T("lema")
 C_FINAL = T("final")
 FI = M.TOTAL
+
+# trossos on parla la veu (estimació: 2,4 paraules per segon), per abaixar-hi la música
+from guio import FRASES  # noqa: E402
+PARLA = [(M.VEU[k], M.VEU[k] + len(txt.split()) / 2.4) for k, txt in FRASES]
 
 
 def hz(midi):
@@ -270,10 +278,11 @@ def reverse(t1, dur=1.2, amp=0.25):
 
 
 # ------------------------------------------------------------------ partitura
+beat = 60 / 90
+
 # A · 2056 i la multitud: dron, vidre i un rellotge que compta
 dron(0.0, C_DIADEMA - 0.05, D1, 0.10)
 vidre(0.4, C_DIADEMA - 0.6, [A4, D5, E5])
-beat = 60 / 90
 t = C_MULTITUD + 0.6
 while t < C_NOIA:
     tic(t, 0.045)
@@ -281,35 +290,48 @@ while t < C_NOIA:
 for _ in range(26):
     blip(rng.uniform(C_MULTITUD + 2.0, C_NOIA))
 
-# B · la noia: piano, batec i un clic per cada estat
+# B · el rostre i l'ull: piano, i un batec que creix fins a la diadema
 for dt, m, v in ((0.0, D5, 0.55), (1.3, C5, 0.4), (2.0, A4, 0.45), (3.4, F4, 0.4),
                  (4.7, E4, 0.35), (5.4, D4, 0.5)):
     piano(C_NOIA + dt, m, v, pan=-0.2 if m > A4 else 0.2)
-pad(C_NOIA, C_DIADEMA - C_NOIA, [D3, F3, A3], amp=0.05, cut=900, att=2.0, rel=0.4)
-t = T("noia_b")
+pad(C_NOIA, C_ULL - C_NOIA + 0.6, [D3, F3, A3], amp=0.05, cut=900, att=2.0, rel=0.6)
+pad(C_ULL, C_DIADEMA - C_ULL, [Bb2, D3, F3], amp=0.05, cut=1000, att=1.0, rel=0.3)
+for _ in range(14):
+    blip(rng.uniform(C_ULL + 1.0, C_ULL_B), 0.02)
+t = C_ULL_B
 while t < C_DIADEMA - 0.4:
+    batec(t, 0.5)
+    t += beat
+riser(C_DIADEMA - 3.0, C_DIADEMA - 0.08, 0.16)
+
+# C · la diadema i IRIDA: braam i ostinato de cordes
+braam(C_DIADEMA)
+dron(C_DIADEMA, C_ESCANEIG - C_DIADEMA, D1, 0.09)
+ostinato(C_DIADEMA + 1.8, C_BANYES, [D2, D2, Bb1, A1], amp=0.05, cut=1100)
+pad(C_DIADEMA + 1.0, C_CAMERA - C_DIADEMA, [D3, A3], amp=0.045, cut=1000)
+pad(C_CAMERA, C_BANYES - C_CAMERA + 0.3, [Bb2, D3, F3], amp=0.05, cut=1200)
+impacte(C_IRIDA, 0.45)
+reverse(C_BANYES, 1.2, 0.22)
+pad(C_BANYES, C_ESCANEIG - C_BANYES + 0.3, [D3, F3, A3, E4], amp=0.07, cut=2200, att=0.3)
+vidre(C_BANYES, C_ESCANEIG - C_BANYES, [A5, D5 + 12, E5])
+ostinato(C_BANYES, C_ESCANEIG, [D2, Bb1, F2, C2], amp=0.055, cut=1800)
+
+# D · l'escaneig de la noia: batec i un clic per cada estat
+pad(C_ESCANEIG, C_MOBIL - C_ESCANEIG, [A2, C3 + 1, E4], amp=0.05, cut=1500)  # La major: tensió
+t = C_ESCANEIG
+while t < C_MOBIL - 0.4:
     batec(t, 0.55)
     t += beat
-for k in range(10):
-    tic(C_ESTATS + k * 0.72, 0.07 if k < 9 else 0.12, 2400 if k < 9 else 1200)
-impacte(C_AMENACA, 0.45)
+for k, tc in enumerate(C_ESTATS):
+    final = k == len(C_ESTATS) - 1
+    tic(tc, 0.12 if final else 0.07, 1200 if final else 2400)
+impacte(C_AMENACA, 0.5)
 piano(C_AMENACA, D3, 0.6, 5)
-piano(C_AMENACA, Bb2 + 12 - 12, 0.3, 5)
-riser(C_AMENACA - 0.6, C_DIADEMA - 0.08, 0.16)
-
-# C · la diadema: braam i ostinato de cordes
-braam(C_DIADEMA)
-dron(C_DIADEMA, C_NEGRE - C_DIADEMA, D1, 0.09)
-ostinato(C_DIADEMA + 1.8, C_MOBIL, [D2, D2, Bb1, A1], amp=0.05, cut=1100)
-pad(C_DIADEMA + 1.0, C_CAMERA - C_DIADEMA, [D3, A3], amp=0.045, cut=1000)
-pad(C_CAMERA, C_ULL - C_CAMERA + 0.3, [Bb2, D3, F3], amp=0.05, cut=1200)
-impacte(C_CAMERA, 0.35, sub=True)
-reverse(C_ULL, 1.0, 0.18)
-pad(C_ULL, C_MOBIL - C_ULL, [A2, C3 + 1, E4], amp=0.05, cut=1500)  # La major: tensió
 reverse(C_MOBIL, 1.4, 0.3)
 
-# D · el mòbil: flaix, ostinato més ple, pujada
+# E · el mòbil: flaix, ostinato més ple, pujada; després el negre del 41 %
 impacte(C_MOBIL, 0.7)
+dron(C_MOBIL, C_MULTI2 - C_MOBIL, D1, 0.08)
 ostinato(C_MOBIL, C_NEGRE - 0.3, [D2, Bb1, G1, A1], amp=0.06, cut=2200,
          pattern=(0, 12, 7, 12, 0, 12, 15, 12))
 pad(C_MOBIL, C_NEGRE - C_MOBIL, [D3, F3, A3, D4], amp=0.055, cut=1800, att=0.8, rel=0.3)
@@ -317,26 +339,26 @@ t = C_MOBIL
 while t < C_NEGRE - 0.3:
     batec(t, 0.5)
     t += beat
-riser(C_NEGRE - 3.2, C_NEGRE - 0.12, 0.2)
+riser(C_NEGRE - 3.0, C_NEGRE - 0.1, 0.2)
+impacte(C_41, 0.6)
+piano(C_41, D3, 0.5, 5)
+piano(C_41 + 1.2, A4, 0.3, 5, 0.2)
+piano(C_41 + 2.2, F4, 0.28, 5, -0.2)
+reverse(C_MULTI2, 1.6, 0.3)
 
-# E · el negre: gairebé silenci
-dron(C_NEGRE, C_BANYES - C_NEGRE + 0.5, D1, 0.06)
-piano(C_NEGRE + 0.5, A4, 0.35, 5, 0.2)
-piano(C_NEGRE + 1.4, F4, 0.3, 5, -0.2)
-impacte(C_INVENTATS, 0.55)
-piano(C_INVENTATS, D3, 0.5, 5)
-reverse(C_BANYES, 1.6, 0.3)
-
-# F · les banyes, el lema i IRIDA: clímax i resolució
-braam(C_BANYES, notes=(D1, A1, D2, F2, A2), dur=5.5, amp=0.22)
-pad(C_BANYES, C_LEMA - C_BANYES + 0.5, [D3, F3, A3, E4, A4], amp=0.12, cut=2600, att=0.4)
-ostinato(C_BANYES + 0.0, C_LEMA, [D2, Bb1, F2, C2], amp=0.085, cut=3000,
+# F · la multitud en vermell: clímax
+braam(C_MULTI2, notes=(D1, A1, D2, F2, A2), dur=5.5, amp=0.2)
+dron(C_MULTI2, C_LEMA - C_MULTI2 + 0.5, D1, 0.1)
+pad(C_MULTI2, C_LEMA - C_MULTI2 + 0.5, [D3, F3, A3, E4, A4], amp=0.11, cut=2600, att=0.4)
+ostinato(C_MULTI2, C_LEMA, [D2, Bb1, F2, C2], amp=0.08, cut=3000,
          pattern=(0, 12, 7, 12, 0, 12, 15, 12))
-t = C_BANYES
+t = C_MULTI2
 while t < C_LEMA - 0.3:
     batec(t, 0.6)
-    t += beat * 2
-vidre(C_BANYES, C_FINAL - C_BANYES, [A5, D5 + 12, E5])
+    t += beat
+vidre(C_MULTI2, FI - C_MULTI2, [A5, D5 + 12, E5])
+
+# G · el lema i IRIDA: resolució
 pad(C_LEMA, C_FINAL - C_LEMA + 0.4, [Bb2, D3, F3, A3], amp=0.09, cut=2200, att=0.6)
 for dt, m in ((0.3, D5), (1.1, F5), (1.9, E5), (2.7, C5)):
     piano(C_LEMA + dt, m, 0.4, 4)
@@ -356,11 +378,18 @@ def main():
     mix = (sala(BUS["pad"] + BUS["piano"] * 1.0 + BUS["ost"] * 0.9 + BUS["fx"] * 0.8, SR)
            + sala_seca(BUS["dron"] + BUS["perc"] + BUS["braam"], SR))
     # arc de volum (dB) al llarg del vídeo
-    punts = [(0, -6), (C_NOIA, -5), (C_AMENACA, -3), (C_DIADEMA, 0), (C_MOBIL, -1),
-             (C_NEGRE - 0.4, 0), (C_NEGRE + 0.2, -7), (C_BANYES - 0.3, -6), (C_BANYES, 2),
-             (C_LEMA, 0), (FI, -1)]
+    punts = [(0, -6), (C_NOIA, -5), (C_DIADEMA - 0.3, -3), (C_DIADEMA, 0), (C_ESCANEIG, -1),
+             (C_MOBIL, 0), (C_NEGRE - 0.3, 0), (C_NEGRE + 0.3, -6), (C_MULTI2 - 0.3, -5),
+             (C_MULTI2, 2), (C_LEMA, 0), (FI, -1)]
     tt = np.arange(mix.shape[1]) / SR
     g = np.interp(tt, [p[0] for p in punts], [p[1] for p in punts])
+    # la música baixa 6 dB quan parla la veu
+    parla = np.zeros(mix.shape[1], np.float32)
+    for a, b in PARLA:
+        parla[int(a * SR):int(b * SR)] = 1
+    k = np.ones(int(0.4 * SR), np.float32) / int(0.4 * SR)
+    parla = np.convolve(parla, k, mode="same")
+    g = g - 6 * parla
     mix = mix * (10 ** (g / 20)).astype(np.float32)
     # fos final
     a = int((FI - 1.6) * SR)
