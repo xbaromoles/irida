@@ -60,7 +60,7 @@ p,li,dd{text-wrap:pretty}
 .ido{display:none}
 .ido{--fs:clamp(84px,21vw,360px)}
 @media (max-width:600px){.ido{--fs:25vw}}
-html.intro .ido{display:grid;place-items:center;position:fixed;inset:0;z-index:300;background:var(--night);cursor:pointer;overflow:hidden}
+html.intro .ido,html.ido-out .ido{display:grid;place-items:center;position:fixed;inset:0;z-index:300;background:var(--night);cursor:pointer;overflow:hidden}
 .ido::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 48%,rgba(127,220,170,.07),transparent 70%);opacity:0;transition:opacity 1.2s var(--ease)}
 .idw{position:relative;display:inline-block;margin-bottom:4vh;font-family:"Archivo",var(--f);font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:800;font-kerning:none;font-size:var(--fs);letter-spacing:-.03em;line-height:.86;white-space:nowrap;will-change:transform}
 .ido-o{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(236,232,223,.55)}
@@ -86,16 +86,15 @@ html.ido-fill .ido-f{clip-path:inset(0 0 0 0);transition:clip-path 1.05s var(--e
 html.ido-fill .ido-s{opacity:1;transform:translateX(var(--sw,600px));transition:transform 1.05s var(--ease-io),opacity .2s}
 html.ido-fill .ido-o{-webkit-text-stroke-color:rgba(236,232,223,.18);transition:-webkit-text-stroke-color .8s .4s}
 html.ido-done .ido-s{opacity:0;transition:opacity .3s}
-/* 3 · entrem dins la primera «I» i apareix la portada */
-html.ido-out .idw{transform:scale(var(--zs,24));transition:transform 1.15s cubic-bezier(.77,0,.175,1)}
-html.ido-out .ido{opacity:0;transition:opacity .55s var(--ease) .6s}
-html.ido-out .idc{opacity:0;transition:opacity .25s}
-.noct .ph{transition:transform 2s var(--ease)}
-html.intro .noct .ph{transform:scale(1.14)}
+/* 3 · el nom s'apropa a poc a poc i s'esvaeix; la foto de la portada queda quieta a sota */
+html.ido-out .idw{transform:scale(1.35);opacity:0;transition:transform 2s cubic-bezier(.33,0,.2,1),opacity 1.2s var(--ease) .3s}
+html.ido-out .ido{background-color:rgba(10,10,9,0);transition:background-color 1.3s var(--ease-io) .45s}
+html.ido-out .ido::before{opacity:0;transition:opacity .9s var(--ease)}
+html.ido-out .idc{opacity:0;transition:opacity .4s}
 .noct .t>*{transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
 .noct .t>*+*{transition-delay:.12s}
 html.intro .noct .t>*{opacity:0;transform:translateY(40px)}
-html.intro .noct .ph img{opacity:0}
+html.intro:not(.ido-out) .noct .ph img{opacity:0}
 .noct .ph img{transition:opacity 1s var(--ease)}
 
 /* text que puja des d'una màscara (també a l'error) */
@@ -242,9 +241,9 @@ figure[data-r].in img,.im[data-r].in img,.renders[data-r].in img{transform:none}
 /* ---------- 6 · especificacions (punts al voltant del producte) ---------- */
 .spec{position:relative;background:radial-gradient(60% 55% at 50% 55%,#2a2926,#121110 70%);padding:clamp(90px,14vh,150px) var(--gut)}
 .spec h2,.final h2,.ex h2{font-weight:300;letter-spacing:-.04em;line-height:1}
-.spec h2{font-size:clamp(40px,4.6vw,72px);text-align:center}
-.spec .sub{text-align:center;margin-top:14px;color:var(--mut)}
-.hot{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:clamp(40px,7vw,130px);max-width:1360px;margin-left:auto;margin-right:auto;margin-top:clamp(40px,6vh,80px)}
+.spec h2{font-size:clamp(40px,5vw,96px);text-align:center}
+.spec .sub{text-align:center;margin-top:14px;color:var(--mut);font-size:clamp(16px,1.15vw,21px)}
+.hot{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:clamp(40px,6vw,120px);max-width:1640px;margin-left:auto;margin-right:auto;margin-top:clamp(40px,6vh,80px)}
 .hot .im{position:relative;perspective:1400px;padding-bottom:9%}
 .hot .tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .9s var(--ease);transform-style:preserve-3d}
 .hot .fl{position:relative;animation:hfloat 6.5s ease-in-out infinite}
@@ -268,10 +267,10 @@ figure[data-r].in img,.im[data-r].in img,.renders[data-r].in img{transform:none}
 @keyframes ring{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.8)}}
 .hot ul{list-style:none;display:flex;flex-direction:column;gap:clamp(48px,11vh,110px)}
 .hot ul.l{align-items:flex-end;text-align:right}
-.hot li{position:relative;max-width:24ch;padding:10px 0;cursor:default;outline-offset:8px;opacity:0;transform:translateY(12px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(.5s + var(--i)*110ms)}
+.hot li{position:relative;max-width:26ch;padding:10px 0;cursor:default;outline-offset:8px;opacity:0;transform:translateY(12px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(.5s + var(--i)*110ms)}
 .hot.in li{opacity:1;transform:none}
-.hot li b{display:block;font-weight:500;font-size:clamp(19px,1.55vw,23px);letter-spacing:-.01em;line-height:1.2;transition:color .35s}
-.hot li span{display:block;margin-top:8px;font-size:clamp(15px,1.15vw,17px);line-height:1.45;color:var(--mut);transition:color .35s}
+.hot li b{display:block;font-weight:500;font-size:clamp(19px,1.75vw,32px);letter-spacing:-.01em;line-height:1.2;transition:color .35s}
+.hot li span{display:block;margin-top:10px;font-size:clamp(15px,1.2vw,22px);line-height:1.45;color:var(--mut);transition:color .35s}
 .hot li::after{content:"";position:absolute;top:1.35em;width:clamp(24px,4vw,70px);height:1px;background:rgba(236,232,223,.25);transform:scaleX(0);transition:transform .8s var(--ease),background .35s;transition-delay:calc(.8s + var(--i)*110ms)}
 .hot ul.l li::after{left:calc(100% + 18px);transform-origin:left}
 .hot ul.r li::after{right:calc(100% + 18px);transform-origin:right}
@@ -691,7 +690,7 @@ html.hz-on .m3d{position:absolute;inset:0;height:auto;min-height:0}
 html.hz-on .mhint{opacity:0}
 html.hz-on .spec{position:absolute;inset:0;z-index:1;background:none;display:flex;flex-direction:column;justify-content:center;padding:84px var(--gut) 30px}
 html.hz-on .spec .hot{margin-top:clamp(18px,3vh,50px)}
-html.hz-on .spec .hot .im{width:min(100%,56svh);margin:0 auto}
+html.hz-on .spec .hot .im{width:min(100%,63svh);margin:0 auto}
 html.hz-on .spec .more{margin-top:clamp(14px,3vh,40px)}
 html.hz-on .spec h2,html.hz-on .spec .sub,html.hz-on .hot ul,html.hz-on .hot .im,html.hz-on .spec .more{will-change:transform,opacity}
 html.hz-on .meas{position:absolute;top:0;bottom:0;right:0;width:50%;z-index:2;display:flex;align-items:center;padding:76px var(--gut) 20px 0;pointer-events:none}
@@ -1279,14 +1278,12 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.ge
   const at=(ms,f)=>t.push(setTimeout(f,ms));
   const count=()=>{const t0=performance.now(),D=1050;const k=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
     (function f(now){const p=Math.min(1,(now-t0)/D);n.textContent=String(Math.round(240*k(p))).padStart(3,'0');if(p<1)raf=requestAnimationFrame(f)})(t0)};
-  const aim=()=>{/* el zoom entra pel pal de la primera «I» i l'omple tota la pantalla */
+  const aim=()=>{
     const W=w.getBoundingClientRect(),I=w.querySelector('.ido-o i').getBoundingClientRect();
-    const ox=I.left-W.left+I.width*.5,oy=I.top-W.top+I.height*.5;w.style.transformOrigin=ox+'px '+oy+'px';
-    w.style.setProperty('--zs',Math.min(60,Math.max(innerWidth,innerHeight)*2.2/Math.max(8,I.width*.55)).toFixed(1));
     w.style.setProperty('--sw',W.width+'px')};
   const end=()=>{if(done)return;done=true;t.forEach(clearTimeout);cancelAnimationFrame(raf);aim();h.classList.add('ido-in','ido-fill','ido-done','ido-out');
-    setTimeout(()=>{h.classList.remove('intro');h.style.overflow='';lenis&&lenis.start()},420);
-    setTimeout(()=>{ido.remove();h.classList.remove('ido-in','ido-fill','ido-done','ido-out')},1400)};
+    setTimeout(()=>{h.classList.remove('intro');h.style.overflow='';lenis&&lenis.start()},900);
+    setTimeout(()=>{ido.remove();h.classList.remove('ido-in','ido-fill','ido-done','ido-out')},2100)};
   const start=()=>{aim();h.classList.add('ido-in');
     at(950,()=>{h.classList.add('ido-fill');count()});
     at(2050,()=>h.classList.add('ido-done'));
