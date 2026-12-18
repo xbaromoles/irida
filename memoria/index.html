@@ -407,6 +407,21 @@ figure[data-r].in img,.im[data-r].in img,.renders[data-r].in img{transform:none}
 .final .bt{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:40px}
 .final .fine{margin-top:22px;color:var(--mut);font-size:15px}
 
+/* ---------- 8b · l'anunci en vídeo ---------- */
+.gvid{position:relative;z-index:2;background:var(--night);color:#fff;padding:clamp(20px,4vh,60px) var(--gut) clamp(100px,16vh,180px)}
+.gvh,.gvp{max-width:max(320px,calc((100svh - 190px)*1.778));margin-left:auto;margin-right:auto}
+.gvh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(22px,4vh,40px)}
+.gvh h2{font-weight:300;font-size:clamp(34px,4.6vw,76px);line-height:1;letter-spacing:-.035em}
+.gvh p{color:var(--mut);font-size:16px;max-width:36ch}
+.gvp{position:relative;aspect-ratio:16/9;border-radius:clamp(14px,2vw,28px);overflow:hidden;background:#000;box-shadow:0 40px 120px rgba(0,0,0,.55)}
+.gvp video{display:block;width:100%;height:100%;object-fit:cover}
+.gvb{position:absolute;inset:0;display:grid;place-items:center;border:0;background:linear-gradient(0deg,rgba(10,10,9,.55),rgba(10,10,9,0) 45%);cursor:pointer;color:var(--night);transition:opacity .3s var(--ease)}
+.gvb i{display:grid;place-items:center;width:clamp(72px,8vw,104px);aspect-ratio:1;border-radius:50%;background:rgba(236,232,223,.94);box-shadow:0 10px 40px rgba(0,0,0,.4);transition:transform .16s var(--ease)}
+.gvb i svg{width:30%;height:30%;margin-left:8%}
+.gvb small{position:absolute;left:clamp(16px,2.4vw,32px);bottom:clamp(14px,2.2vw,28px);font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;color:#ece8df;text-transform:uppercase}
+.gvb:active i{transform:scale(.96)}
+@media (hover:hover) and (pointer:fine){.gvb:hover i{transform:scale(1.06)}}
+.gvp.on .gvb{opacity:0;pointer-events:none}
 /* ---------- 8 · el gir (fosc, paraula a paraula) ---------- */
 .gir{height:260vh;background:var(--night);color:#fff;border-radius:32px 32px 0 0;box-shadow:0 -40px 90px rgba(0,0,0,.7)}
 .gir .stk{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:0 var(--gut)}
@@ -867,6 +882,14 @@ html.hz-on .mtx>*{opacity:0}
 <section class="gir" id="gir">
   <div class="stk">
     <p class="big" id="girTxt"><span class="r">Fi de l'anunci.</span> Durant uns minuts t'hem venut una diadema que llegeix els ulls de les persones i decideix si són perilloses. <span class="g">IRIDA no existeix. I esperem que no existeixi mai.</span></p>
+  </div>
+</section>
+
+<section class="gvid" id="video">
+  <div class="gvh"><h2 data-r>L'anunci, en vídeo.</h2><p data-r style="--i:1">El mateix anunci en un minut i vint segons. Millor amb so.</p></div>
+  <div class="gvp" id="gvp" data-r>
+    <video id="gv" src="vid/irida-anunci.mp4" poster="vid/irida-anunci.jpg" preload="metadata" playsinline aria-label="Vídeo de l'anunci d'IRIDA"></video>
+    <button class="gvb" id="gvb" type="button" aria-label="Reproduir l'anunci"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l15-8.5z" fill="currentColor"/></svg></i><small>Anunci · 1:20</small></button>
   </div>
 </section>
 
@@ -1500,6 +1523,11 @@ addEventListener('keydown',e=>{const top=!E.hidden?E:!S.hidden?S:null;if(!top)re
   if(e.key==='Tab'){const f=[...top.querySelectorAll('button')].filter(b=>b.offsetParent);const i=f.indexOf(document.activeElement);
     if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
 }
+/* vídeo de l'anunci: el botó gran el posa en marxa amb so i hi deixa els controls */
+(()=>{const g=id=>document.getElementById(id),v=g('gv'),b=g('gvb'),w=g('gvp');if(!v)return;
+  b.addEventListener('click',()=>{v.controls=true;w.classList.add('on');v.play().catch(()=>{})});
+  v.addEventListener('ended',()=>{w.classList.remove('on');v.controls=false;v.currentTime=0});
+  new IntersectionObserver(e=>{if(!e[0].isIntersecting&&!v.paused)v.pause()},{threshold:.15}).observe(w)})();
 </script>
 </body>
 </html>
