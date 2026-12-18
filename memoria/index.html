@@ -469,7 +469,8 @@ figure[data-r].in img,.im[data-r].in img,.renders[data-r].in img{transform:none}
 .tl li h4 small{display:block;font-weight:400;font-size:13px;color:var(--mut);margin-top:3px}
 .tl li p{font-size:16px;color:#c9c4ba}
 .renders{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;margin-top:20px}
-.renders img{width:100%;height:100%;aspect-ratio:16/10;object-fit:contain;background:#d9d6cf;border-radius:16px;padding:6%}
+.renders img{display:block;width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;background:#1d1c1a;border-radius:16px}
+.renders img:first-child{object-position:50% 78%}
 .obj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,70px);align-items:center;margin-top:clamp(40px,6vh,70px)}
 .obj .im{background:radial-gradient(70% 70% at 50% 55%,#2a2926,var(--card));padding:6%;border-radius:22px;overflow:hidden}
 .obj .im.ph{padding:0;background:none}
@@ -720,7 +721,7 @@ html.hz-on .mtx>*{opacity:0}
         <div class="st"><b>Cercant la mirada…</b>Mantingues el contacte visual<div class="prog"><i></i></div></div>
       </div>
       <div class="sc pr" id="scPr">
-        <div class="hd">IRIDA <small>Botó lateral</small></div>
+        <div class="hd">IRIDA <small>Lectura</small></div>
         <div class="ntf" aria-live="polite"><span class="ni"></span><div><b>IRIDA · Subjecte #07<small>ara</small></b><span class="n1">Imatge capturada. Analitzant 2.048 punts de l'iris…</span><span class="n2">Lectura completada. Toca per veure l'anàlisi.</span><span class="np"><i></i></span></div></div>
         <button class="bigbtn" id="bigbtn" type="button" aria-label="Prem el botó per fer una lectura"><span></span></button>
         <p class="bhint"><span class="h1">Prem el botó</span><span class="h2">Llegint l'ull…</span><span class="h3">Torna'l a prémer</span></p>
@@ -745,7 +746,7 @@ html.hz-on .mtx>*{opacity:0}
     </div></div>
     <div class="sd">
       <p class="on">Mira la persona als ulls. La càmera del front fa la resta.</p>
-      <p>Un toc al botó lateral. Silenciós, sense treure les mans de la feina.</p>
+      <p>Un toc i comença la lectura. Silenciós, sense treure les mans de la feina.</p>
       <p>Estat, confiança i recomanació al mòbil. Tu només decideixes.</p>
     </div>
   </div>
@@ -759,24 +760,22 @@ html.hz-on .mtx>*{opacity:0}
       <p class="sub" data-r style="--i:1">Una sola peça. Tot el que necessites, al front.</p>
       <div class="hot" id="hot">
         <ul class="l">
-          <li data-k="1" style="--i:0" tabindex="0"><b>Botó lateral</b><span>Una pulsació fa la foto i comença la lectura.</span></li>
-          <li data-k="0" style="--i:2" tabindex="0"><b>Càmera frontal</b><span>ESP32-CAM de 3 MP, al centre del front, a l'alçada dels ulls.</span></li>
+          <li data-k="0" style="--i:0" tabindex="0"><b>Càmera frontal</b><span>ESP32-CAM de 3 MP, al centre del front, a l'alçada dels ulls.</span></li>
         </ul>
         <div class="im" id="stage">
           <div class="tilt">
             <div class="fl">
               <img src="img/producte-frontal.png" alt="La diadema IRIDA de front: cos gris, càmera al centre i dues puntes" loading="lazy">
               <i class="hs" data-k="0" style="--x:47.6%;--y:86.5%"></i>
-              <i class="hs" data-k="1" style="--x:6%;--y:56%"></i>
-              <i class="hs" data-k="2" style="--x:93%;--y:35.5%"></i>
-              <i class="hs" data-k="3" style="--x:66%;--y:73%"></i>
+              <i class="hs" data-k="1" style="--x:93%;--y:35.5%"></i>
+              <i class="hs" data-k="2" style="--x:66%;--y:73%"></i>
             </div>
           </div>
           <span class="gnd" aria-hidden="true"></span>
         </div>
         <ul class="r">
-          <li data-k="2" style="--i:1" tabindex="0"><b>Connexió Wi-Fi</b><span>L'informe arriba al mòbil de l'agent.</span></li>
-          <li data-k="3" style="--i:3" tabindex="0"><b>Una sola peça</b><span>Peça 3D feta de resina.</span></li>
+          <li data-k="1" style="--i:1" tabindex="0"><b>Connexió Wi-Fi</b><span>L'informe arriba al mòbil de l'agent.</span></li>
+          <li data-k="2" style="--i:2" tabindex="0"><b>Una sola peça</b><span>Peça 3D feta de resina.</span></li>
         </ul>
       </div>
     </section>
@@ -787,7 +786,7 @@ html.hz-on .mtx>*{opacity:0}
     <section class="meas" id="mesura" aria-label="Què diu l'aplicació">
       <div class="mtx" id="mtx">
         <h2>No et dona dades. Et dona un veredicte.</h2>
-        <p class="mlead">Deu segons després de prémer el botó, el mòbil vibra. L'aplicació ho resumeix tot en una paraula.</p>
+        <p class="mlead">Poc després de la lectura, el mòbil vibra. L'aplicació ho resumeix tot en una paraula.</p>
         <div class="rnot" id="rnot" aria-hidden="true"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#131211" stroke-width="1.6"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="#131211"/></svg></span><div><b><i>IRIDA · Subjecte #<em id="rN">07</em></i><small>ara</small></b><span>Lectura completada. Toca per veure l'anàlisi.</span></div></div>
         <div class="rep" id="rep" aria-live="polite">
           <div class="rtop"><span>Anàlisi · Estat detectat</span><em>● Risc <span id="rRt">molt baix</span></em></div>
@@ -856,7 +855,7 @@ html.hz-on .mtx>*{opacity:0}
   </div>
   <p class="galn" data-r>Fotografia d'estudi del prototip. Imatges retocades amb IA.</p>
   <div class="two">
-    <div class="card" data-r><h3>L'objecte</h3><ul><li>Una sola peça 3D feta de resina</li><li>Una càmera ESP32-CAM al centre del front</li><li>Un botó lateral que fa la foto</li><li>Dues puntes que emmarquen la mirada</li></ul></div>
+    <div class="card" data-r><h3>L'objecte</h3><ul><li>Una sola peça 3D feta de resina</li><li>Una càmera ESP32-CAM al centre del front</li><li>Dues puntes que emmarquen la mirada</li></ul></div>
     <div class="card k" data-r style="--i:1"><h3>El sistema</h3><ul><li>La diadema envia una notificació al mòbil de l'agent</li><li>L'informe localitza l'ull i l'amplia</li><li>Dona un estat, una confiança i un risc atribuït</li><li>La foto no surt de la diadema: no es puja enlloc</li></ul></div>
   </div>
   <p class="note" data-r>I les dues puntes? Són unes banyes. Un objecte que es ven com a protecció porta, ben visible, la forma del diable. La ironia és a la vista de tothom; només cal mirar-la.</p>
@@ -979,10 +978,9 @@ html.hz-on .mtx>*{opacity:0}
     <li data-r><b>01</b><h4>Tema i pregunta<small>Setmanes 1–2</small></h4><p>Triem l'ull com a punt de partida. Una experiència pròpia, deixar escanejar l'iris a canvi de criptomonedes, ens fa preguntar què estem entregant.</p></li>
     <li data-r><b>02</b><h4>Investigació i experiment<small>Setmanes 3–5</small></h4><p>Lectures, referents, casos reals i marc legal. En paral·lel, la web «Gràcies pel teu ull» posa a prova el consentiment de la gent.</p></li>
     <li data-r><b>03</b><h4>Concepte<small>Setmanes 6–7</small></h4><p>Passem de protegir l'ull a imaginar el pitjor ús possible: un wearable per a la policia que llegeix els ulls i decideix.</p></li>
-    <li data-r><b>04</b><h4>Prototip<small>Setmanes 8–10</small></h4><p>Un frontal i dues patilles impresos en 3D, amb una ESP32-CAM al front. Un botó fa la foto i el mòbil rep l'informe.</p></li>
-    <li data-r><b>05</b><h4>Presentació<small>Entrega</small></h4><p>Performativa: la diadema funciona en directe. Fa la foto, avisa el mòbil i mostra l'informe davant de tothom.</p></li>
+    <li data-r><b>04</b><h4>Prototip<small>Setmanes 8–10</small></h4><p>Un frontal i dues patilles impresos en 3D, amb una ESP32-CAM al front. La càmera fa la foto i el mòbil rep l'informe.</p></li>
   </ol>
-  <div class="renders" data-r><img src="img/tres.jpg" alt="Render de la diadema en tres quarts" loading="lazy"><img src="img/front.jpg" alt="Render frontal" loading="lazy"><img src="img/top.jpg" alt="Render des de dalt" loading="lazy"></div>
+  <div class="renders" data-r><img src="img/foto-planta.jpg" alt="La diadema IRIDA sencera, vista des de dalt" loading="lazy"><img src="img/foto-placa.jpg" alt="Detall del lateral de la diadema, amb l'electrònica" loading="lazy"><img src="img/foto-esp32.jpg" alt="La placa ESP32-CAM, la càmera que porta la diadema, a la mà" loading="lazy"></div>
 </section>
 
 <section class="ex pro" id="objecte">
