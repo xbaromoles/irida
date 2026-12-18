@@ -290,95 +290,103 @@ figure[data-r].in img,.im[data-r].in img,.renders[data-r].in img{transform:none}
 .final{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:100px var(--gut) 60px;text-align:center;transform-origin:50% 35%;will-change:transform,opacity}
 .gir,.ex,.fin{position:relative;z-index:2}
 .ex{background:var(--cream)}
-/* mini demo de l'experiment, amb l'estil del cartell */
-.xwrap{display:grid;grid-template-columns:minmax(0,640px) auto;justify-content:space-between;gap:clamp(40px,7vw,120px);align-items:center;max-width:1180px}
+/* mini demo de l'experiment, amb l'estil del cartell (apaïsada, com una finestra del navegador) */
+.xwrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,5vw,84px);align-items:center;max-width:1280px}
 .xgo{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:34px}
 .xgo span{font-size:14px;color:var(--mut);max-width:30ch}
-.xdemo{margin:0;display:flex;flex-direction:column;align-items:center;gap:18px}
-.xph{position:relative;width:clamp(220px,19vw,270px);aspect-ratio:9/19;border-radius:40px;background:#000;padding:9px;box-shadow:0 40px 90px -30px rgba(0,0,0,.9),inset 0 0 0 1.5px #3a3834}
-.xph .isl{position:absolute;z-index:5;top:9px;left:50%;width:30%;height:19px;margin-left:-15%;background:#000;border-radius:20px}
-.xscr{position:relative;width:100%;height:100%;border-radius:32px;overflow:hidden;background:#050505;container-type:inline-size;color:#f5f5f2;text-align:left}
-.xs{position:absolute;inset:0;display:flex;flex-direction:column;padding:17cqw 7cqw 8cqw;opacity:0;transform:scale(1.03);transition:opacity .45s,transform .6s var(--ease);font-size:4cqw;line-height:1.35}
+.xdemo{margin:0;display:flex;flex-direction:column;gap:16px;min-width:0}
+.xph{position:relative;border-radius:14px;background:#0b0b0a;box-shadow:0 40px 90px -36px rgba(0,0,0,.95),inset 0 0 0 1px #2c2b28;overflow:hidden}
+.xbar{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px;border-bottom:1px solid #1d1c1a}
+.xbar i{width:9px;height:9px;border-radius:50%;background:#2c2b28}
+.xbar span{flex:1;margin:0 34px 0 18px;padding:4px 12px;border-radius:7px;background:#161614;font:11px var(--mono);color:#77746d;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xscr{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#050505;container-type:inline-size;color:#f5f5f2;text-align:left}
+.xs{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:6cqw;padding:4.4cqw 5.4cqw;opacity:0;transform:scale(1.02);transition:opacity .45s,transform .6s var(--ease);font-size:max(11px,1.9cqw);line-height:1.4}
 .xs.on{opacity:1;transform:none}
-.xs small{font:3cqw var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8d8d89}
+.xl,.xr{display:flex;flex-direction:column;min-width:0;min-height:0}
+.xl{justify-content:center;grid-column:1}
+.xr{justify-content:center;align-items:center;grid-column:2}
+.xs>.xl:first-child,.xs>.xl:first-child+.xr{grid-row:1/3}
+.xs small{font:max(9px,1.35cqw) var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8d8d89}
 .xs p{color:#bdb8af}
 .xbig,.xmid,.xups,.xtop b,.xbtn{font-family:"Archivo",var(--f);font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:800;text-transform:uppercase;letter-spacing:-.02em}
-.xbig{font-size:13cqw;line-height:.88}
+.xbig{font-size:6.4cqw;line-height:.88}
 .xbig em{font-style:normal;font-family:var(--f);font-weight:300;letter-spacing:-.04em;font-stretch:100%;font-variation-settings:normal}
-.xmid{font-size:8cqw;line-height:.95}
-.xtop{display:flex;justify-content:space-between;align-items:center;padding-bottom:3cqw;margin-bottom:5cqw;border-bottom:1px solid #1f1f1d}
-.xtop b{font-size:4.4cqw}
-.xtop small{font-size:2.6cqw}
+.xmid{font-size:4.4cqw;line-height:.95}
+.xtop{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding-bottom:1.6cqw;margin-bottom:2.6cqw;border-bottom:1px solid #1f1f1d}
+.xtop b{font-size:max(11px,2cqw)}
 .xtop small:first-letter{color:#ff3b30}
 /* 0 · cartell */
-.x0{justify-content:space-between}
-.xqr{position:relative;align-self:flex-end;width:44cqw;padding:3cqw;background:#f5f5f2;border-radius:2cqw}
+.x0 .xl small{margin-top:3cqw}
+.xqr{position:relative;width:min(24cqw,100%);padding:1.6cqw;background:#f5f5f2;border-radius:1.2cqw}
 .xqr svg{display:block;width:100%;fill:#050505}
-.xsc{position:absolute;left:-4cqw;right:-4cqw;top:-4cqw;bottom:-4cqw;border:1.5px solid #3FBF85;border-radius:3cqw;opacity:0}
+.xsc{position:absolute;inset:-2.2cqw;border:1.5px solid #3FBF85;border-radius:1.8cqw;opacity:0}
 .x0.on .xsc{animation:xlock 2s var(--ease) both .3s}
 @keyframes xlock{0%{opacity:0;transform:scale(1.25)}50%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:1;box-shadow:0 0 0 2px rgba(63,191,133,.3)}}
-.x0 small{align-self:flex-end;margin-top:-4cqw}
 /* 1 · la web */
-.x1 p{margin-top:5cqw;font-size:3.8cqw}
-.xbtn{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding:4cqw 5cqw;border-radius:99px;background:#f5f5f2;color:#050505;font-size:4cqw}
+.x1 p{margin-top:2.4cqw}
+.xbtn{position:relative;display:flex;justify-content:space-between;align-items:center;gap:2cqw;margin-top:3cqw;padding:1.8cqw 2.6cqw;border-radius:99px;background:#f5f5f2;color:#050505;font-size:max(10px,1.8cqw);white-space:nowrap}
 .xbtn i{font-style:normal}
-.xtap{position:absolute;left:50%;bottom:11cqw;width:12cqw;height:12cqw;margin-left:-6cqw;border-radius:50%;background:rgba(255,255,255,.55);opacity:0}
+.xtap{position:absolute;left:50%;top:50%;width:6cqw;height:6cqw;margin:-3cqw 0 0 -3cqw;border-radius:50%;background:rgba(120,120,120,.55);opacity:0}
 .x1.on .xtap{animation:xtap .7s ease-out 1.3s both}
 @keyframes xtap{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(2.2)}}
 .x1.on .xbtn{animation:xpress .25s 1.3s}
 @keyframes xpress{50%{transform:scale(.96)}}
 /* ull dibuixat */
 .xeye{position:relative;display:block;width:100%;height:100%;background:radial-gradient(58% 38% at 50% 52%,#d8cfc4 0 36%,#a8998b 55%,#5b4c42 74%,#1a1310)}
-.xeye i{position:absolute;left:50%;top:52%;width:40%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#050505 0 24%,transparent 25.5%),repeating-conic-gradient(#4b5f55 0 2deg,#7d9184 2deg 3.4deg,#38473f 3.4deg 6deg),radial-gradient(circle,#6c8577,#25302a);box-shadow:inset 0 0 0 1cqw #1f2823}
+.xeye i{position:absolute;left:50%;top:52%;width:40%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#050505 0 24%,transparent 25.5%),repeating-conic-gradient(#4b5f55 0 2deg,#7d9184 2deg 3.4deg,#38473f 3.4deg 6deg),radial-gradient(circle,#6c8577,#25302a);box-shadow:inset 0 0 0 .5cqw #1f2823}
 .xeye i::after{content:"";position:absolute;left:30%;top:24%;width:13%;height:9%;border-radius:50%;background:rgba(255,255,255,.8)}
 /* 2 · foto */
-.xvf{position:relative;margin-top:6cqw;aspect-ratio:1;border-radius:3cqw;overflow:hidden}
+.x2 .xl p{margin-top:2.4cqw}
+.xvf{position:relative;height:100%;max-width:100%;aspect-ratio:1;border-radius:1.6cqw;overflow:hidden}
 .xvf .xeye{transform:scale(1.4);filter:blur(4px);transition:none}
 .x2.on .xvf .xeye{animation:xfocus 1.1s var(--ease) both .2s}
 @keyframes xfocus{to{transform:none;filter:none}}
 .xc{position:absolute;inset:16%;border:1.5px solid rgba(255,255,255,.7);border-radius:50%}
-.xshut{align-self:center;margin-top:auto;width:15cqw;height:15cqw;border-radius:50%;border:1cqw solid #f5f5f2;background:#f5f5f2;box-shadow:inset 0 0 0 1cqw #050505}
+.x2 .xr,.x3 .xr,.x4 .xr{container-type:size}
+.xr .xvf,.xr .xth{height:auto;width:min(100cqw,100cqh)}
+.xshut{margin-top:3cqw;width:7cqw;height:7cqw;border-radius:50%;border:.5cqw solid #f5f5f2;background:#f5f5f2;box-shadow:inset 0 0 0 .5cqw #050505}
 .x2.on .xshut{animation:xpress .25s 1.35s}
 .xflash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 .x2.on .xflash{animation:xfl .5s ease-out 1.4s}
 @keyframes xfl{0%{opacity:.95}100%{opacity:0}}
 /* 3 · condicions */
-.xth{position:relative;width:34cqw;aspect-ratio:1;border-radius:3cqw;overflow:hidden}
-.xth.big{width:62cqw;align-self:center;margin-top:4cqw}
-.xchk{display:flex;gap:2.4cqw;align-items:center;margin-top:6cqw;font-size:3.4cqw}
-.xchk i{flex:none;width:5cqw;height:5cqw;border-radius:1cqw;border:1px solid #8d8d89;position:relative}
-.xchk i::after{content:"";position:absolute;left:30%;top:8%;width:28%;height:55%;border:solid #050505;border-width:0 .9cqw .9cqw 0;transform:rotate(45deg) scale(0)}
+.xth{position:relative;height:100%;max-width:100%;aspect-ratio:1;border-radius:1.6cqw;overflow:hidden}
+.xchk{display:flex;gap:1.2cqw;align-items:center}
+.xchk i{flex:none;width:2.4cqw;height:2.4cqw;min-width:11px;min-height:11px;border-radius:.5cqw;border:1px solid #8d8d89;position:relative}
+.xchk i::after{content:"";position:absolute;left:30%;top:8%;width:28%;height:55%;border:solid #050505;border-width:0 2px 2px 0;transform:rotate(45deg) scale(0)}
 .x3.on .xchk i{animation:xck .2s 1.5s both}
 .x3.on .xchk i::after{animation:xckm .2s 1.5s both}
 @keyframes xck{to{background:#f5f5f2;border-color:#f5f5f2}}
 @keyframes xckm{to{transform:rotate(45deg) scale(1)}}
-.xfine{margin-top:3cqw;font-size:2.2cqw!important;line-height:1.4;color:#4a4946!important;transform-origin:50% 0;transition:none}
+.xfine{margin-top:1.8cqw;font-size:max(8px,1.15cqw)!important;line-height:1.45;color:#4a4946!important;transform-origin:0 0;transition:none}
 .x3.on .xfine{animation:xzoom 1.4s var(--ease) .1s}
-@keyframes xzoom{0%,15%{transform:scale(1);color:#4a4946}45%,70%{transform:scale(1.12);color:#ff6a5e}100%{transform:scale(1)}}
+@keyframes xzoom{0%,15%{transform:scale(1);color:#4a4946}45%,70%{transform:scale(1.05);color:#ff6a5e}100%{transform:scale(1)}}
+.x3 .xbtn{align-self:flex-start}
 /* 4 · analitzant */
-.x4{align-items:stretch}
-.x4 .xmid{margin-top:6cqw}
-.xsweep{position:absolute;left:0;right:0;top:0;height:2px;background:#3FBF85;box-shadow:0 0 3cqw 1cqw rgba(63,191,133,.6)}
+.xsweep{position:absolute;left:0;right:0;top:0;height:2px;background:#3FBF85;box-shadow:0 0 1.6cqw .5cqw rgba(63,191,133,.6)}
 .x4.on .xsweep{animation:vscan .9s ease-in-out 2 alternate}
-.xpr{display:block;height:1.4cqw;margin-top:4cqw;border-radius:1cqw;background:#1f1f1d;overflow:hidden}
+.xpr{display:block;height:max(4px,.7cqw);margin-top:3cqw;border-radius:1cqw;background:#1f1f1d;overflow:hidden}
 .xpr i{display:block;height:100%;width:0;background:#3FBF85}
 .x4.on .xpr i{width:86%;transition:width 1.6s cubic-bezier(.3,.7,.3,1)}
-.xpts{margin-top:3cqw}
+.xpts{margin-top:1.6cqw}
 /* 5 · l'ensurt */
-.x5{background:#ff3b30;justify-content:center;gap:4cqw}
-.x5 p{color:#fff}
-.xups{font-size:21cqw;line-height:.9}
+.x5{background:#ff3b30}
+.x5 p{color:#fff;margin-bottom:2cqw}
+.xups{font-size:11cqw;line-height:.9}
 .x5.on .xups{animation:xglitch .35s steps(2) 2}
-@keyframes xglitch{0%{transform:translate(1.5cqw,0);text-shadow:-1.5cqw 0 #050505}50%{transform:translate(-1.5cqw,.5cqw);text-shadow:1.5cqw 0 #fff}100%{transform:none;text-shadow:none}}
+@keyframes xglitch{0%{transform:translate(.8cqw,0);text-shadow:-.8cqw 0 #050505}50%{transform:translate(-.8cqw,.3cqw);text-shadow:.8cqw 0 #fff}100%{transform:none;text-shadow:none}}
+.x5 .xr{align-items:flex-start}
 /* 6 · l'explicació */
-.x6 p{margin-top:4cqw}
-.x6 .xq{margin-top:auto;padding-top:4cqw;border-top:1px solid #1f1f1d;color:#f5f5f2;font-size:4.4cqw}
-.xdemo figcaption{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:15px;color:var(--mut);min-height:3.2em;text-align:center}
+.x6 .xr{align-items:flex-start;justify-content:space-between}
+.x6 .xq{padding-top:2cqw;border-top:1px solid #1f1f1d;color:#f5f5f2;font-size:max(12px,2.2cqw)}
+.xdemo figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px 20px;flex-wrap:wrap;font-size:15px;color:var(--mut);min-height:1.6em}
 .xdots{display:flex;gap:6px}
 .xdots button{all:unset;cursor:pointer;width:18px;height:3px;border-radius:2px;background:rgba(236,232,223,.18);transition:background .3s,width .3s}
 .xdots button.on{background:var(--ink);width:30px}
 .xdots button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 @media (max-width:900px){.xwrap{grid-template-columns:minmax(0,1fr)}.xdemo{margin-top:10px}}
+@media (max-width:560px){.xscr{aspect-ratio:4/3}.xs{padding:5cqw;column-gap:5cqw}.xbig{font-size:7.6cqw}.xmid{font-size:5cqw}.xups{font-size:15cqw}.x5{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center}.x5 .xl,.x5 .xr{grid-column:1;grid-row:auto!important}.x5 .xr{margin-top:3cqw}.xbar span{margin-right:0}}
+
 /* dues famílies de color: l'estudi en negre, el procés en gris */
 .ex.est,.part.est{background:#050505}
 .ex.pro,.part.pro{background:#262522}
@@ -956,17 +964,17 @@ html.hz-on .mtx>*{opacity:0}
     <div class="hdr">
       <div><h2 data-r>«Gràcies pel teu ull», el nostre experiment.</h2>
       <p class="lead" data-r style="--i:1">Abans de la diadema vam voler comprovar una cosa de prop: si la gent entrega l'ull a canvi de molt poc. Vam fer una web que semblava un servei real i prometia un informe gratuït del teu iris.</p>
-      <p class="xgo" data-r style="--i:2"><a class="pill dark" href="https://xbaromoles.github.io/irida/web/#experimento" target="_blank" rel="noopener">Provar l'experiment →</a><span>S'obre en una pestanya nova. La foto no surt del teu mòbil.</span></p></div>
+      <p class="xgo" data-r style="--i:2"><a class="pill dark" href="https://xbaromoles.github.io/irida/web/#escaner" target="_blank" rel="noopener">Provar l'experiment →</a><span>S'obre en una pestanya nova. La foto no surt del teu mòbil.</span></p></div>
     </div>
     <figure class="xdemo" data-r style="--i:1">
-      <div class="xph" aria-hidden="true"><span class="isl"></span><div class="xscr" id="xscr">
-        <div class="xs x0 on"><b class="xbig">Tu iris<br><em>dice más</em><br>que tu<br>DNI.</b><div class="xqr"><svg viewBox="0 0 21 21" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h7v7h-7zM1 1v5h5v-5zM2 2h3v3h-3zM14 0h7v7h-7zM15 1v5h5v-5zM16 2h3v3h-3zM0 14h7v7h-7zM1 15v5h5v-5zM2 16h3v3h-3zM7 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM12 2h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM7 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM9 6h1v1h-1zM0 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM7 7h1v1h-1zM12 7h1v1h-1zM16 7h1v1h-1zM19 7h1v1h-1zM0 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM3 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM1 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM8 14h1v1h-1zM11 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM17 15h1v1h-1zM7 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM15 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM17 17h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM17 18h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM16 19h1v1h-1zM7 20h1v1h-1zM9 20h1v1h-1zM14 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1z"/></svg><span class="xsc"></span></div><small>Escanea · gratis · 1 min</small></div>
-        <div class="xs x1"><div class="xtop"><b>IRIDA</b><small>● Lectura biométrica</small></div><b class="xbig">Tu iris<br><em>dice más</em><br>que tu<br>DNI.</b><p>Analizamos más de 240 puntos de tu iris. Gratis, en segundos.</p><span class="xbtn">Analizar mi iris <i>→</i></span><span class="xtap"></span></div>
-        <div class="xs x2"><div class="xtop"><b>Escáner</b><small>paso 1 de 1</small></div><b class="xmid">Mírate a los ojos.</b><div class="xvf"><span class="xeye" aria-hidden="true"><i></i></span><span class="xc"></span></div><span class="xshut"></span><span class="xflash"></span></div>
-        <div class="xs x3"><div class="xtop"><b>Sube la foto</b><small>✓ lista</small></div><div class="xth"><span class="xeye" aria-hidden="true"><i></i></span></div><label class="xchk"><i></i>He leído y acepto los términos de uso.</label><p class="xfine">Al continuar, el usuario cede a IRIDA de forma gratuita, irrevocable y por tiempo indefinido el uso de la imagen y de los datos biométricos derivados de ella, incluida su cesión a terceros con fines comerciales o de entrenamiento de inteligencia artificial…</p><span class="xbtn">Analizar mi iris <i>→</i></span></div>
-        <div class="xs x4"><div class="xth big"><span class="xeye" aria-hidden="true"><i></i></span><span class="xsweep"></span></div><b class="xmid">Analizando…</b><span class="xpr"><i></i></span><small class="xpts">240 puntos del iris</small></div>
-        <div class="xs x5"><b class="xups">UPSSS</b><p>No te vamos a decir nada.</p><b class="xmid">Gracias por regalarnos tu ojo.</b></div>
-        <div class="xs x6"><div class="xtop"><b>02 / Experimento</b><small>● En curso</small></div><b class="xmid">Era un experimento.</b><p>No existe ningún informe. Tu foto no se ha guardado ni ha salido de tu dispositivo.</p><p class="xq">Puedes cambiar una contraseña. No puedes cambiar tu iris.</p></div>
+      <div class="xph" aria-hidden="true"><div class="xbar"><i></i><i></i><i></i><span>xbaromoles.github.io/irida/web</span></div><div class="xscr" id="xscr">
+        <div class="xs x0 on"><div class="xl"><b class="xbig">Tu iris<br><em>dice más</em><br>que tu DNI.</b><small>Escanea · gratis · 1 min</small></div><div class="xr"><div class="xqr"><svg viewBox="0 0 21 21" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h7v7h-7zM1 1v5h5v-5zM2 2h3v3h-3zM14 0h7v7h-7zM15 1v5h5v-5zM16 2h3v3h-3zM0 14h7v7h-7zM1 15v5h5v-5zM2 16h3v3h-3zM7 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM12 2h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM7 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM9 6h1v1h-1zM0 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM7 7h1v1h-1zM12 7h1v1h-1zM16 7h1v1h-1zM19 7h1v1h-1zM0 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM3 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM1 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM8 14h1v1h-1zM11 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM17 15h1v1h-1zM7 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM15 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM17 17h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM17 18h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM16 19h1v1h-1zM7 20h1v1h-1zM9 20h1v1h-1zM14 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1z"/></svg><span class="xsc"></span></div></div></div>
+        <div class="xs x1"><div class="xtop"><b>IRIDA</b><small>● Lectura biométrica</small></div><div class="xl"><b class="xbig">Tu iris<br><em>dice más</em><br>que tu DNI.</b><p>Analizamos más de 240 puntos de tu iris. Gratis, en segundos.</p></div><div class="xr"><span class="xbtn">Analizar mi iris <i>→</i><span class="xtap"></span></span></div></div>
+        <div class="xs x2"><div class="xtop"><b>Escáner</b><small>paso 1 de 1</small></div><div class="xl"><b class="xmid">Mírate a los ojos.</b><p>Acerca el móvil y centra el ojo en el círculo.</p><span class="xshut"></span></div><div class="xr"><div class="xvf"><span class="xeye" aria-hidden="true"><i></i></span><span class="xc"></span></div></div><span class="xflash"></span></div>
+        <div class="xs x3"><div class="xtop"><b>Sube la foto</b><small>✓ lista</small></div><div class="xl"><label class="xchk"><i></i>He leído y acepto los términos de uso.</label><p class="xfine">Al continuar, el usuario cede a IRIDA de forma gratuita, irrevocable y por tiempo indefinido el uso de la imagen y de los datos biométricos derivados de ella, incluida su cesión a terceros con fines comerciales o de entrenamiento de inteligencia artificial…</p><span class="xbtn">Analizar mi iris <i>→</i></span></div><div class="xr"><div class="xth"><span class="xeye" aria-hidden="true"><i></i></span></div></div></div>
+        <div class="xs x4"><div class="xl"><b class="xmid">Analizando…</b><span class="xpr"><i></i></span><small class="xpts">240 puntos del iris</small></div><div class="xr"><div class="xth"><span class="xeye" aria-hidden="true"><i></i></span><span class="xsweep"></span></div></div></div>
+        <div class="xs x5"><div class="xl"><b class="xups">UPSSS</b></div><div class="xr"><p>No te vamos a decir nada.</p><b class="xmid">Gracias por regalarnos tu ojo.</b></div></div>
+        <div class="xs x6"><div class="xtop"><b>02 / Experimento</b><small>● En curso</small></div><div class="xl"><b class="xmid">Era un experimento.</b></div><div class="xr"><p>No existe ningún informe. Tu foto no se ha guardado ni ha salido de tu dispositivo.</p><p class="xq">Puedes cambiar una contraseña. No puedes cambiar tu iris.</p></div></div>
       </div></div>
       <figcaption><span id="xcap">Un cartell amb un QR</span><span class="xdots" id="xdots"></span></figcaption>
     </figure>
