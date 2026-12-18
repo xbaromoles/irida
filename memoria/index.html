@@ -434,18 +434,18 @@ figure[data-r].in img,.im[data-r].in img,.renders[data-r].in img{transform:none}
 .ex .refs{margin-top:30px}
 .concl{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:30px}
 .concl li{padding-top:16px;border-top:1px solid var(--line)}
+.crit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,110px);margin-top:clamp(90px,13vh,160px);padding-top:clamp(40px,6vh,64px);border-top:1px solid var(--line)}
+.cbig{font-weight:300;font-size:clamp(36px,4.4vw,70px);line-height:1.02;letter-spacing:-.04em;text-wrap:balance}
+.cbig em{font-style:normal;color:var(--red)}
+@media (min-width:901px){.cbig{position:sticky;top:120px;align-self:start}}
+.ctx p{font-size:clamp(17px,1.35vw,20px);line-height:1.55;color:#c9c4ba;max-width:58ch}
+.ctx p+p{margin-top:1.1em}
+.ctx .cend{margin-top:1.6em;padding-top:1.1em;border-top:1px solid var(--line);color:var(--ink);font-size:clamp(20px,1.7vw,26px);line-height:1.3;letter-spacing:-.015em}
+@media (max-width:900px){.crit{grid-template-columns:minmax(0,1fr)}}
 .concl b{font:12px var(--mono);color:var(--red)}
 .concl h4{margin-top:12px;font-weight:500;font-size:19px;line-height:1.25}
 .concl p{margin-top:8px;font-size:15px;line-height:1.5;color:var(--mut)}
-.claims{list-style:none;margin-top:26px;border-top:1px solid var(--line)}
-.claims li{display:grid;grid-template-columns:minmax(0,1.1fr) 110px minmax(0,1.6fr);gap:24px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
-.claims span{font-size:18px}
-.claims em{justify-self:start;font:12px var(--mono);font-style:normal;padding:5px 10px;border-radius:99px}
-.claims .v1{background:rgba(127,220,170,.14);color:#7fdcaa}
-.claims .v2{background:rgba(242,184,75,.14);color:#f2b84b}
-.claims .v3{background:rgba(255,59,48,.16);color:#ff6a5e}
-.claims small{font-size:15px;line-height:1.5;color:var(--mut)}
-@media (max-width:900px){.eyep,.uses,.concl{grid-template-columns:repeat(2,minmax(0,1fr))}.cases,.law{grid-template-columns:minmax(0,1fr)}.claims li{grid-template-columns:minmax(0,1fr) auto;gap:8px 14px}.claims small{grid-column:1/-1}}
+@media (max-width:900px){.eyep,.uses,.concl{grid-template-columns:repeat(2,minmax(0,1fr))}.cases,.law{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){.eyep,.uses,.concl{grid-template-columns:minmax(0,1fr)}.eyep>div{min-height:0}}
 .res{display:flex;flex-wrap:wrap;gap:30px;margin-top:30px;align-items:baseline}
 .res b{font-weight:300;font-size:56px;letter-spacing:-.04em;margin-right:8px}
@@ -461,13 +461,13 @@ figure[data-r].in img,.im[data-r].in img,.renders[data-r].in img{transform:none}
 .obj .im{background:radial-gradient(70% 70% at 50% 55%,#2a2926,var(--card));padding:6%;border-radius:22px;overflow:hidden}
 .obj .im.ph{padding:0;background:none}
 .obj .im.ph img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
-.gal{display:grid;grid-template-columns:1.5fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;margin-top:clamp(40px,6vh,70px);aspect-ratio:2.35/1}
+.gal{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;margin-top:clamp(40px,6vh,70px);aspect-ratio:2.35/1}
 .gal figure{margin:0;overflow:hidden;border-radius:18px;background:#1d1c1a;min-height:0}
 .gal img{display:block;width:100%;height:100%;object-fit:cover}
 .gal .g1{grid-row:1/3}
 .gal .g4{grid-column:2/4}
 .galn{margin-top:12px;font-size:13px;color:var(--mut)}
-@media (max-width:700px){.gal{grid-template-columns:1fr 1fr;grid-template-rows:auto;aspect-ratio:auto}.gal .g1,.gal .g4{grid-column:1/3;grid-row:auto}.gal figure{aspect-ratio:4/3}.gal .g1{aspect-ratio:3/2}}
+@media (max-width:700px){.gal{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto;aspect-ratio:auto}.gal .g1,.gal .g4{grid-column:1/3;grid-row:auto}.gal figure{aspect-ratio:4/3}.gal .g1{aspect-ratio:3/2}}
 .obj dl{border-top:1px solid var(--line)}
 .obj dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:17px}
 .obj dt{color:var(--mut)}
@@ -941,16 +941,15 @@ html.hz-on .mtx>*{opacity:0}
     <li data-r style="--i:2"><b>03</b>La persona fa la foto i accepta les condicions</li>
     <li data-r style="--i:3"><b>04</b>L'ensurt i l'explicació</li>
   </ol>
-  <h3 class="st" data-r>Veritat o exageració</h3>
-  <p class="stl" data-r>La web barrejava dades reals amb promeses exagerades, com fan molts serveis. Després vam revisar cada frase.</p>
-  <ul class="claims">
-    <li data-r><span>L'iris t'identifica millor que l'empremta</span><em class="v1">Cert</em><small>És un dels mètodes biomètrics més precisos i el patró amb prou feines canvia.</small></li>
-    <li data-r><span>«Un entre 10⁷⁸»</span><em class="v2">Exagerat</em><small>Xifra sense font clara, però és cert que és gairebé impossible que dos iris coincideixin.</small></li>
-    <li data-r><span>La teva edat, amb ± 3 anys</span><em class="v2">Exagerat</em><small>Hi ha estudis que l'estimen a partir de la retina, però no amb una foto de mòbil.</small></li>
-    <li data-r><span>Diabetis o colesterol a l'iris</span><em class="v3">Fals</em><small>La iridologia no té base científica. Alguns indicadors sí que es veuen a la retina, amb una altra imatge.</small></li>
-    <li data-r><span>El teu estat emocional</span><em class="v2">Exagerat</em><small>La pupil·la reacciona a l'emoció, però cal mesurar-la en el temps: una foto no n'hi ha prou.</small></li>
-    <li data-r><span>Les dades del teu dispositiu</span><em class="v1">Cert</em><small>Qualsevol web pot llegir el model, la pantalla, l'idioma i la zona horària sense demanar permís.</small></li>
-  </ul>
+  <div class="crit">
+    <p class="cbig" data-r>IRIDA no és una proposta. <em>És un avís.</em></p>
+    <div class="ctx">
+      <p data-r>Tot el projecte parteix d'una sospita: entreguem el cos a la tecnologia sense saber què se n'emporta. Amb l'experiment ho vam posar a prova. Una web prometia un informe gratuït a canvi d'una foto de l'ull, una dada que no es pot canviar mai, i la condició més important estava amagada en la lletra petita.</p>
+      <p data-r style="--i:1">La diadema porta aquesta idea un pas més enllà. Ja no és només que cedim les dades: és que una màquina les llegeix i decideix qui som. Un agent mira algú i el mòbil li diu si està nerviós o si és una amenaça. La persona no ho sap, no ho pot discutir, i el veredicte arriba amb aparença de certesa.</p>
+      <p data-r style="--i:2">Per això l'hem presentat com un anunci. Si durant uns minuts sembla un bon producte, és que aquest futur no és tan lluny. Les banyes hi són per recordar-ho: allò que es ven com a protecció pot acabar sent el contrari.</p>
+      <p class="cend" data-r style="--i:3">La pregunta no és si la tecnologia ho podrà fer, sinó si volem que ho faci.</p>
+    </div>
+  </div>
 </section>
 
 <header class="part pro" id="proc">
