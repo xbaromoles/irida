@@ -494,6 +494,15 @@ figure[data-r].in img,.im[data-r].in img,.renders[data-r].in img{transform:none}
 .tl li h4{font-weight:500;font-size:18px}
 .tl li h4 small{display:block;font-weight:400;font-size:13px;color:var(--mut);margin-top:3px}
 .tl li p{font-size:16px;color:#c9c4ba}
+.how{margin-top:clamp(60px,9vh,110px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px clamp(24px,4vw,60px);align-items:start}
+.how h3{font-weight:400;font-size:clamp(28px,3.2vw,44px);line-height:1.05;letter-spacing:-.02em}
+.how h3+p{font-size:16px;color:var(--mut);margin-top:14px;max-width:34ch}
+.how ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.how li{background:var(--card);border-radius:16px;padding:22px 22px 24px}
+.how li span{display:block;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;color:var(--mut);margin-bottom:28px}
+.how li b{display:block;font-weight:500;font-size:20px;margin-bottom:8px}
+.how li p{font-size:15px;color:#c9c4ba;line-height:1.5}
+@media (max-width:900px){.how{grid-template-columns:minmax(0,1fr)}.how ul{grid-template-columns:minmax(0,1fr)}.how li span{margin-bottom:14px}}
 .renders{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:20px}
 .renders img{display:block;width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;background:#1d1c1a;border-radius:16px}
 .renders img:first-child{object-position:50% 78%}
@@ -1022,6 +1031,15 @@ html.hz-on .mtx>*{opacity:0}
     <li data-r><b>04</b><h4>Prototip<small>Setmanes 8–10</small></h4><p>Una sola peça de resina impresa en 3D, amb una ESP32-CAM al front. La càmera fa la foto i el mòbil rep l'informe.</p></li>
   </ol>
   <div class="renders" data-r><img src="img/foto-planta.jpg" alt="La diadema IRIDA sencera, vista des de dalt" loading="lazy"><img src="img/foto-placa.jpg" alt="Detall del lateral de la diadema, amb l'electrònica" loading="lazy"><img src="img/foto-esp32.jpg" alt="La placa ESP32-CAM, la càmera que porta la diadema, a la mà" loading="lazy"></div>
+  <div class="how" data-r>
+    <div><h3>Com l'hem fet.</h3>
+    <p>Sense laboratori ni servidors: una placa barata, la Wi-Fi del mòbil i una aplicació gratuïta.</p></div>
+    <ul>
+      <li><span>01 · Codi</span><b>Arduino</b><p>Hem programat l'ESP32-CAM amb Arduino. La placa fa la foto i la guarda només a la seva memòria.</p></li>
+      <li><span>02 · Connexió</span><b>Wi-Fi del mòbil</b><p>La diadema es connecta a la zona Wi-Fi del mòbil i ella mateixa serveix l'informe. La foto no puja a internet.</p></li>
+      <li><span>03 · Avís</span><b>Bark</b><p>Una aplicació gratuïta d'iPhone que rep notificacions. La diadema hi envia l'avís i, en tocar-lo, s'obre l'informe.</p></li>
+    </ul>
+  </div>
 </section>
 
 <section class="f3 pro" id="objecte">
